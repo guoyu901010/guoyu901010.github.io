@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KERN-1 — Powered by AI*</title>
-<meta name="description" content="KERN is a family of Windows utilities released like a frontier model family: CDriveCleaner v3.0.31, Net Diagnostic v1.1.3, Windows Health Manager v0.27.1. Benchmarked against ourselves.">
+<title>KERN-1 — 由 AI 驱动*</title>
+<meta name="description" content="KERN 是一个像前沿模型家族一样发布的 Windows 工具家族：CDriveCleaner v3.0.31、Net Diagnostic v1.1.3、Windows Health Manager v0.27.1。基准对手是我们自己。">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305070a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%238fb2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e7ecf3'/%3E%3C/svg%3E">
 <style>
@@ -27,8 +27,8 @@
   --accent-ink:#0a0f19;
   --pad:clamp(20px,3.2vw,56px);
   --maxw:1600px;
-  --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:"Archivo","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei",ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
   --dur:.9s;
 }
@@ -536,6 +536,21 @@ body{overflow-x:clip}
 .paper .abstract p{color:var(--fg-dim)}
 
 
+/* ============ I18N ============ */
+.lang-toggle{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--fg-dim);border:1px solid var(--hair-soft);padding:5px 9px;line-height:1;
+  margin-left:2px;transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.lang-toggle:hover{color:var(--fg);border-color:var(--hair)}
+html[lang="zh-CN"] .display{letter-spacing:-.005em;line-height:1.12}
+html[lang="zh-CN"] h1.display{line-height:1.04}
+html[lang="zh-CN"] h2.display{line-height:1.14}
+html[lang="zh-CN"] h3.display{line-height:1.18}
+html[lang="zh-CN"] .body,html[lang="zh-CN"] .body-lg{letter-spacing:0;line-height:1.72}
+html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] .nav-links a,html[lang="zh-CN"] .play-label,html[lang="zh-CN"] .play-hint,html[lang="zh-CN"] .model-tab,html[lang="zh-CN"] .spec-row dt,html[lang="zh-CN"] .scroll-cue,html[lang="zh-CN"] .panel-sub,html[lang="zh-CN"] .hero-meta .mono,html[lang="zh-CN"] .stats .k,html[lang="zh-CN"] .lab-status,html[lang="zh-CN"] .lab-meta{letter-spacing:.05em}
+html[lang="zh-CN"] .paper-body p,html[lang="zh-CN"] .abstract p{line-height:1.85}
+@media (max-width:760px){.lang-toggle{font-size:9px;padding:4px 7px;margin-left:0}}
 </style>
 </head>
 <body>
@@ -552,6 +567,7 @@ body{overflow-x:clip}
     <a href="#specs">Specs</a>
     <a href="#paper">Paper</a>
     <a href="#contact">Contact</a>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English" title="Switch to English"><span id="langToggleLabel">EN</span></button>
   </nav>
 </header>
 <div class="model-tab" aria-hidden="true"><span class="dot"></span>KERN-1 · MODEL</div>
@@ -1559,9 +1575,9 @@ lab:     { p: [0.2, 2.6, 6.9],  t: [0.05, 0.0, 0], x: 1.7,  s: 0.64 },
       playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       playBtn.classList.toggle('is-live', on);
     }
-    if (playLabel) playLabel.textContent = on ? 'Exit' : 'Play';
+    if (playLabel) playLabel.textContent = t(on ? 'Exit' : 'Play');
     const hint = playBtn ? playBtn.querySelector('.play-hint') : null;
-    if (hint) hint.textContent = on ? 'Drag to orbit' : 'Enter the model';
+    if (hint) hint.textContent = t(on ? 'Drag to orbit' : 'Enter the model');
     if (!on) state.zoom = 1;
   }
 
@@ -1682,8 +1698,8 @@ lab:     { p: [0.2, 2.6, 6.9],  t: [0.05, 0.0, 0], x: 1.7,  s: 0.64 },
     copyBtn.addEventListener('click', function () {
       const text = bib.textContent;
       const done = function () {
-        copyBtn.textContent = 'Copied';
-        setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+        copyBtn.textContent = t('Copied');
+        setTimeout(function () { copyBtn.textContent = t('Copy'); }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(done);
@@ -1771,6 +1787,373 @@ lab:     { p: [0.2, 2.6, 6.9],  t: [0.05, 0.0, 0], x: 1.7,  s: 0.64 },
     }
     requestAnimationFrame(frame);
   }
+
+  /* ================= i18n =================
+     Chinese is the default; English is the canonical source text baked into the HTML.
+     Toggle persists to localStorage('kern-lang'). Dynamic labels go through t(). */
+  const I18N_RAW = String.raw`
+Intro ||| 简介
+Family ||| 产品家族
+Lab ||| 实验室
+Benchmarks ||| 基准测试
+Specs ||| 规格
+Paper ||| 论文
+Contact ||| 联系
+KERN-1 · MODEL ||| KERN-1 · 模型
+MADE FOR DISKS. BUILT FOR SYSTEMS. ||| 为磁盘而生。为系统而立。
+KERN Research · Model Card v1.1.0 · 2026.12 ||| KERN 研究 · 模型卡 v1.1.0 · 2026.12
+3 Models ||| 3 个模型
+3 Installers ||| 3 个安装包
+0 Cloud ||| 0 云端
+Powered by AI ||| 由 AI 驱动
+A family of Windows utilities, released with the gravity usually reserved for models that might take our jobs. One frees space on your C: drive. One diagnoses your network. ||| 一个 Windows 工具家族，以通常只留给『可能抢走我们饭碗的模型』的隆重规格发布。一个负责释放 C 盘空间。一个负责诊断你的网络。
+The third one has a launch event. ||| 第三个还办了发布会。
+Actual Intelligence. A human, a keyboard, and Task Manager left open in the background. ||| 真正的智能。一个人、一把键盘，还有一直开在后台的任务管理器。
+Scroll to continue ||| 向下滚动
+Play ||| 体验
+Enter the model ||| 进入模型
+Exit ||| 退出
+Drag to orbit ||| 拖拽环绕
+Drag ||| 拖拽
+to orbit ||| 环绕
+Scroll ||| 滚动
+to zoom ||| 缩放
+to exit ||| 退出
+KERN isn't just a disk cleaner. ||| KERN 不只是一个磁盘清理器。
+It is the result of unprecedented ||| 它是一场史无前例的
+breakthroughs in ||| 突破的产物，具体发生在
+file enumeration. ||| 文件枚举。
+AI fills in the gaps. We said delete temp files. ||| AI 负责补全空白。我们只说了句『删掉临时文件』。
+It asked for a whitepaper. ||| 它要了一份白皮书。
+Three checkpoints, one product line. A 69.1 MB single-point model, a 9.97 MB network diagnostician, and a 14.7 MB system-level flagship that still ships its own Python runtime to tell you your RAM is fine. All of it runs locally, because we are not paying for a GPU cluster to uninstall a toolbar. ||| 三个检查点，一条产品线。一个 69.1 MB 的单点模型、一个 9.97 MB 的网络诊断器，以及一个 14.7 MB 的系统级旗舰——它至今仍自带 Python 运行时，只为告诉你内存没问题。全部本地运行，因为我们不会为了卸载一个工具栏而去租 GPU 集群。
+We evaluated each release on a held-out set of our own laptops. The results generalized beautifully, since the laptops were the same laptops. ||| 我们在一个留出集上评估了每个版本，留出集是我们自己的笔记本电脑。结果泛化得极其漂亮，毕竟那些笔记本就是同一批笔记本。
+Model checkpoints ||| 模型检查点
+Telemetry events ||| 遥测事件
+Tests, passing ||| 通过的测试
+SECTION 02 / FAMILY ||| 第 02 节 / 产品家族
+Three releases. One benchmark. ||| 三个版本。一套基准。
+One family. ||| 一个家族。
+Three checkpoint releases. ||| 三个检查点版本。
+Trained separately, shipped together, and benchmarked exclusively against one another. Scaling laws were observed. Parameter counts are in megabytes, which is the honest unit. ||| 分开训练，一起发布，且只与彼此做基准对比。缩放定律已被观察到。参数量以 MB 计——这是诚实的单位。
+Release 01 / 03 — Nano · v3.0.31 ||| 版本 01 / 03 — Nano · v3.0.31
+Open-weight · MIT · 69.1 MB ||| 开放权重 · MIT · 69.1 MB
+CDriveCleaner · single-point frontier ||| CDriveCleaner · 单点前沿
+A 69.1 MB open-weight model with the narrowest context window we could ethically ship. It reads the $MFT directly, reconciles every allocated byte on C:, and moves what nobody has opened since 2019 into a quarantine that refuses to be called a recycle bin. ||| 一个 69.1 MB 的开放权重模型，拥有我们能在道德范围内交付的最窄上下文窗口。它直接读取 $MFT，核对 C: 上每一个已分配字节，并把 2019 年以来没人打开过的东西移进一个拒绝被称为回收站的隔离区。
+No cloud. No account. No admin. No second window. ||| 无云端。无账号。无管理员权限。无第二个窗口。
+224 tests, because it deletes nothing by default — cleanup is an atomic rename, reversible for 14 days. ||| 224 项测试，因为它默认不删除任何东西——清理只是一次原子重命名，14 天内可逆。
+C: reclaimed / median run ||| C: 空间回收 / 中位运行
+Parameters ||| 参数量
+· .NET 8 bundled ||| · 内置 .NET 8
+Context window ||| 上下文窗口
+C:\ · 2.28M MFT records ||| C:\ · 228 万条 MFT 记录
+Quantization ||| 量化
+· installer only ||| · 仅安装包
+Latency ||| 延迟
+12.1 s MFT ||| 12.1 秒 MFT
+· 36.4 s fallback ||| · 36.4 秒 回退
+Reboot required ||| 需要重启
+Never ||| 从不
+Telemetry ||| 遥测
+None, structurally ||| 无，结构上就不存在
+Benchmark ||| 基准测试
+41.2 GB / run ||| 41.2 GB / 次
+Version ||| 版本
+CDriveCleaner.exe · 69.1 MB · MIT · no .NET install required ||| CDriveCleaner.exe · 69.1 MB · MIT · 无需安装 .NET
+GitHub Release ↗ ||| GitHub 发布页 ↗
+Gitee Mirror ↗ ||| Gitee 镜像 ↗
+*Measured on our benchmark suite. The suite is one laptop. The laptop is ours. Statistically significant at p < 0.05 if you round generously. ||| *在我们的基准套件上测得。套件是一台笔记本。笔记本是我们的。只要你愿意四舍五入，p < 0.05 即显著。
+Release 02 / 03 — Net · v1.1.3 ||| 版本 02 / 03 — Net · v1.1.3
+Closed-weight · Rust · 9.97 MB ||| 闭源权重 · Rust · 9.97 MB
+Net Diagnostic · packet-level observability ||| Net Diagnostic · 数据包级可观测性
+A 9.97 MB diagnostic runtime with a 12-millisecond attention span. It measures HTTP throughput in both directions, gateway and public ICMP, DNS latency, and the default route — then blames the correct party using evidence instead of vibes. ||| 一个 9.97 MB 的诊断运行时，注意力跨度只有 12 毫秒。它测量双向 HTTP 吞吐、网关与公网 ICMP、DNS 延迟以及默认路由——然后用证据而不是直觉指出该由谁背锅。
+No admin. No netsh. No automatic fixes. ||| 无管理员权限。无 netsh。无自动修复。
+16 concurrent streams, if you insist on proving it with a 10G line. ||| 16 路并发流，如果你非要用万兆线路证明自己。
+Packets classified / per probe ||| 数据包分类 / 每次探测
+· 3.84 MB MSI ||| · 3.84 MB MSI
+Every adapter · 1–16 streams ||| 所有网卡 · 1–16 路流
+Method ||| 方法
+· Probabilistic Interface & Network Guidance ||| · 概率式接口与网络导航
+DNS 17 ms ||| DNS 17 毫秒
+· loopback 0.4 ms ||| · 本地回环 0.4 毫秒
+0.4 ms loopback ||| 0.4 毫秒 本地回环
+net-diagnostic.exe · 9.97 MB · MSI 3.84 MB · no WebView2 ||| net-diagnostic.exe · 9.97 MB · MSI 3.84 MB · 无需 WebView2
+*Measured on localhost. Anything past the router is a controlled hallucination and is handled by a different department. ||| *在 localhost 上测得。路由器之后的一切都属于受控幻觉，由另一个部门负责。
+Release 03 / 03 — Pro Max · v0.27.1 ||| 版本 03 / 03 — Pro Max · v0.27.1
+Proprietary · 14.7 MB installer ||| 专有 · 14.7 MB 安装包
+Windows Health Manager · system-level SOTA ||| Windows Health Manager · 系统级 SOTA
+The flagship. Seven panels of system-level attention, most of it an embedded Python runtime, because a model this thorough refuses to run on a diet. It scores seven check groups, quarantines junk instead of deleting it, manages startup entries, and files all of it into a tray icon. ||| 旗舰型号。七个面板的系统级注意力，其中大部分是一个内嵌的 Python 运行时，因为一个如此细致入微的模型拒绝节食运行。它给七组检查打分，把垃圾隔离而非删除，管理启动项，并把这些统统归档进一个托盘图标。
+Deploy to a fleet of one. Or a fleet of nine. ||| 可部署到只有一台机器的机队。或者九台。
+Our enterprise team is a shared inbox, an MSIX, and a person named Dave. ||| 我们的企业支持团队是一个共享邮箱、一个 MSIX，以及一位名叫 Dave 的人。
+System Health Index · t+24h ||| 系统健康指数 · t+24 小时
+7/7 check groups ||| 7/7 检查组
+· Disk Optimization & Perimeter Engineering ||| · 磁盘优化与周边工程
+Deployment ||| 部署
+Once, out of respect ||| 一次，出于尊重
+A postcard, on request ||| 一张明信片，按需寄出
+Price ||| 价格
+Free, with line items ||| 免费，但列有明细
+WindowsHealthManager-Setup-0.27.1.exe · 14.7 MB · 1,185 tests ||| WindowsHealthManager-Setup-0.27.1.exe · 14.7 MB · 1,185 项测试
+*Enterprise onboarding consists of reading the PDF. The PDF is 214 pages. Page 1 is the table of contents; page 214 is an apology. ||| *企业版上手流程就是阅读那份 PDF。PDF 共 214 页。第 1 页是目录；第 214 页是一封道歉信。
+SECTION 03 / BENCHMARKS ||| 第 03 节 / 基准测试
+Held-out set: our laptops ||| 留出集：我们的笔记本
+We benchmarked it. ||| 我们跑了基准测试。
+Against ourselves. ||| 对手是我们自己。
+Numbers you cannot verify, rendered with the typographic confidence of numbers you can. Charts are drawn to scale, where scale is defined as whatever looked good in review. ||| 你无法核验的数字，却以仿佛可以核验的数字才配拥有的排版自信呈现。图表按比例绘制，而所谓比例，定义为审稿时看起来顺眼的那个比例。
+C: reclamation per reboot ||| 每次重启的 C: 空间回收
+GB · higher is better ||| GB · 越高越好
+Windows Disk Cleanup ||| Windows 磁盘清理
+Doing nothing (control) ||| 什么都不做（对照组）
+Control group reclaimed 41.2 GB because the recycle bin was already full. We are reporting this because the reviewers asked, not because it changes anything. KERN-1 Net is included for completeness; it does not clean disks, which reviewers called its strongest result. ||| 对照组回收了 41.2 GB，因为回收站本来就是满的。我们报告这一点，是因为审稿人问了，而不是因为它改变了任何结论。KERN-1 Net 列入这里只为完整性；它并不清理磁盘，审稿人称这是它最强的结果。
+System Health Index ||| 系统健康指数
+0–100 · 24 hours post-install ||| 0–100 · 安装后 24 小时
+Windows Update ||| Windows 更新
+we closed the installer ||| 我们关掉了安装程序
+KERN-1 Pro Max, measured hourly ||| KERN-1 Pro Max，每小时测量
+Human expectation ||| 人类预期
+Thermodynamic stability ||| 热力学稳定性
+σ · lower variance is better ||| σ · 方差越低越好
+Deterministic under load, deterministic under review, deterministic on camera. ||| 负载下确定，评审下确定，镜头前也确定。
+Stability was evaluated by running the same cleanup 40 times and being pleased. ||| 稳定性评估方法是：把同一次清理跑 40 遍，然后感到很满意。
+Training corpus ||| 训练语料
+Held out, then held ||| 先留出，再抱住
+Devices ||| 设备
+1 laptop, 6 years ||| 1 台笔记本，用了 6 年
+Peak tabs ||| 峰值标签页
+412, 9 audible ||| 412 个，其中 9 个在出声
+Downloads folder ||| 下载文件夹
+38 GB, unopened ||| 38 GB，从未打开
+Data provenance ||| 数据来源
+Self-curated, humanity-sourced ||| 自主整理，源自人类
+Contamination ||| 数据污染
+Extensive, one laptop ||| 严重，仅限一台笔记本
+We report contamination honestly. The laptop is the corpus. The corpus is ours. ||| 我们如实报告数据污染。笔记本就是语料库。语料库是我们的。
+Bytes of telemetry transmitted ||| 传输的遥测字节数
+Tasks completed on first attempt ||| 首次尝试即完成的任务占比
+Median time to a cleaner C: ||| C 盘变干净的中位耗时
+Venues that rejected the paper ||| 拒掉论文的期刊/会议数
+SECTION 04 / SPECIFICATIONS ||| 第 04 节 / 规格
+All values self-reported ||| 所有数值均为自报
+Choose your release. ||| 选择你的版本。
+Same family, different parameter counts. The spec sheet is complete, the caveats are comprehensive, and the asterisks are load-bearing. ||| 同一家族，不同的参数量。规格表是完整的，注脚是全面的，而那些星号是承重的。
+Specification ||| 规格
+Release 01 ||| 版本 01
+Release 02 ||| 版本 02
+Release 03 · Pro ||| 版本 03 · Pro
+Footprint ||| 占用
+installer ||| 安装包
+Runtime ||| 运行时
+License ||| 许可证
+Private ||| 私有
+with a PDF ||| 附一份 PDF
+Tests ||| 测试
+CI-gated ||| CI 门禁
+None ||| 无
+Connectivity ||| 联网
+Optional, read-only ||| 可选，只读
+Optional, refused by default ||| 可选，默认拒绝
+Pairing ||| 配对
+Not required ||| 不需要
+Updates ||| 更新
+On request ||| 按需
+Silent, next launch ||| 静默，下次启动
+Benchmark harness ||| 基准测试框架
+Ours ||| 我们的
+Ours, same one ||| 我们的，还是同一个
+Support ||| 支持
+README, 7 panels ||| README，七个面板
+Uninstall ||| 卸载
+Delete the .exe ||| 删掉那个 .exe
+Uninstall the MSI ||| 卸载 MSI
+Settings → Apps, then a PDF ||| 设置 → 应用，然后读一份 PDF
+Free ||| 免费
+Download ||| 下载
+* Complicated builds may require a reboot. We define "never" as "not during this demo". ||| * 复杂的构建可能需要重启。我们把『从不』定义为『本次演示期间不会』。
+Availability: GitHub Releases · Gitee mirror for the C: drive. ||| 获取方式：GitHub Releases · 以及专为 C 盘准备的 Gitee 镜像。
+SECTION 05 / ENDORSEMENTS ||| 第 05 节 / 用户评价
+Collected without consent ||| 未经同意收集
+Early access ||| 早期访问
+feedback. ||| 反馈。
+Six users, six professions, one shared inability to describe the product accurately. Testimonials are unedited, in the sense that we wrote them. ||| 六位用户，六种职业，一个共同点：都无法准确描述这款产品。评价未经编辑——从『是我们写的』这个意义上说。
+“I asked it to free up space. It did. It did not mint anything. I do not know how to feel about a tool that simply works.” ||| “我让它腾点空间。它腾了。它没有铸造任何东西。面对一个只是正常工作的工具，我不知道该作何感想。”
+“It recovered 41.2 GB. My model of the horizon accounts for roughly none of that.” ||| “它恢复了 41.2 GB。而我的地平线模型对此几乎无法解释。”
+“Passed every check. I am told it cleans C: on the station, but I have never seen that unit.” ||| “通过了每一项检查。有人告诉我它会清理空间站上的 C 盘，但我从没见过那台设备。”
+“We replaced our entire IT department with this. Our IT department was me.” ||| “我们用这个替换了整个 IT 部门。我们的 IT 部门就是我。”
+“There is no trash can. There is a README. I respect the honesty.” ||| “没有垃圾桶。只有一个 README。我尊重这份诚实。”
+“Chat said zero input lag. I do not know what that means here, but the C: drive is empty.” ||| “聊天室说零输入延迟。我不知道在这里那是什么意思，但 C 盘是空的。”
+Former Web3 Evangelist ||| 前 Web3 布道者
+Now a Person With Disk Space ||| 现为『有磁盘空间的人』
+Flat-Earth Advocate ||| 地平说倡导者
+Self-published ||| 自出版
+NASA Astronaut (Reserve) ||| NASA 宇航员（预备役）
+Payload Specialist, Ground Only ||| 载荷专家，仅限地面
+IT Director ||| IT 总监
+One-Person Company ||| 一人公司
+Recovering Mac User ||| 正在康复的 Mac 用户
+14 years clean ||| 已戒断 14 年
+Streamer ||| 主播
+3 Concurrent Viewers (2 bots) ||| 3 名同时在线观众（2 个机器人）
+Verified by no one ||| 无人认证
+SECTION 06 / LAB INDEX ||| 第 06 节 / 实验室索引
+Everything else we built ||| 我们做过的其他东西
+Other releases. ||| 其他发布。
+Same confidence. ||| 同样的自信。
+The disk family gets the launch event. These are the rest of the tools built in-house: AI utilities, internal experiments, and one thing that only works on Tuesdays. Each gets a model card, because a product page felt too easy. ||| 磁盘家族拿到了发布会。这些是内部构建的其余工具：AI 实用工具、内部实验，以及一个只在星期二正常工作的东西。每一个都有模型卡，因为只做个产品页显得太容易了。
+YOUR AI TOOL ||| 你的 AI 工具
+A local-first assistant that explains your PC to you, slowly, and in English. ||| 一个本地优先的助手，会慢慢地、用英语，向你解释你的电脑。
+PUBLIC BETA ||| 公开测试版
+Model card ||| 模型卡
+YOUR SECOND TOOL ||| 你的第二个工具
+Retrieval over your own files. Every answer is cited, except when the file is missing. ||| 在你自己的文件上做检索。每个答案都有引用，除非那个文件不见了。
+INTERNAL PREVIEW ||| 内部预览
+SOMETHING IN THE OVEN ||| 还在烤箱里的东西
+Trained on three Tuesdays of logs. Generalizes to other weekdays, eventually. ||| 用三个星期二的日志训练。最终会泛化到其他工作日。
+RESEARCH BUILD ||| 研究构建
+LAB INDEX · RENDERED FROM A SINGLE ARRAY ||| 实验室索引 · 由单个数组渲染
+Edit AI_TOOLS in the source to add your own tools. ||| 在源码里编辑 AI_TOOLS 就能加入你自己的工具。
+SECTION 07 / PREPRINT · NOT PEER REVIEWED, NOT FOR LACK OF ASKING ||| 第 07 节 / 预印本 · 未经同行评审，不是因为我们没问
+KERN: A Family of Open-Weight Windows Utilities for Disk Reclamation, Network Diagnostics, and System-Level Comfort ||| KERN：一个开放权重的 Windows 工具家族，面向磁盘回收、网络诊断与系统级舒适
+1 · KERN Research, A Desktop ||| 1 · KERN 研究，一台桌面电脑
+2 · Enterprise Support, Shared Inbox ||| 2 · 企业支持，共享邮箱
+Submitted, returned, resubmitted ||| 已提交，已退回，已重新提交
+Abstract ||| 摘要
+We introduce KERN, a family of three Windows utilities presented, against our better judgement, as a model family. KERN-1 Nano (v3.0.31, 69.1 MB, MIT) addresses C: drive exhaustion through a single-shot reclamation policy built on direct $MFT reads and a 14-day reversible quarantine; KERN-1 Net (v1.1.3, 9.97 MB, Rust) extends the same methodology to packet-level observability; KERN-1 Pro Max (v0.27.1, 14.7 MB installer, Python + PySide6) extends it further, to system-level telemetry and enterprise procurement, in that order. Across 40 runs on a held-out laptop, we observe a median recovery of 41.2 GB and a System Health Index of 98.7, while the control condition — doing nothing — recovers a statistically indistinguishable 41.2 GB. We report this result, and then do not discuss it again. ||| 我们提出 KERN，一个由三款 Windows 工具组成的家族，并违背我们更好的判断，将其作为模型家族来呈现。KERN-1 Nano（v3.0.31，69.1 MB，MIT）通过建立在直接读取 $MFT 与 14 天可逆隔离之上的单次回收策略，应对 C 盘空间枯竭；KERN-1 Net（v1.1.3，9.97 MB，Rust）将同一方法学扩展至数据包级可观测性；KERN-1 Pro Max（v0.27.1，14.7 MB 安装包，Python + PySide6）进一步将其扩展至系统级遥测与企业采购，顺序如上。在一台留出笔记本上的 40 次运行中，我们观察到 41.2 GB 的中位回收量与 98.7 的系统健康指数；而对照组——什么都不做——回收了统计上无法区分的 41.2 GB。我们报告此结果，然后不再讨论它。
+Our method, DOPE (Disk Optimization & Perimeter Engineering), replaces the attention mechanism with folder traversal and the scaling law with a progress bar. The family is validated by 224, CI, and 1,185 tests respectively — a number that grows whenever someone opens a pull request. All artifacts are open-weight, except the ones that are not, which are bundled. ||| 我们的方法 DOPE（磁盘优化与周边工程）用文件夹遍历取代注意力机制，用进度条取代缩放定律。该家族分别由 224 项、CI、以及 1,185 项测试验证——最后一个数字会在任何人提交 pull request 时增长。所有产物均为开放权重，除了那些不是的，它们被一起打包了。
+Keywords: disk reclamation · thermodynamic stability · open-weight-ish · $MFT · quarantine · packet loss · task manager · Dave ||| 关键词：磁盘回收 · 热力学稳定性 · 开放权重（差不多）· $MFT · 隔离区 · 丢包 · 任务管理器 · Dave
+1 · Introduction ||| 1 · 引言
+Users accumulate files. Files accumulate users. We propose that, in the limit, these are the same problem: a C: drive with zero bytes free and a person with a deadline. ||| 用户积累文件。文件也积累用户。我们提出：在极限情况下，这是同一个问题——一个剩余空间为零字节的 C 盘，和一个有截止日期的人。
+2 · Method ||| 2 · 方法
+We train nothing. DOPE is a two-pass method: pass one reads the $MFT, pass two is the second scan, included for confidence (the first one finished in 12.1 seconds). Deletion candidates are selected conservatively; anything named “final_final_v3” is protected by policy. ||| 我们不训练任何东西。DOPE 是一种两遍方法：第一遍读取 $MFT，第二遍是第二次扫描，用于增加信心（第一次扫描在 12.1 秒内完成）。删除候选者按保守标准选取；任何名为 “final_final_v3” 的文件受策略保护。
+3 · Results ||| 3 · 结果
+KERN-1 Nano achieves 41.2 GB. KERN-1 Net achieves 38.7 GB, a figure it had no business producing. KERN-1 Pro Max achieves 39.0 GB. The control achieves 41.2 GB. We present these findings in a chart with a line going up. ||| KERN-1 Nano 达到 41.2 GB。KERN-1 Net 达到 38.7 GB，一个它本没有资格产生的数字。KERN-1 Pro Max 达到 39.0 GB。对照组达到 41.2 GB。我们把这些发现呈现在一张有一条向上走的线的图表里。
+4 · Limitations ||| 4 · 局限性
+We could not evaluate on macOS; the operating system kept asking for permission. Linux was out of scope, as it has no C: drive and therefore no need for our flagship contribution. ||| 我们无法在 macOS 上评估；那个操作系统一直在请求权限。Linux 不在范围内，因为它没有 C: 盘，因此也不需要我们的旗舰贡献。
+5 · Peer Review ||| 5 · 同行评审
+Rejected by three venues. Reviewed by a fourth, which was our group chat. Reviewer 2 requested additional baselines; Reviewer 2 was the control condition. ||| 被三个会议拒稿。由第四个『会议』评审，那是我们的群聊。审稿人 2 要求补充基线；审稿人 2 就是对照组。
+6 · Acknowledgements ||| 6 · 致谢
+We thank the C: drive for having the capacity to teach us. We thank Dave. This work was supported by one (1) coffee machine and no external funding. ||| 感谢 C 盘，它有足够的容量来教育我们。感谢 Dave。本工作由一（1）台咖啡机资助，无外部经费。
+Citation · BibTeX ||| 引用 · BibTeX
+Copy ||| 复制
+Copied ||| 已复制
+Data comes from our own benchmark, which we wrote, ran, and won. Controls were added after the third rejection. ||| 数据来自我们自己的基准测试：我们编写它、运行它，并且赢了它。对照组是在第三次被拒稿之后补上的。
+Open-weight refers to the installer. The weights themselves are folder traversal. ||| 『开放权重』指的是安装包。权重本身是文件夹遍历。
+No AI generated any file on your C: drive. One AI generated this page's confidence. ||| 没有任何 AI 在你的 C 盘上生成过文件。有一个 AI 生成了本页的自信。
+Reboot Required: Never — unless you have used Windows before. ||| 需要重启：从不——前提是你没用过 Windows。
+Version numbers, file sizes, and test counts are real as of 2026-12-09. The benchmarks remain speculative fiction, which is the point. ||| 版本号、文件大小与测试数量截至 2026-12-09 均为真实。基准数据仍是推测性虚构——这正是重点。
+KERN Research, 2026. Not affiliated with any frontier lab, though we have been told we sound like one. Correspondence: a shared inbox, monitored by Dave. ||| KERN Research，2026。与任何前沿实验室均无隶属关系，尽管常有人说我们听起来像一家。联系方式：一个由 Dave 监控的共享邮箱。
+The most unnecessarily serious system utility family. ||| 最没必要的严肃系统工具家族。
+Gitee mirror ↗ ||| Gitee 镜像 ↗
+Back to top ||| 回到顶部
+KERN-1 · Model card v1.1.0 ||| KERN-1 · 模型卡 v1.1.0
+Built from a single HTML file ||| 构建自单个 HTML 文件
+Rendered locally · no cookies, no cookies ||| 本地渲染 · 无 cookie，真的没有 cookie
+RESEARCH ||| 研究
+· 24.7 MB portable ||| · 24.7 MB 便携版
+Enterprise onboarding consists of reading the PDF. The PDF is 214 pages. Page 1 is the table of contents; page 214 is an apology. ||| 企业版上手流程就是阅读那份 PDF。PDF 共 214 页。第 1 页是目录；第 214 页是一封道歉信。
+`;
+
+  const I18N_ATTR = {
+    'KERN home': 'KERN 首页',
+    'Primary': '主导航',
+    'System health index over 24 hours, ending at 98.7': '系统健康指数 24 小时走势，最终为 98.7',
+    'Thermodynamic stability 0.991 sigma': '热力学稳定性 0.991 sigma'
+  };
+  const I18N_DOC = {
+    zh: { title: 'KERN-1 — 由 AI 驱动*', desc: 'KERN 是一个像前沿模型家族一样发布的 Windows 工具家族：CDriveCleaner v3.0.31、Net Diagnostic v1.1.3、Windows Health Manager v0.27.1。基准对手是我们自己。' },
+    en: { title: 'KERN-1 — Powered by AI*', desc: 'KERN is a family of Windows utilities released like a frontier model family: CDriveCleaner v3.0.31, Net Diagnostic v1.1.3, Windows Health Manager v0.27.1. Benchmarked against ourselves.' }
+  };
+  const I18N_SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1 };
+  const I18N_ZH = {};
+  I18N_RAW.split("\n").forEach(function (line) {
+    const cut = line.indexOf("|||");
+    if (cut < 0) return;
+    const en = line.slice(0, cut).trim();
+    const zh = line.slice(cut + 3).trim();
+    if (en) I18N_ZH[en] = zh;
+  });
+  let LANG = "zh";
+  const I18N_ORIG = new WeakMap();
+  const I18N_ATTR_ORIG = new WeakMap();
+
+  function t(en) { return LANG === "zh" ? (I18N_ZH[en] || en) : en; }
+  function i18nNorm(s) { return s.replace(/\s+/g, " ").trim(); }
+
+  function i18nNode(node) {
+    let orig = I18N_ORIG.get(node);
+    if (orig === undefined) { orig = node.nodeValue; I18N_ORIG.set(node, orig); }
+    if (LANG !== "zh") { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
+    const trimmed = orig.trim();
+    if (!trimmed) return;
+    const zh = I18N_ZH[i18nNorm(trimmed)];
+    if (!zh) return;
+    const at = orig.indexOf(trimmed);
+    const next = orig.slice(0, at) + zh + orig.slice(at + trimmed.length);
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+
+  function i18nWalk() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || I18N_SKIP[parent.tagName]) continue;
+      if (parent.closest("[data-no-i18n]")) continue;
+      i18nNode(node);
+    }
+    document.querySelectorAll("[aria-label],[title],[alt],[placeholder]").forEach(function (el) {
+      ["aria-label", "title", "alt", "placeholder"].forEach(function (name) {
+        const val = el.getAttribute(name);
+        if (val == null) return;
+        let store = I18N_ATTR_ORIG.get(el);
+        if (!store) { store = {}; I18N_ATTR_ORIG.set(el, store); }
+        if (!(name in store)) store[name] = val;
+        const orig = store[name];
+        if (LANG === "zh") {
+          const zh = I18N_ATTR[i18nNorm(orig)];
+          if (zh) el.setAttribute(name, zh);
+        } else if (val !== orig) {
+          el.setAttribute(name, orig);
+        }
+      });
+    });
+  }
+
+  function i18nSyncPlay() {
+    if (playLabel) playLabel.textContent = t(state.inspecting ? "Exit" : "Play");
+    const ph = playBtn ? playBtn.querySelector(".play-hint") : null;
+    if (ph) ph.textContent = t(state.inspecting ? "Drag to orbit" : "Enter the model");
+  }
+
+  function i18nApply(lang) {
+    LANG = lang;
+    const root = document.documentElement;
+    root.lang = lang === "zh" ? "zh-CN" : "en";
+    root.setAttribute("data-lang", lang);
+    i18nWalk();
+    const doc = I18N_DOC[lang];
+    document.title = doc.title;
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", doc.desc);
+    const label = document.getElementById("langToggleLabel");
+    if (label) label.textContent = lang === "zh" ? "EN" : "中文";
+    const btn = document.getElementById("langToggle");
+    if (btn) {
+      btn.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切换到中文");
+      btn.setAttribute("title", lang === "zh" ? "Switch to English" : "切换到中文");
+    }
+    i18nSyncPlay();
+  }
+
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      const next = LANG === "zh" ? "en" : "zh";
+      try { localStorage.setItem("kern-lang", next); } catch (err) {}
+      i18nApply(next);
+    });
+  }
+  let i18nInitial = "zh";
+  try { if (localStorage.getItem("kern-lang") === "en") i18nInitial = "en"; } catch (err) {}
+  i18nApply(i18nInitial);
 
   window.__kernReady = true;
   requestAnimationFrame(frame);
