@@ -2,6 +2,8 @@
 
 Live site: **https://guoyu901010.github.io/**
 
+Languages: **中文（默认）** · English toggle in the nav. The choice is stored locally (`kern-lang`), no server involved.
+
 KERN Research publishes three real Windows system utilities as if they were frontier model releases:
 
 | Release | Product | Version | Footprint | License |
