@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KERN-1 — Powered by AI*</title>
-<meta name="description" content="KERN is a family of Windows utilities released like a frontier model family: open-weight, benchmarked against ourselves, and entirely unnecessary in its presentation.">
+<meta name="description" content="KERN is a family of Windows utilities released like a frontier model family: CDriveCleaner v3.0.31, Net Diagnostic v1.1.3, Windows Health Manager v0.27.1. Benchmarked against ourselves.">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305070a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%238fb2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e7ecf3'/%3E%3C/svg%3E">
 <style>
@@ -293,6 +293,16 @@ body.is-inspecting .inspect-hint{opacity:1;transform:translate(-50%,0);pointer-e
 .model-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(28px,4vh,48px);flex-wrap:wrap}
 .model-foot .mono{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .model-note{color:var(--fg-faint);font-size:11px;max-width:46ch;line-height:1.5}
+.model-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.model-links a{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:7px;padding-bottom:3px;border-bottom:1px solid rgba(143,178,255,.28);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.model-links a:hover{color:var(--fg);border-color:var(--fg)}
+table.specs a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,178,255,.3)}
+table.specs a:hover{color:var(--fg)}
+.spec-row a{color:var(--accent);border-bottom:1px solid rgba(143,178,255,.3)}
+.spec-row a:hover{color:var(--fg)}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
+.footer-links a{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-dim);padding-bottom:2px;border-bottom:1px solid var(--hair-soft);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.footer-links a:hover{color:var(--fg);border-color:var(--accent)}
 /* mini instrument */
 .meter{width:100%;max-width:330px}
 .meter-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-faint);margin-bottom:9px}
@@ -552,12 +562,12 @@ body{overflow-x:clip}
     <div class="hero-kicker">
       <div class="eyebrow">MADE FOR DISKS. BUILT FOR SYSTEMS.</div>
       <p class="mono" style="margin-top:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-faint)">
-        KERN Research · Model Card v1.0.0
+        KERN Research · Model Card v1.1.0 · 2026.12
       </p>
     </div>
     <div class="hero-meta" style="justify-self:end;text-align:right">
       <span class="mono">3 Models</span>
-      <span class="mono">1 Installer</span>
+      <span class="mono">3 Installers</span>
       <span class="mono">0 Cloud</span>
     </div>
   </div>
@@ -605,8 +615,8 @@ body{overflow-x:clip}
         It asked for a whitepaper.
       </p>
       <p class="body-lg" style="max-width:52ch">
-        Three checkpoints, one product line. A 1.9 MB single-point model, a 12 MB network diagnostician,
-        and a 480 MB system-level flagship that ships its own Python runtime to tell you your RAM is fine.
+        Three checkpoints, one product line. A 69.1 MB single-point model, a 9.97 MB network diagnostician,
+        and a 14.7 MB system-level flagship that still ships its own Python runtime to tell you your RAM is fine.
         All of it runs locally, because we are not paying for a GPU cluster to uninstall a toolbar.
       </p>
       <p class="body" style="max-width:54ch">
@@ -616,7 +626,7 @@ body{overflow-x:clip}
       <div class="intro-facts">
         <div><span class="n">3</span><span class="k">Model checkpoints</span></div>
         <div><span class="n">0</span><span class="k">Telemetry events</span></div>
-        <div><span class="n">11s</span><span class="k">Median cleanup</span></div>
+        <div><span class="n">1,409</span><span class="k">Tests, passing</span></div>
       </div>
     </div>
   </div>
@@ -628,7 +638,7 @@ body{overflow-x:clip}
       <div class="label">
         <span class="idx">SECTION 02 / FAMILY</span>
         <span class="rule"></span>
-        <span class="eyebrow">Three releases. One installer.</span>
+        <span class="eyebrow">Three releases. One benchmark.</span>
       </div>
       <div>
         <h2 class="display">One family.<br>Three checkpoint releases.</h2>
@@ -644,18 +654,19 @@ body{overflow-x:clip}
     <div class="model-art" aria-hidden="true"><span class="sweep"></span></div>
     <div class="shell">
       <div class="model-top">
-        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 01 / 03 — Nano</span></div>
-        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Open-weight · 1.9 MB</span>
+        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 01 / 03 — Nano · v3.0.31</span></div>
+        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Open-weight · MIT · 69.1 MB</span>
       </div>
       <h2 class="display model-name">KERN-1 Nano
         <span>CDriveCleaner · single-point frontier</span>
       </h2>
       <div class="model-body">
         <div class="model-copy">
-          <p>A 1.9 MB open-weight model with the narrowest context window we could ethically ship.
-            It inspects one folder, deletes what nobody has opened since 2019, and returns to sleep.</p>
-          <p class="punch">No cloud. No account. No updater. No second window.<br>
-            One job, and a 96.4 percent success rate at remembering it.</p>
+          <p>A 69.1 MB open-weight model with the narrowest context window we could ethically ship.
+            It reads the $MFT directly, reconciles every allocated byte on C:, and moves what nobody has
+            opened since 2019 into a quarantine that refuses to be called a recycle bin.</p>
+          <p class="punch">No cloud. No account. No admin. No second window.<br>
+            224 tests, because it deletes nothing by default — cleanup is an atomic rename, reversible for 14 days.</p>
           <div class="meter" style="margin-top:12px">
             <div class="meter-head"><span>C: reclaimed / median run</span><span class="accent">41.2 GB</span></div>
             <div class="meter-track"><span class="meter-fill" style="--v:86%"></span></div>
@@ -663,17 +674,22 @@ body{overflow-x:clip}
           </div>
         </div>
         <dl class="spec-list">
-          <div class="spec-row"><dt>Parameters</dt><dd>1.9 MB</dd></div>
-          <div class="spec-row"><dt>Context window</dt><dd>C:\Windows\Temp</dd></div>
-          <div class="spec-row"><dt>Quantization</dt><dd>INT-8 <em>· smaller than its own icon</em></dd></div>
-          <div class="spec-row"><dt>Latency</dt><dd>11 s median, 4 s warm</dd></div>
+          <div class="spec-row"><dt>Parameters</dt><dd>69.1 MB <em>· .NET 8 bundled</em></dd></div>
+          <div class="spec-row"><dt>Context window</dt><dd>C:\ · 2.28M MFT records</dd></div>
+          <div class="spec-row"><dt>Quantization</dt><dd>MIT <em>· installer only</em></dd></div>
+          <div class="spec-row"><dt>Latency</dt><dd>12.1 s MFT <em>· 36.4 s fallback</em></dd></div>
           <div class="spec-row"><dt>Reboot required</dt><dd>Never</dd></div>
           <div class="spec-row"><dt>Telemetry</dt><dd>None, structurally</dd></div>
           <div class="spec-row"><dt>Benchmark</dt><dd>41.2 GB / run<sup style="color:var(--accent)">*</sup></dd></div>
+          <div class="spec-row"><dt>Version</dt><dd>v3.0.31 <em>· 2026-12-07</em></dd></div>
         </dl>
       </div>
       <div class="model-foot">
-        <span class="mono">CDriveCleaner.exe · 1.9 MB · no dependencies</span>
+        <span class="mono">CDriveCleaner.exe · 69.1 MB · MIT · no .NET install required</span>
+        <div class="model-links">
+          <a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/latest" target="_blank" rel="noopener">GitHub Release ↗</a>
+          <a href="https://gitee.com/guoyu901010/CDriveCleaner/releases" target="_blank" rel="noopener">Gitee Mirror ↗</a>
+        </div>
         <p class="model-note">*Measured on our benchmark suite. The suite is one laptop. The laptop is ours.
           Statistically significant at p &lt; 0.05 if you round generously.</p>
       </div>
@@ -684,19 +700,19 @@ body{overflow-x:clip}
     <div class="model-art" aria-hidden="true"><span class="sweep"></span></div>
     <div class="shell">
       <div class="model-top">
-        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 02 / 03 — Net</span></div>
-        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Open-weight · 12 MB</span>
+        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 02 / 03 — Net · v1.1.3</span></div>
+        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Closed-weight · Rust · 9.97 MB</span>
       </div>
       <h2 class="display model-name">KERN-1 Net
         <span>Net Diagnostic · packet-level observability</span>
       </h2>
       <div class="model-body">
         <div class="model-copy">
-          <p>A 12 MB diagnostic runtime with a 12-millisecond attention span. It watches every packet
-            leave your machine, classifies it as either “fine” or “Windows Update”, and files a report
-            nobody opens until the Wi-Fi blinks.</p>
-          <p class="punch">Coverage: every adapter you own.<br>
-            Confidence: 0.994 σ locally, less once it leaves the router.</p>
+          <p>A 9.97 MB diagnostic runtime with a 12-millisecond attention span. It measures HTTP throughput
+            in both directions, gateway and public ICMP, DNS latency, and the default route — then blames
+            the correct party using evidence instead of vibes.</p>
+          <p class="punch">No admin. No netsh. No automatic fixes.<br>
+            16 concurrent streams, if you insist on proving it with a 10G line.</p>
           <div class="meter" style="margin-top:12px">
             <div class="meter-head"><span>Packets classified / per probe</span><span class="accent">99.1%</span></div>
             <div class="meter-track"><span class="meter-fill" style="--v:99.1%"></span></div>
@@ -704,17 +720,21 @@ body{overflow-x:clip}
           </div>
         </div>
         <dl class="spec-list">
-          <div class="spec-row"><dt>Parameters</dt><dd>12 MB</dd></div>
-          <div class="spec-row"><dt>Context window</dt><dd>Every adapter, one subnet</dd></div>
+          <div class="spec-row"><dt>Parameters</dt><dd>9.97 MB <em>· 3.84 MB MSI</em></dd></div>
+          <div class="spec-row"><dt>Context window</dt><dd>Every adapter · 1–16 streams</dd></div>
           <div class="spec-row"><dt>Method</dt><dd>PING <em>· Probabilistic Interface &amp; Network Guidance</em></dd></div>
-          <div class="spec-row"><dt>Latency</dt><dd>0.4 ms, loopback</dd></div>
+          <div class="spec-row"><dt>Latency</dt><dd>DNS 17 ms <em>· loopback 0.4 ms</em></dd></div>
           <div class="spec-row"><dt>Reboot required</dt><dd>Never</dd></div>
           <div class="spec-row"><dt>Telemetry</dt><dd>None, structurally</dd></div>
           <div class="spec-row"><dt>Benchmark</dt><dd>0.4 ms loopback<sup style="color:var(--accent)">*</sup></dd></div>
+          <div class="spec-row"><dt>Version</dt><dd>v1.1.3 <em>· 2026-11-21</em></dd></div>
         </dl>
       </div>
       <div class="model-foot">
-        <span class="mono">NetDiagnostic.exe · 12 MB · one firewall prompt, politely declined</span>
+        <span class="mono">net-diagnostic.exe · 9.97 MB · MSI 3.84 MB · no WebView2</span>
+        <div class="model-links">
+          <a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/latest" target="_blank" rel="noopener">GitHub Release ↗</a>
+        </div>
         <p class="model-note">*Measured on localhost. Anything past the router is a controlled hallucination
           and is handled by a different department.</p>
       </div>
@@ -725,20 +745,19 @@ body{overflow-x:clip}
     <div class="model-art" aria-hidden="true"><span class="sweep"></span></div>
     <div class="shell">
       <div class="model-top">
-        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 03 / 03 — Pro Max</span></div>
-        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Proprietary · 480 MB</span>
+        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 03 / 03 — Pro Max · v0.27.1</span></div>
+        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Proprietary · 14.7 MB installer</span>
       </div>
       <h2 class="display model-name">KERN-1 Pro Max
         <span>Windows Health Manager · system-level SOTA</span>
       </h2>
       <div class="model-body">
         <div class="model-copy">
-          <p>The flagship. Four hundred and eighty megabytes of system-level attention, most of it an
-            embedded Python runtime, because a model this thorough refuses to run on a diet. It samples
-            temperature, fan curve, SMART data, and the general mood of your machine, then files all of it
-            into a tray icon.</p>
+          <p>The flagship. Seven panels of system-level attention, most of it an embedded Python runtime,
+            because a model this thorough refuses to run on a diet. It scores seven check groups, quarantines
+            junk instead of deleting it, manages startup entries, and files all of it into a tray icon.</p>
           <p class="punch">Deploy to a fleet of one. Or a fleet of nine.<br>
-            Our enterprise team is a shared inbox and a person named Dave.</p>
+            Our enterprise team is a shared inbox, an MSIX, and a person named Dave.</p>
           <div class="meter" style="margin-top:12px">
             <div class="meter-head"><span>System Health Index · t+24h</span><span class="accent">98.7</span></div>
             <div class="meter-track"><span class="meter-fill" style="--v:98.7%"></span></div>
@@ -746,17 +765,21 @@ body{overflow-x:clip}
           </div>
         </div>
         <dl class="spec-list">
-          <div class="spec-row"><dt>Parameters</dt><dd>480 MB <em>· mostly Python</em></dd></div>
-          <div class="spec-row"><dt>Context window</dt><dd>24 sensors × 30 days</dd></div>
+          <div class="spec-row"><dt>Parameters</dt><dd>14.7 MB <em>· 24.7 MB portable</em></dd></div>
+          <div class="spec-row"><dt>Context window</dt><dd>7/7 check groups</dd></div>
           <div class="spec-row"><dt>Method</dt><dd>DOPE <em>· Disk Optimization &amp; Perimeter Engineering</em></dd></div>
-          <div class="spec-row"><dt>Deployment</dt><dd>MSI · GPO · Dave</dd></div>
+          <div class="spec-row"><dt>Deployment</dt><dd>MSI · MSIX · Dave</dd></div>
           <div class="spec-row"><dt>Reboot required</dt><dd>Once, out of respect</dd></div>
           <div class="spec-row"><dt>Telemetry</dt><dd>A postcard, on request</dd></div>
+          <div class="spec-row"><dt>Version</dt><dd>v0.27.1 <em>· 2026-12-09</em></dd></div>
           <div class="spec-row"><dt>Price</dt><dd>Free, with line items</dd></div>
         </dl>
       </div>
       <div class="model-foot">
-        <span class="mono">WindowsHealthManager-Setup.msi · 480 MB · includes a Python runtime you did not ask for</span>
+        <span class="mono">WindowsHealthManager-Setup-0.27.1.exe · 14.7 MB · 1,185 tests</span>
+        <div class="model-links">
+          <a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/latest" target="_blank" rel="noopener">GitHub Release ↗</a>
+        </div>
         <p class="model-note">Enterprise onboarding consists of reading the PDF. The PDF is 214 pages.
           Page 1 is the table of contents; page 214 is an apology.</p>
       </div>
@@ -906,23 +929,28 @@ body{overflow-x:clip}
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Footprint</th><td>1.9 MB</td><td>12 MB</td><td>480 MB <span class="tag">runtime</span></td></tr>
+          <tr><th scope="row">Version</th><td>v3.0.31 <span class="tag">2026-12-07</span></td><td>v1.1.3 <span class="tag">2026-11-21</span></td><td>v0.27.1 <span class="tag">2026-12-09</span></td></tr>
+          <tr><th scope="row">Footprint</th><td>69.1 MB <span class="tag">.exe</span></td><td>9.97 MB <span class="tag">.exe</span></td><td>14.7 MB <span class="tag">installer</span></td></tr>
+          <tr><th scope="row">Runtime</th><td>.NET 8</td><td>Rust</td><td>Python + PySide6</td></tr>
+          <tr><th scope="row">License</th><td>MIT</td><td>Private</td><td>Private <span class="tag">with a PDF</span></td></tr>
+          <tr><th scope="row">Tests</th><td>224</td><td>CI-gated</td><td>1,185</td></tr>
           <tr><th scope="row">Telemetry</th><td class="none">None</td><td class="none">None</td><td>A postcard, on request</td></tr>
-          <tr><th scope="row">Connectivity</th><td class="none">None</td><td class="none">None</td><td>Optional, refused by default</td></tr>
+          <tr><th scope="row">Connectivity</th><td class="none">None</td><td>Optional, read-only</td><td>Optional, refused by default</td></tr>
           <tr><th scope="row">Pairing</th><td>Not required</td><td>Not required</td><td>Not required</td></tr>
           <tr><th scope="row">Reboot required</th><td>Never</td><td>Never</td><td>Once, out of respect</td></tr>
-          <tr><th scope="row">Updates</th><td>Never</td><td>Monthly</td><td>Whenever Dave is in</td></tr>
+          <tr><th scope="row">Updates</th><td>On request</td><td>On request</td><td>Silent, next launch</td></tr>
           <tr><th scope="row">Benchmark harness</th><td>Ours</td><td>Ours</td><td>Ours, same one</td></tr>
-          <tr><th scope="row">Support</th><td>README</td><td>README, annotated</td><td>A calendar invite</td></tr>
-          <tr><th scope="row">Uninstall</th><td>Delete the .exe</td><td>Delete the .exe</td><td>Contact sales, then delete the .exe</td></tr>
+          <tr><th scope="row">Support</th><td>README</td><td>README + SHA256SUMS</td><td>README, 7 panels</td></tr>
+          <tr><th scope="row">Uninstall</th><td>Delete the .exe</td><td>Uninstall the MSI</td><td>Settings → Apps, then a PDF</td></tr>
           <tr><th scope="row">Price</th><td>Free</td><td>Free</td><td>Free, with line items</td></tr>
+          <tr><th scope="row">Download</th><td><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/latest" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://gitee.com/guoyu901010/CDriveCleaner/releases" target="_blank" rel="noopener">Gitee ↗</a></td><td><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/latest" target="_blank" rel="noopener">GitHub ↗</a></td><td><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/latest" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
         </tbody>
       </table>
     </div>
     <div class="specs-mobile" id="specsMobile"></div>
     <div class="table-note">
       <span>* Complicated builds may require a reboot. We define "never" as "not during this demo".</span>
-      <span>Availability: direct download, or ask Dave.</span>
+      <span>Availability: GitHub Releases · Gitee mirror for the C: drive.</span>
     </div>
   </div>
 </section>
@@ -1042,18 +1070,20 @@ body{overflow-x:clip}
         <h3>Abstract</h3>
         <div>
           <p>We introduce KERN, a family of three Windows utilities presented, against our better judgement,
-            as a model family. KERN-1 Nano (1.9 MB, open-weight) addresses C: drive exhaustion through a
-            single-shot reclamation policy; KERN-1 Net (12 MB) extends the same methodology to packet-level
-            observability; KERN-1 Pro Max (480 MB) extends it further, to system-level telemetry and
-            enterprise procurement, in that order. Across 40 runs on a held-out laptop, we observe a median
-            recovery of 41.2 GB and a System Health Index of 98.7, while the control condition — doing
-            nothing — recovers a statistically indistinguishable 41.2 GB. We report this result, and then
-            do not discuss it again.</p>
+            as a model family. KERN-1 Nano (v3.0.31, 69.1 MB, MIT) addresses C: drive exhaustion through a
+            single-shot reclamation policy built on direct $MFT reads and a 14-day reversible quarantine;
+            KERN-1 Net (v1.1.3, 9.97 MB, Rust) extends the same methodology to packet-level observability;
+            KERN-1 Pro Max (v0.27.1, 14.7 MB installer, Python + PySide6) extends it further, to system-level
+            telemetry and enterprise procurement, in that order. Across 40 runs on a held-out laptop, we
+            observe a median recovery of 41.2 GB and a System Health Index of 98.7, while the control
+            condition — doing nothing — recovers a statistically indistinguishable 41.2 GB. We report this
+            result, and then do not discuss it again.</p>
           <p>Our method, DOPE (Disk Optimization &amp; Perimeter Engineering), replaces the attention
-            mechanism with folder traversal and the scaling law with a progress bar. All artifacts are
-            open-weight, except the ones that are not, which are bundled.</p>
-          <p class="keywords">Keywords: disk reclamation · thermodynamic stability · open-weight ·
-            single-point frontier · packet loss · task manager · Dave</p>
+            mechanism with folder traversal and the scaling law with a progress bar. The family is validated
+            by 224, CI, and 1,185 tests respectively — a number that grows whenever someone opens a pull
+            request. All artifacts are open-weight, except the ones that are not, which are bundled.</p>
+          <p class="keywords">Keywords: disk reclamation · thermodynamic stability · open-weight-ish ·
+            $MFT · quarantine · packet loss · task manager · Dave</p>
         </div>
       </div>
 
@@ -1065,9 +1095,9 @@ body{overflow-x:clip}
         </div>
         <div class="paper-sec">
           <h4>2 · Method</h4>
-          <p>We train nothing. DOPE is a two-pass method: pass one is the scan, pass two is the second scan,
-            included for confidence. Deletion candidates are selected conservatively; anything named
-            “final_final_v3” is protected by policy.</p>
+          <p>We train nothing. DOPE is a two-pass method: pass one reads the $MFT, pass two is the second
+            scan, included for confidence (the first one finished in 12.1 seconds). Deletion candidates are
+            selected conservatively; anything named “final_final_v3” is protected by policy.</p>
         </div>
         <div class="paper-sec">
           <h4>3 · Results</h4>
@@ -1106,8 +1136,9 @@ body{overflow-x:clip}
   eprint       = {2601.00001},
   archivePrefix = {arXiv},
   primaryClass = {cs.SE},
-  url          = {https://kern.example/paper},
-  note         = {Preprint. Under review, in spirit.}
+  version      = {3.0.31 / 1.1.3 / 0.27.1},
+  url          = {https://guoyu901010.github.io/},
+  note         = {Preprint. Under review, in spirit. Releases: v3.0.31, v1.1.3, v0.27.1.}
 }</pre>
       </div>
     </div>
@@ -1125,6 +1156,8 @@ body{overflow-x:clip}
         <li><span class="mark">‡</span><span>No AI generated any file on your C: drive. One AI generated this
           page's confidence.</span></li>
         <li><span class="mark">§</span><span>Reboot Required: Never — unless you have used Windows before.</span></li>
+        <li><span class="mark">&para;</span><span>Version numbers, file sizes, and test counts are real as of 2026-12-09.
+          The benchmarks remain speculative fiction, which is the point.</span></li>
       </ol>
       <div class="stack-sm">
         <p class="zh">本页由人类、排版网格与咖啡共同驱动。<br>
@@ -1143,10 +1176,16 @@ body{overflow-x:clip}
         <div class="mono" style="margin-top:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase">
           The most unnecessarily serious system utility family.
         </div>
+        <div class="footer-links">
+          <a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/latest" target="_blank" rel="noopener">CDriveCleaner · v3.0.31</a>
+          <a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/latest" target="_blank" rel="noopener">Net Diagnostic · v1.1.3</a>
+          <a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/latest" target="_blank" rel="noopener">Health Manager · v0.27.1</a>
+          <a href="https://gitee.com/guoyu901010/CDriveCleaner/releases" target="_blank" rel="noopener">Gitee mirror ↗</a>
+        </div>
       </div>
       <div class="footer-meta">
         <a href="#hero" class="to-top"><span>Back to top</span><span class="arw"></span></a>
-        <span style="margin-top:14px">KERN-1 · Model card v1.0.0</span>
+        <span style="margin-top:14px">KERN-1 · Model card v1.1.0</span>
         <span>Built from a single HTML file</span>
         <span>Rendered locally · no cookies, no cookies</span>
       </div>
