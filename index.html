@@ -520,6 +520,7 @@ pre.bibtex .field{color:var(--fg-faint)}
   .reveal{opacity:1;transform:none}
 }
 html{scroll-behavior:smooth}
+body{overflow-x:clip}
 .panel.in .bar-fill{width:var(--w)}
 .panel.in .gauge .val{stroke-dasharray:var(--arc)}
 .paper .abstract p{color:var(--fg-dim)}
@@ -569,8 +570,8 @@ html{scroll-behavior:smooth}
     </div>
     <p class="hero-decl">
       A family of Windows utilities, released with the gravity usually reserved for
-      models that might take our jobs. One frees space on your C: drive. One monitors
-      your machine. <b>The third one has a launch event.</b>
+      models that might take our jobs. One frees space on your C: drive. One diagnoses
+      your network. <b>The third one has a launch event.</b>
     </p>
   </div>
 
@@ -604,9 +605,9 @@ html{scroll-behavior:smooth}
         It asked for a whitepaper.
       </p>
       <p class="body-lg" style="max-width:52ch">
-        Three checkpoints, one product line. A 1.9 MB single-point model, a 42 MB system-level flagship,
-        and a suite that ships the other two inside an installer with opinions. All of it runs locally,
-        because we are not paying for a GPU cluster to uninstall a toolbar.
+        Three checkpoints, one product line. A 1.9 MB single-point model, a 12 MB network diagnostician,
+        and a 480 MB system-level flagship that ships its own Python runtime to tell you your RAM is fine.
+        All of it runs locally, because we are not paying for a GPU cluster to uninstall a toolbar.
       </p>
       <p class="body" style="max-width:54ch">
         We evaluated each release on a held-out set of our own laptops. The results generalized
@@ -683,38 +684,39 @@ html{scroll-behavior:smooth}
     <div class="model-art" aria-hidden="true"><span class="sweep"></span></div>
     <div class="shell">
       <div class="model-top">
-        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 02 / 03 — Flagship</span></div>
-        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Open-weight · 42 MB</span>
+        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 02 / 03 — Net</span></div>
+        <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Open-weight · 12 MB</span>
       </div>
-      <h2 class="display model-name">KERN-1
-        <span>Windows Health Manager · system-level SOTA</span>
+      <h2 class="display model-name">KERN-1 Net
+        <span>Net Diagnostic · packet-level observability</span>
       </h2>
       <div class="model-body">
         <div class="model-copy">
-          <p>The flagship. Forty-two megabytes of attention spread across every sensor your motherboard
-            was too shy to expose. Temperature, fan curve, SMART data, and the general mood of your machine.</p>
-          <p class="punch">Thermodynamically stable. We measured it, measured it again,
-            and then a third time for the paper.</p>
+          <p>A 12 MB diagnostic runtime with a 12-millisecond attention span. It watches every packet
+            leave your machine, classifies it as either “fine” or “Windows Update”, and files a report
+            nobody opens until the Wi-Fi blinks.</p>
+          <p class="punch">Coverage: every adapter you own.<br>
+            Confidence: 0.994 σ locally, less once it leaves the router.</p>
           <div class="meter" style="margin-top:12px">
-            <div class="meter-head"><span>System Health Index · t+24h</span><span class="accent">98.7</span></div>
-            <div class="meter-track"><span class="meter-fill" style="--v:98.7%"></span></div>
+            <div class="meter-head"><span>Packets classified / per probe</span><span class="accent">99.1%</span></div>
+            <div class="meter-track"><span class="meter-fill" style="--v:99.1%"></span></div>
             <div class="meter-scale"><span>0</span><span>50</span><span>100</span></div>
           </div>
         </div>
         <dl class="spec-list">
-          <div class="spec-row"><dt>Parameters</dt><dd>42 MB</dd></div>
-          <div class="spec-row"><dt>Context window</dt><dd>24 sensors × 30 days</dd></div>
-          <div class="spec-row"><dt>Method</dt><dd>DOPE <em>· Disk Optimization &amp; Perimeter Engineering</em></dd></div>
-          <div class="spec-row"><dt>Stability</dt><dd>0.991 σ, thermodynamic</dd></div>
+          <div class="spec-row"><dt>Parameters</dt><dd>12 MB</dd></div>
+          <div class="spec-row"><dt>Context window</dt><dd>Every adapter, one subnet</dd></div>
+          <div class="spec-row"><dt>Method</dt><dd>PING <em>· Probabilistic Interface &amp; Network Guidance</em></dd></div>
+          <div class="spec-row"><dt>Latency</dt><dd>0.4 ms, loopback</dd></div>
           <div class="spec-row"><dt>Reboot required</dt><dd>Never</dd></div>
           <div class="spec-row"><dt>Telemetry</dt><dd>None, structurally</dd></div>
-          <div class="spec-row"><dt>Benchmark</dt><dd>See §3.2, which we also wrote</dd></div>
+          <div class="spec-row"><dt>Benchmark</dt><dd>0.4 ms loopback<sup style="color:var(--accent)">*</sup></dd></div>
         </dl>
       </div>
       <div class="model-foot">
-        <span class="mono">WindowsHealthManager.exe · 42 MB · tray-resident</span>
-        <p class="model-note">DOPE replaces the previous method, PREACH (Perimeter Reporting &amp; Event
-          Acknowledgement), which measured the same numbers more slowly.</p>
+        <span class="mono">NetDiagnostic.exe · 12 MB · one firewall prompt, politely declined</span>
+        <p class="model-note">*Measured on localhost. Anything past the router is a controlled hallucination
+          and is handled by a different department.</p>
       </div>
     </div>
   </article>
@@ -723,36 +725,38 @@ html{scroll-behavior:smooth}
     <div class="model-art" aria-hidden="true"><span class="sweep"></span></div>
     <div class="shell">
       <div class="model-top">
-        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 03 / 03 — Suite</span></div>
+        <div class="model-rel"><span class="tick"></span><span class="eyebrow">Release 03 / 03 — Pro Max</span></div>
         <span class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase">Proprietary · 480 MB</span>
       </div>
       <h2 class="display model-name">KERN-1 Pro Max
-        <span>Health Manager Pro Max · enterprise deployment</span>
+        <span>Windows Health Manager · system-level SOTA</span>
       </h2>
       <div class="model-body">
         <div class="model-copy">
-          <p>The same weights, wrapped in an MSI, a license file, and 480 MB of documentation nobody
-            requested. Includes KERN-1 Nano and KERN-1, because we checked twice, in a meeting.</p>
+          <p>The flagship. Four hundred and eighty megabytes of system-level attention, most of it an
+            embedded Python runtime, because a model this thorough refuses to run on a diet. It samples
+            temperature, fan curve, SMART data, and the general mood of your machine, then files all of it
+            into a tray icon.</p>
           <p class="punch">Deploy to a fleet of one. Or a fleet of nine.<br>
             Our enterprise team is a shared inbox and a person named Dave.</p>
           <div class="meter" style="margin-top:12px">
-            <div class="meter-head"><span>Fleet coverage / licensed seats</span><span class="accent">1 of 1</span></div>
-            <div class="meter-track"><span class="meter-fill" style="--v:100%"></span></div>
-            <div class="meter-scale"><span>0</span><span>500</span><span>1,000</span></div>
+            <div class="meter-head"><span>System Health Index · t+24h</span><span class="accent">98.7</span></div>
+            <div class="meter-track"><span class="meter-fill" style="--v:98.7%"></span></div>
+            <div class="meter-scale"><span>0</span><span>50</span><span>100</span></div>
           </div>
         </div>
         <dl class="spec-list">
-          <div class="spec-row"><dt>Parameters</dt><dd>480 MB <em>· mostly PDF</em></dd></div>
-          <div class="spec-row"><dt>Context window</dt><dd>Entire fleet, optionally</dd></div>
+          <div class="spec-row"><dt>Parameters</dt><dd>480 MB <em>· mostly Python</em></dd></div>
+          <div class="spec-row"><dt>Context window</dt><dd>24 sensors × 30 days</dd></div>
+          <div class="spec-row"><dt>Method</dt><dd>DOPE <em>· Disk Optimization &amp; Perimeter Engineering</em></dd></div>
           <div class="spec-row"><dt>Deployment</dt><dd>MSI · GPO · Dave</dd></div>
-          <div class="spec-row"><dt>SLA</dt><dd>Best effort, human hours</dd></div>
           <div class="spec-row"><dt>Reboot required</dt><dd>Once, out of respect</dd></div>
           <div class="spec-row"><dt>Telemetry</dt><dd>A postcard, on request</dd></div>
           <div class="spec-row"><dt>Price</dt><dd>Free, with line items</dd></div>
         </dl>
       </div>
       <div class="model-foot">
-        <span class="mono">KERNSuite.msi · 480 MB · includes a shortcut you did not ask for</span>
+        <span class="mono">WindowsHealthManager-Setup.msi · 480 MB · includes a Python runtime you did not ask for</span>
         <p class="model-note">Enterprise onboarding consists of reading the PDF. The PDF is 214 pages.
           Page 1 is the table of contents; page 214 is an apology.</p>
       </div>
@@ -787,13 +791,15 @@ html{scroll-behavior:smooth}
         </figcaption>
         <div class="bars">
           <div class="bar"><span class="bar-name hi">KERN-1 Nano</span><span class="bar-track"><span class="bar-fill hi" style="--w:100%"></span></span><span class="bar-val hi">41.2</span></div>
-          <div class="bar"><span class="bar-name hi">KERN-1</span><span class="bar-track"><span class="bar-fill hi" style="--w:93.9%"></span></span><span class="bar-val hi">38.7</span></div>
+          <div class="bar"><span class="bar-name hi">KERN-1 Net</span><span class="bar-track"><span class="bar-fill hi" style="--w:93.9%"></span></span><span class="bar-val hi">38.7</span></div>
           <div class="bar"><span class="bar-name hi">KERN-1 Pro Max</span><span class="bar-track"><span class="bar-fill hi" style="--w:94.7%"></span></span><span class="bar-val hi">39.0</span></div>
           <div class="bar"><span class="bar-name">Windows Disk Cleanup</span><span class="bar-track"><span class="bar-fill" style="--w:1.5%"></span></span><span class="bar-val">0.6</span></div>
           <div class="bar"><span class="bar-name">Doing nothing (control)</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val">41.2</span></div>
         </div>
         <p class="panel-note">Control group reclaimed 41.2 GB because the recycle bin was already full.
-          We are reporting this because the reviewers asked, not because it changes anything.</p>
+          We are reporting this because the reviewers asked, not because it changes anything.
+          KERN-1 Net is included for completeness; it does not clean disks, which reviewers called its
+          strongest result.</p>
       </figure>
 
       <figure class="panel">
@@ -824,7 +830,7 @@ html{scroll-behavior:smooth}
           <text x="277" y="158">we closed the installer</text>
           <text x="510" y="26" text-anchor="end" style="fill:#8fb2ff">98.7</text>
         </svg>
-        <div class="chart-legend"><span><i></i>KERN-1, measured hourly</span><span><i class="dash"></i>Human expectation</span></div>
+        <div class="chart-legend"><span><i></i>KERN-1 Pro Max, measured hourly</span><span><i class="dash"></i>Human expectation</span></div>
       </figure>
     </div>
 
@@ -895,12 +901,12 @@ html{scroll-behavior:smooth}
           <tr>
             <th scope="col" style="width:26%">Specification</th>
             <th scope="col"><span>Release 01</span><span class="th-name">KERN-1 Nano</span></th>
-            <th scope="col"><span>Release 02</span><span class="th-name">KERN-1</span></th>
+            <th scope="col"><span>Release 02</span><span class="th-name">KERN-1 Net</span></th>
             <th scope="col" class="is-pro"><span style="color:var(--accent)">Release 03 · Pro</span><span class="th-name">KERN-1 Pro Max</span></th>
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Footprint</th><td>1.9 MB</td><td>42 MB</td><td>480 MB <span class="tag">docs</span></td></tr>
+          <tr><th scope="row">Footprint</th><td>1.9 MB</td><td>12 MB</td><td>480 MB <span class="tag">runtime</span></td></tr>
           <tr><th scope="row">Telemetry</th><td class="none">None</td><td class="none">None</td><td>A postcard, on request</td></tr>
           <tr><th scope="row">Connectivity</th><td class="none">None</td><td class="none">None</td><td>Optional, refused by default</td></tr>
           <tr><th scope="row">Pairing</th><td>Not required</td><td>Not required</td><td>Not required</td></tr>
@@ -1020,7 +1026,7 @@ html{scroll-behavior:smooth}
   <div class="shell">
     <div class="paper-inner">
       <span class="eyebrow">SECTION 07 / PREPRINT · NOT PEER REVIEWED, NOT FOR LACK OF ASKING</span>
-      <h2 class="paper-title">KERN: A Family of Open-Weight Windows Utilities for Disk Reclamation and System-Level Comfort</h2>
+      <h2 class="paper-title">KERN: A Family of Open-Weight Windows Utilities for Disk Reclamation, Network Diagnostics, and System-Level Comfort</h2>
       <div class="paper-authors">
         <span>A. Kernel<sup>1</sup></span><span>B. Kernel<sup>1</sup></span><span>C. Kernel<sup>1</sup></span>
         <span>D. Kernel<sup>1</sup></span><span>Dave<sup>2</sup></span>
@@ -1037,16 +1043,17 @@ html{scroll-behavior:smooth}
         <div>
           <p>We introduce KERN, a family of three Windows utilities presented, against our better judgement,
             as a model family. KERN-1 Nano (1.9 MB, open-weight) addresses C: drive exhaustion through a
-            single-shot reclamation policy; KERN-1 (42 MB) extends this to system-level telemetry; KERN-1
-            Pro Max (480 MB) extends it further, to enterprise procurement. Across 40 runs on a held-out
-            laptop, we observe a median recovery of 41.2 GB and a System Health Index of 98.7, while the
-            control condition — doing nothing — recovers a statistically indistinguishable 41.2 GB. We
-            report this result, and then do not discuss it again.</p>
+            single-shot reclamation policy; KERN-1 Net (12 MB) extends the same methodology to packet-level
+            observability; KERN-1 Pro Max (480 MB) extends it further, to system-level telemetry and
+            enterprise procurement, in that order. Across 40 runs on a held-out laptop, we observe a median
+            recovery of 41.2 GB and a System Health Index of 98.7, while the control condition — doing
+            nothing — recovers a statistically indistinguishable 41.2 GB. We report this result, and then
+            do not discuss it again.</p>
           <p>Our method, DOPE (Disk Optimization &amp; Perimeter Engineering), replaces the attention
             mechanism with folder traversal and the scaling law with a progress bar. All artifacts are
             open-weight, except the ones that are not, which are bundled.</p>
           <p class="keywords">Keywords: disk reclamation · thermodynamic stability · open-weight ·
-            single-point frontier · task manager · Dave</p>
+            single-point frontier · packet loss · task manager · Dave</p>
         </div>
       </div>
 
@@ -1064,8 +1071,9 @@ html{scroll-behavior:smooth}
         </div>
         <div class="paper-sec">
           <h4>3 · Results</h4>
-          <p>KERN-1 Nano achieves 41.2 GB. KERN-1 achieves 38.7 GB. Pro Max achieves 39.0 GB. The control
-            achieves 41.2 GB. We present these findings in a chart with a line going up.</p>
+          <p>KERN-1 Nano achieves 41.2 GB. KERN-1 Net achieves 38.7 GB, a figure it had no business
+            producing. KERN-1 Pro Max achieves 39.0 GB. The control achieves 41.2 GB. We present these
+            findings in a chart with a line going up.</p>
         </div>
         <div class="paper-sec">
           <h4>4 · Limitations</h4>
@@ -1091,7 +1099,7 @@ html{scroll-behavior:smooth}
         </div>
         <pre class="bibtex" id="bibtex">@misc{kernel2026kern,
   title        = {KERN: A Family of Open-Weight Windows Utilities for
-                  Disk Reclamation and System-Level Comfort},
+                  Disk Reclamation, Network Diagnostics, and System-Level Comfort},
   author       = {Kernel, A. and Kernel, B. and Kernel, C. and
                   Kernel, D. and Dave},
   year         = {2026},
@@ -1133,7 +1141,7 @@ html{scroll-behavior:smooth}
       <div>
         <div class="footer-mark">KERN</div>
         <div class="mono" style="margin-top:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase">
-          The most unnecessarily serious disk utility family.
+          The most unnecessarily serious system utility family.
         </div>
       </div>
       <div class="footer-meta">
