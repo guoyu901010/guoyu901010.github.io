@@ -2041,4 +2041,15 @@ if (stage && stageHost && overlay && inspectMount) {
 }
 
 </script>
+<script>
+/* Shared-anchor landing: /cdrivecleaner/ and friends redirect to /#product-*; make sure the
+   target section is scrolled into view even if the anchor jump happens before layout settles. */
+(function(){
+  if(!location.hash || location.hash.length < 2) return;
+  var id = decodeURIComponent(location.hash.slice(1));
+  function go(){ var el = document.getElementById(id); if(el) el.scrollIntoView({block:"start"}); }
+  window.addEventListener("load", function(){ setTimeout(go, 80); setTimeout(go, 700); });
+  if(document.readyState === "complete"){ setTimeout(go, 80); setTimeout(go, 700); }
+})();
+</script>
 </body></html>
