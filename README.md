@@ -66,6 +66,18 @@ git add -A && git commit -m "..." && git push origin main
 GitHub Pages 对 HTML/静态资源使用 `Cache-Control: max-age=600`，推送后边缘节点可能缓存旧版本数分钟；
 校验时带 `?cb=<timestamp>` 并强制刷新。
 
+## 分享链接（可独立分享的产品入口）
+
+| 链接 | 落点 |
+| --- | --- |
+| `/cdrivecleaner/` | 产品家族 → CDriveCleaner 卡片 |
+| `/net-diagnostic/` | 产品家族 → Net Diagnostic 卡片 |
+| `/windows-health-manager/` | 产品家族 → Windows Health Manager 卡片 |
+
+这些目录里各有一个极轻量的跳转页（`<meta refresh>` + `location.replace`，目标为 `/#product-*`），
+页面自身在带 hash 打开时会把目标卡片滚动到视口顶部（兼容直接分享 `/#product-*` 的场景）。
+同时提供 `robots.txt` 与 `sitemap.xml`。
+
 ## 校验值
 
 页面下载区的 SHA-256 直接取自 GitHub Releases API 中发布资产的 digest，可在下载行内展开核对。
