@@ -1914,12 +1914,22 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
       fallback();
     });
   }
-  const idle = () => {
-    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-    else setTimeout(start, 700);
+  const idle = (fn) => {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 900 });
+    else setTimeout(fn, 500);
   };
-  if (document.readyState === 'complete') idle();
-  else window.addEventListener('load', idle, { once: true });
+  // Do not wait for window.load: on slow connections self-hosted fonts can
+  // delay it for many seconds. Start shortly after DOMContentLoaded instead,
+  // capped at 2.2s so the 3D never sits idle behind a slow font request.
+  const schedule = () => {
+    const t0 = Date.now();
+    (function poll() {
+      if (document.readyState === 'complete' || Date.now() - t0 > 2200) { idle(start); return; }
+      setTimeout(poll, 250);
+    })();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, { once: true });
+  else schedule();
 })();
 </script>
 <script>
