@@ -400,7 +400,7 @@ html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
 .dl-row > div:nth-child(3){font-size:11px;line-height:1.9;color:rgba(16,18,20,.72);}
 .dl-row > div:nth-child(3) > span:first-child{font-weight:500;color:rgba(16,18,20,.88);}
 .dl-row > div:nth-child(3) code{font-size:10.5px;color:rgba(16,18,20,.5);}
-.dl-row > div:last-child{justify-content:flex-end;}
+.dl-row > div:last-child{justify-content:flex-end;gap:12px 13px;}
 .dl-row > div:last-child > a{white-space:nowrap;}
 .dl-row > div:last-child > a:first-child{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:var(--ink);color:var(--paper-hi)!important;font-size:11px;letter-spacing:.05em;text-decoration:none;transition:background-color .25s;}
 .dl-row > div:last-child > a:first-child:hover{background:var(--orange);color:#fff!important;}
@@ -434,7 +434,11 @@ html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
 #benchmarks .space-y-5 .flex.justify-between{margin-bottom:8px;font-size:11.5px;}
 #benchmarks [class*="bg-manual-ink/25"]{background:repeating-linear-gradient(45deg,rgba(16,18,20,.32) 0 1px,transparent 1px 5px);}
 #benchmarks [class*="bg-manual-ink/40"]{background:repeating-linear-gradient(45deg,rgba(16,18,20,.4) 0 1px,transparent 1px 4px);}
-#benchmarks .bench-panel > div:first-child{flex:1;display:flex;flex-direction:column;}
+.bench-chart-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;}
+#benchmarks [class*="col-span-2"].bench-panel{justify-content:space-between;}
+#benchmarks [class*="col-span-2"].bench-panel .my-6{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#benchmarks svg[class*="w-32"]{width:150px;height:112px;}
+#benchmarks [class*="col-span-2"] .text-2xl{font-size:40px;letter-spacing:-.015em;}
 #benchmarks .bench-panel .h-48{height:auto;flex:1 1 auto;min-height:238px;}
 #benchmarks .bench-panel .h-48 svg{height:100%;}
 #benchmarks .bench-panel .font-mono.text-[11px]{margin-top:14px;}
@@ -443,7 +447,7 @@ html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
 /* ---------- r2c: closing details ---------- */
 .footer-colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid rgba(232,228,220,.16);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.42);}
 .footer-colophon b{font-weight:500;color:var(--orange);letter-spacing:.2em;}
-@media(min-width:901px){.dl-row{grid-template-columns:46px minmax(0,1.15fr) minmax(0,1.2fr) minmax(300px,auto);}}
+@media(min-width:901px){.dl-row{grid-template-columns:46px minmax(0,1.15fr) minmax(0,1.2fr) minmax(320px,auto);}}
 @media(max-width:640px){header a > span:nth-child(2){display:none;}}
 
 </style>
@@ -1019,7 +1023,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </div>
 <!-- Chart 2: Line chart (24-hour curve rising to 98.7) -->
 <div class="lg:col-span-4 bench-panel">
-<div>
+<div class="bench-chart-wrap">
 <div class="flex items-center justify-between pb-4 mb-6 hairline-b">
 <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">系统健康指数</h3>
 <span class="font-mono text-xs font-semibold text-primary">98.7</span>
