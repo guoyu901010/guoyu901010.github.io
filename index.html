@@ -5,6 +5,27 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F1EFE9'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23101214' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D9480F'/%3E%3C/svg%3E"/>
 <title>WINTOOLS — Windows 系统工具套件 | CDriveCleaner · Net Diagnostic · Windows Health Manager</title>
+<meta name="description" content="WINTOOLS：三款真实 Windows 系统工具 —— CDriveCleaner（C 盘空间回收）、Net Diagnostic（网络与链路诊断）、Windows Health Manager（系统健康管理）。零遥测、无需联网、MIT 许可，附 SHA-256 校验与 GitHub Releases 直链下载。"/>
+<meta name="theme-color" content="#F1EFE9"/>
+<link rel="canonical" href="https://guoyu901010.github.io/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="WINTOOLS"/>
+<meta property="og:title" content="WINTOOLS — Windows 系统工具套件"/>
+<meta property="og:description" content="三款真实 Windows 工具：磁盘回收、网络诊断与系统健康管理。零遥测、零联网、MIT，附 SHA-256 与直链下载。"/>
+<meta property="og:url" content="https://guoyu901010.github.io/"/>
+<meta property="og:image" content="https://guoyu901010.github.io/assets/og/og-card.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="zh_CN"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="WINTOOLS — Windows 系统工具套件"/>
+<meta name="twitter:description" content="三款真实 Windows 工具：磁盘回收、网络诊断与系统健康管理。零遥测、零联网、MIT。"/>
+<meta name="twitter:image" content="https://guoyu901010.github.io/assets/og/og-card.png"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://guoyu901010.github.io/#website","url":"https://guoyu901010.github.io/","name":"WINTOOLS","inLanguage":"zh-CN"},{"@type":"SoftwareApplication","name":"CDriveCleaner","softwareVersion":"3.0.31","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner-Setup-3.0.31.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"Net Diagnostic","softwareVersion":"1.1.3","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/NetDiagnostic-1.1.3-x64.msi","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"Windows Health Manager","softwareVersion":"0.27.1","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-Setup-0.27.1.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}
+</script>
 <script>
 try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentElement.classList.add('lang-en'); document.documentElement.lang = 'en'; } } catch (e) {}
 </script>
@@ -450,6 +471,32 @@ html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
 @media(min-width:901px){.dl-row{grid-template-columns:46px minmax(0,1.15fr) minmax(0,1.2fr) minmax(320px,auto);}}
 @media(max-width:640px){header a > span:nth-child(2){display:none;}}
 
+
+/* ---------- R3: mobile index menu ---------- */
+.index-btn{display:none;}
+.index-btn-dot{width:5px;height:5px;background:var(--orange);display:inline-block;margin-right:7px;}
+@media(max-width:1023px){
+  .index-btn{display:inline-flex;align-items:center;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.18em;padding:8px 10px;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease);}
+  .index-btn:hover{background:var(--ink);color:var(--paper-hi);}
+}
+.index-menu{position:fixed;inset:0;z-index:140;background:var(--paper);opacity:0;visibility:hidden;transition:opacity .32s var(--ease),visibility .32s;overflow-y:auto;}
+.index-menu.is-open{opacity:1;visibility:visible;}
+.index-menu::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(16,18,20,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(16,18,20,.06) 1px,transparent 1px);background-size:24px 24px;}
+.index-menu-inner{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,40px) 32px;}
+.index-menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--ink);}
+.index-menu-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute-2);}
+.index-close{border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:7px 11px;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease);}
+.index-close:hover{background:var(--ink);color:var(--paper-hi);}
+.index-menu-nav{display:flex;flex-direction:column;margin-top:6px;}
+.index-menu-nav a{display:grid;grid-template-columns:38px minmax(0,1fr) 24px;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink);transition:color .25s var(--ease),padding-left .25s var(--ease);}
+.index-menu-nav a:hover,.index-menu-nav a.is-active{color:var(--orange);padding-left:6px;}
+.im-num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--orange);}
+.im-label{font-family:var(--display);font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1;letter-spacing:-.01em;}
+.im-arrow{font-family:var(--mono);font-size:13px;color:var(--mute-2);justify-self:end;}
+.index-menu-foot{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute-2);}
+@media(min-width:1024px){.index-menu{display:none;}}
+body.menu-open{overflow:hidden;}
+
 </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white rounded-none shadow-none">
@@ -470,9 +517,11 @@ html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
 <a class="text-manual-ink/75 hover:text-primary transition-colors" href="#downloads">下载</a>
 <a class="text-manual-ink/75 hover:text-primary transition-colors" href="#paper">论文</a>
 <a class="text-manual-ink/75 hover:text-primary transition-colors" href="#footer">联系</a>
+<a class="text-manual-ink/75 hover:text-primary transition-colors" href="/changelog/">变更日志</a>
 </nav>
-<!-- Right: EN language toggle button -->
-<div class="flex items-center gap-3">
+<!-- Right: index menu + EN language toggle -->
+<div class="flex items-center gap-2.5">
+<button class="index-btn" id="index-open" type="button" aria-expanded="false" aria-controls="index-menu"><span class="index-btn-dot"></span>INDEX</button>
 <button class="flex items-center gap-1.5 px-3 py-1.5 solid-box font-mono text-xs font-medium text-manual-ink hover:bg-manual-ink hover:text-manual-bg transition-colors rounded-none" id="lang-toggle" type="button" aria-label="Switch to English">
 <svg aria-hidden="true" class="h-[15px] w-[15px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.9 2.6 14.1 0 17M12 3.5c-2.6 2.9-2.6 14.1 0 17"/></svg>
 <span>EN</span>
@@ -480,6 +529,26 @@ html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
 </div>
 </div>
 </header>
+<!-- Mobile / tablet section index (manual table of contents) -->
+<div class="index-menu" id="index-menu" aria-hidden="true">
+<div class="index-menu-inner">
+<div class="index-menu-head">
+<span class="index-menu-kicker">INDEX / CONTENTS</span>
+<button class="index-close" id="index-close" type="button">CLOSE ×</button>
+</div>
+<nav class="index-menu-nav" aria-label="Section index">
+<a href="#intro"><span class="im-num">01</span><span class="im-label">简介</span><span class="im-arrow">↘</span></a>
+<a href="#family"><span class="im-num">02</span><span class="im-label">产品家族</span><span class="im-arrow">↘</span></a>
+<a href="#benchmarks"><span class="im-num">03</span><span class="im-label">基准测试</span><span class="im-arrow">↘</span></a>
+<a href="#specs"><span class="im-num">04</span><span class="im-label">规格</span><span class="im-arrow">↘</span></a>
+<a href="#downloads"><span class="im-num">05</span><span class="im-label">下载</span><span class="im-arrow">↘</span></a>
+<a href="#paper"><span class="im-num">06</span><span class="im-label">论文</span><span class="im-arrow">↘</span></a>
+<a href="#footer"><span class="im-num">07</span><span class="im-label">联系</span><span class="im-arrow">↘</span></a>
+<a href="/changelog/"><span class="im-num">08</span><span class="im-label">变更日志</span><span class="im-arrow">↗</span></a>
+</nav>
+<div class="index-menu-foot"><span>WINTOOLS · SYS-SUITE</span><span>ZERO CLOUD · ZERO TELEMETRY</span></div>
+</div>
+</div>
 <main class="max-w-[1440px] mx-auto px-6 md:px-10" id="top">
 <!-- 2. 首屏 (Hero Section) -->
 <section class="hero relative hairline-b">
@@ -1369,8 +1438,6 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
     '#intro .hairline-box > div',
     '#family h2',
     '#family article',
-    '#field h2',
-    '#field figure',
     '#benchmarks h2',
     '#benchmarks .hairline-box',
     '#specs h2',
@@ -1667,17 +1734,8 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   "‖ 本页由人类和咖啡共同驱动，未使用 AI 生成任何 C 盘文件。": "‖ This page is powered by humans and coffee. No C: drive files were generated by AI.",
   "© 2025 WINTOOLS. 开放权重 WINDOWS 系统工具套件。": "© 2025 WINTOOLS. An open-weights Windows utility suite.",
   "回到顶部 ↑": "BACK TO TOP ↑",
+  "变更日志": "Changelog",
   "下载与附加资产": "DOWNLOADS & EXTRA ASSETS",
-  "02.5 / 实机画面": "02.5 / FIELD EVIDENCE",
-  "不是渲染图。是一台真实 Windows 机器上正在运行的窗口。": "Not a render. These are windows running on a real Windows machine.",
-  "三张截图分别来自三套已安装构建，窗口以 PrintWindow 抓取、裁去边框。我们没有调整分辨率、没有补数据，也没有在截图上加发光滤镜——尽管我们很想。": "All three screenshots come from three installed builds; windows were captured with PrintWindow and cropped of their frames. We did not touch the resolution, we did not patch in data, and we did not add a glow filter—though we really wanted to.",
-  "FIG 02.5.1 // CDRIVECLEANER — 总览 · C: 本地系统卷": "FIG 02.5.1 // CDRIVECLEANER — OVERVIEW · C: LOCAL SYSTEM VOLUME",
-  "FIG 02.5.2 // NET DIAGNOSTIC — 互联网诊断工作台 · 等待诊断": "FIG 02.5.2 // NET DIAGNOSTIC — INTERNET DIAGNOSTICS · AWAITING RUN",
-  "FIG 02.5.3 // WINDOWS HEALTH MANAGER — 概览体检 · 系统综合评分": "FIG 02.5.3 // WINDOWS HEALTH MANAGER — OVERVIEW CHECKUP · SYSTEM SCORE",
-  "1920 × 1040 · 实机抓取": "1920 × 1040 · CAPTURED LIVE",
-  "1920 × 1017 · 实机抓取": "1920 × 1017 · CAPTURED LIVE",
-  "1936 × 1056 · 实机抓取": "1936 × 1056 · CAPTURED LIVE",
-  "* 截图拍摄于我们按下任何「开始扫描 / 立即体检」之前。空状态是真实的，懒也是。": "* Screenshots were taken before we pressed any “Start Scan / Run Checkup.” The empty states are real. So is the laziness.",
   "附加资产 / ADDITIONAL DISTRIBUTIONS": "ADDITIONAL DISTRIBUTIONS",
   "便携构建、MSIX 与企业部署包 · 同一发布页校验": "Portable builds, MSIX, and enterprise deployment packages · verified on the same release page",
   "CDriveCleaner.exe · 便携单文件": "CDriveCleaner.exe · portable single file",
@@ -2271,6 +2329,45 @@ if (stage && stageHost && overlay && inspectMount) {
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   addEventListener('resize', update, { passive: true });
   update();
+})();
+</script>
+<script>
+/* mobile section index menu */
+(() => {
+  const menu = document.getElementById('index-menu');
+  const openBtn = document.getElementById('index-open');
+  const closeBtn = document.getElementById('index-close');
+  if (!menu || !openBtn || !closeBtn) return;
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let lastFocus = null;
+  function markActive() {
+    const line = window.scrollY + window.innerHeight * 0.35;
+    let active = null;
+    targets.forEach((sec) => { if (sec.getBoundingClientRect().top + window.scrollY <= line) active = sec; });
+    links.forEach((a) => a.classList.toggle('is-active', !!active && a.getAttribute('href') === '#' + active.id));
+  }
+  function open() {
+    lastFocus = document.activeElement;
+    menu.classList.add('is-open');
+    menu.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    markActive();
+    closeBtn.focus();
+  }
+  function close() {
+    menu.classList.remove('is-open');
+    menu.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('menu-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  links.forEach((a) => a.addEventListener('click', () => close()));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) close(); });
+  window.addEventListener('scroll', () => { if (menu.classList.contains('is-open')) markActive(); }, { passive: true });
 })();
 </script>
 </body></html>
