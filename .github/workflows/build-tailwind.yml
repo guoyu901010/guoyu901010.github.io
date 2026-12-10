@@ -1,0 +1,40 @@
+name: Build Tailwind CSS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "tailwind.config.js"
+      - "tailwind.input.css"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tailwind-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compile utilities
+        run: npx --yes tailwindcss@3.4.19 -c tailwind.config.js -i tailwind.input.css -o assets/tailwind.css --minify
+      - name: Commit regenerated CSS
+        run: |
+          if git diff --quiet -- assets/tailwind.css; then
+            echo "assets/tailwind.css already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/tailwind.css
+          git commit -m "chore: rebuild tailwind css [skip ci]"
+          git push
