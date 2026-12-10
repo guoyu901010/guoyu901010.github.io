@@ -12,15 +12,14 @@ try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentEle
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+    "three": "./assets/three.module.js",
+    "three/addons/": "./assets/addons/"
   }
 }
 </script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script id="tailwind-config">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link href="assets/fonts/fonts.css" rel="stylesheet"/><script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
       theme: {
@@ -33,8 +32,8 @@ try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentEle
             "manual-ink": "#101214"
           },
           fontFamily: {
-            "display": ["'Archivo Narrow'", "'Noto Sans SC'", "sans-serif"],
-            "sans": ["'IBM Plex Sans'", "'Noto Sans SC'", "sans-serif"],
+            "display": ["'Archivo Narrow'", "'PingFang SC'", "'Hiragino Sans GB'", "'Microsoft YaHei'", "'Noto Sans CJK SC'", "sans-serif"],
+            "sans": ["'IBM Plex Sans'", "'PingFang SC'", "'Hiragino Sans GB'", "'Microsoft YaHei'", "'Noto Sans CJK SC'", "sans-serif"],
             "mono": ["'IBM Plex Mono'", "monospace"]
           },
           borderRadius: {
@@ -55,10 +54,23 @@ try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentEle
         linear-gradient(to right, rgba(16, 18, 20, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(16, 18, 20, 0.06) 1px, transparent 1px);
       background-size: 24px 24px;
-      font-family: 'IBM Plex Sans', 'Noto Sans SC', sans-serif;
+      font-family: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
     }
     .hairline-border {
       border-color: rgba(16, 18, 20, 0.2);
+    }
+    .sha-toggle {
+      list-style: none;
+    }
+    .sha-toggle::-webkit-details-marker {
+      display: none;
+    }
+    .sha-caret {
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+    details[open] .sha-caret {
+      transform: rotate(45deg);
     }
     .hairline-b {
       border-bottom: 1px solid rgba(16, 18, 20, 0.2);
@@ -246,7 +258,7 @@ html.lang-en #paper h2{max-width:58rem;}
 <!-- Right: EN language toggle button -->
 <div class="flex items-center gap-3">
 <button class="flex items-center gap-1.5 px-3 py-1.5 solid-box font-mono text-xs font-medium text-manual-ink hover:bg-manual-ink hover:text-manual-bg transition-colors rounded-none" id="lang-toggle" type="button" aria-label="Switch to English">
-<span class="material-symbols-outlined text-[15px]">language</span>
+<svg aria-hidden="true" class="h-[15px] w-[15px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.9 2.6 14.1 0 17M12 3.5c-2.6 2.9-2.6 14.1 0 17"/></svg>
 <span>EN</span>
 </button>
 </div>
@@ -555,7 +567,7 @@ html.lang-en #paper h2{max-width:58rem;}
 <div class="mt-8 hairline-box bg-manual-bg scroll-mt-24" id="downloads">
 <div class="flex flex-wrap items-end justify-between gap-3 p-5 hairline-b">
 <h3 class="font-mono text-xs font-semibold tracking-wider text-manual-ink">软件下载 / SOFTWARE DOWNLOADS</h3>
-<span class="font-mono text-[10px] text-manual-ink/50">DIRECT FROM GITHUB RELEASES · SHA-256 ON RELEASE PAGE</span>
+<span class="font-mono text-[10px] text-manual-ink/50">DIRECT FROM GITHUB RELEASES · SHA-256 BELOW</span>
 </div>
 <div class="divide-y divide-manual-ink/15">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center">
@@ -565,6 +577,10 @@ html.lang-en #paper h2{max-width:58rem;}
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
 <span class="text-manual-ink/80">CDriveCleaner-Setup-3.0.31.exe</span><br><span>EXE · 138.2 MiB · Windows 10/11 x64</span>
+<details class="group mt-2">
+<summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
+<code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">02d754ce53b46686f633405cf6d611f769d60610c28ec34284e0384624743273</code>
+</details>
 </div>
 <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-x-3 gap-y-1">
 <a class="inline-flex items-center gap-2 px-3 py-2 bg-manual-ink text-manual-bg font-mono text-[11px] hover:bg-primary transition-colors" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner-Setup-3.0.31.exe" target="_blank" rel="noopener noreferrer">下载安装包 ↗</a>
@@ -579,6 +595,10 @@ html.lang-en #paper h2{max-width:58rem;}
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
 <span class="text-manual-ink/80">NetDiagnostic-1.1.3-x64.msi</span><br><span>MSI · 3.84 MiB · Windows 10/11 x64</span>
+<details class="group mt-2">
+<summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
+<code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">a0f74c2734ea832cfc022274061089023ebfb69d31d8397e8428f4283f8547e8</code>
+</details>
 </div>
 <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-x-3 gap-y-1">
 <a class="inline-flex items-center gap-2 px-3 py-2 bg-manual-ink text-manual-bg font-mono text-[11px] hover:bg-primary transition-colors" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/NetDiagnostic-1.1.3-x64.msi" target="_blank" rel="noopener noreferrer">下载安装包 ↗</a>
@@ -592,6 +612,10 @@ html.lang-en #paper h2{max-width:58rem;}
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
 <span class="text-manual-ink/80">WindowsHealthManager-Setup-0.27.1.exe</span><br><span>EXE · 14.7 MiB · Windows 10/11 x64</span>
+<details class="group mt-2">
+<summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
+<code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">245f6873b49b690d4006d34fd1623db0a9e27b129d69c49107ba3953765307fb</code>
+</details>
 </div>
 <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-x-3 gap-y-1">
 <a class="inline-flex items-center gap-2 px-3 py-2 bg-manual-ink text-manual-bg font-mono text-[11px] hover:bg-primary transition-colors" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-Setup-0.27.1.exe" target="_blank" rel="noopener noreferrer">下载安装包 ↗</a>
