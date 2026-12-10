@@ -8,7 +8,7 @@
 <script>
 try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentElement.classList.add('lang-en'); document.documentElement.lang = 'en'; } } catch (e) {}
 </script>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="assets/tailwind.css" rel="stylesheet"/>
 <script type="importmap">
 {
   "imports": {
@@ -19,33 +19,7 @@ try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentEle
 </script>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link href="assets/fonts/fonts.css" rel="stylesheet"/><script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#D9480F",
-            "background-light": "#f8f6f6",
-            "background-dark": "#221510",
-            "manual-bg": "#F1EFE9",
-            "manual-ink": "#101214"
-          },
-          fontFamily: {
-            "display": ["'Archivo Narrow'", "'PingFang SC'", "'Hiragino Sans GB'", "'Microsoft YaHei'", "'Noto Sans CJK SC'", "sans-serif"],
-            "sans": ["'IBM Plex Sans'", "'PingFang SC'", "'Hiragino Sans GB'", "'Microsoft YaHei'", "'Noto Sans CJK SC'", "sans-serif"],
-            "mono": ["'IBM Plex Mono'", "monospace"]
-          },
-          borderRadius: {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-        },
-      },
-    }
-  </script>
+<link href="assets/fonts/fonts.css" rel="stylesheet"/>
 <style>
     body {
       background-color: #F1EFE9;
