@@ -5,6 +5,9 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F1EFE9'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23101214' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D9480F'/%3E%3C/svg%3E"/>
 <title>WINTOOLS — Windows 系统工具套件 | CDriveCleaner · Net Diagnostic · Windows Health Manager</title>
+<script>
+try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentElement.classList.add('lang-en'); document.documentElement.lang = 'en'; } } catch (e) {}
+</script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script type="importmap">
 {
@@ -215,6 +218,10 @@ body.inspecting{overflow:hidden;}
   .js-reveal{opacity:1;transform:none;}
 }
 
+/* English typography tuning */
+html.lang-en header nav{gap:1.1rem;font-size:.8125rem;}
+html.lang-en h1{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.02em;}
+html.lang-en #paper h2{max-width:58rem;}
 </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white rounded-none shadow-none">
@@ -238,7 +245,7 @@ body.inspecting{overflow:hidden;}
 </nav>
 <!-- Right: EN language toggle button -->
 <div class="flex items-center gap-3">
-<button class="flex items-center gap-1.5 px-3 py-1.5 solid-box font-mono text-xs font-medium text-manual-ink hover:bg-manual-ink hover:text-manual-bg transition-colors rounded-none" id="lang-toggle" type="button">
+<button class="flex items-center gap-1.5 px-3 py-1.5 solid-box font-mono text-xs font-medium text-manual-ink hover:bg-manual-ink hover:text-manual-bg transition-colors rounded-none" id="lang-toggle" type="button" aria-label="Switch to English">
 <span class="material-symbols-outlined text-[15px]">language</span>
 <span>EN</span>
 </button>
@@ -1030,11 +1037,7 @@ body.inspecting{overflow:hidden;}
   const langBtn = document.getElementById('lang-toggle');
   if (langBtn) {
     langBtn.addEventListener('click', () => {
-      const label = langBtn.querySelector('span:last-child');
-      if (!label) return;
-      const nowEN = label.textContent.trim() === 'EN';
-      label.textContent = nowEN ? '中' : 'EN';
-      showToast(nowEN ? 'EN 版本将在 v1.1 检查点发布。本页保持中文，以维护伪学术严谨性。' : '中文版本已恢复。');
+      window.WINTOOLS_I18N?.toggle();
     });
   }
 
@@ -1195,7 +1198,10 @@ body.inspecting{overflow:hidden;}
         }
       }
       copyBtn.textContent = ok ? 'COPIED ✓' : 'SELECT & COPY';
-      showToast(ok ? 'BibTeX 已复制。请引用我们，并引用我们的自我引用。' : '浏览器拒绝了剪贴板访问，请手动选择文本。');
+      const T = (zh, en) => (window.WINTOOLS_I18N ? window.WINTOOLS_I18N.t(zh, en) : zh);
+      showToast(ok
+        ? T('BibTeX 已复制。请引用我们，并引用我们的自我引用。', 'BibTeX copied. Please cite us, and cite our self-citation.')
+        : T('浏览器拒绝了剪贴板访问，请手动选择文本。', 'The browser denied clipboard access. Please select the text manually.'));
       setTimeout(() => { copyBtn.textContent = 'COPY BIBTEX'; }, 2400);
     });
   }
@@ -1232,6 +1238,210 @@ body.inspecting{overflow:hidden;}
     <div class="inspect-spec">PLATTER Ø 95.0 MM<br>SPINDLE 7,200 RPM<br>MATERIAL TI-6AL-4V</div>
   </div>
 </div>
+<script>
+/* WINTOOLS i18n — real EN/ZH switch. Chinese is the source text; English is a full editorial translation. */
+(function () {
+  'use strict';
+  var EN = {
+  "WINTOOLS — Windows 系统工具套件 | CDriveCleaner · Net Diagnostic · Windows Health Manager": "WINTOOLS — A Windows Utility Suite | CDriveCleaner · Net Diagnostic · Windows Health Manager",
+  "简介": "Intro",
+  "产品家族": "Family",
+  "基准测试": "Benchmarks",
+  "规格": "Specs",
+  "下载": "Downloads",
+  "论文": "Paper",
+  "联系": "Contact",
+  "为磁盘而生。为系统而立。": "Born for disks. Built for systems.",
+  "由 AI 驱动*": "Powered by AI*",
+  "一个 Windows 工具家族，以通常只留给「可能抢走我们饭碗的模型」的隆重规格发布。一个负责释放 C 盘空间。一个负责诊断你的网络。第三个还办了发布会。": "A family of Windows utilities, launched with the ceremony normally reserved for models that might take our jobs. One reclaims C: drive space. One diagnoses your network. The third held a launch event.",
+  "* 真正的智能。一个人、一把键盘，还有一直在后台的任务管理器。": "* Actual intelligence. One person, one keyboard, and Task Manager running in the background the whole time.",
+  "▶ PLAY / 进入模型": "▶ PLAY / ENTER MODEL",
+  "向下滚动": "SCROLL",
+  "01 / 简介": "01 / INTRO",
+  "这套 Windows 工具不只是一次磁盘清理。它是一场史无前例的突破的产物，具体发生在文件枚举。": "These Windows utilities are more than a disk cleanup. They are the product of an unprecedented breakthrough, specifically in file enumeration.",
+  "可下载软件": "Downloadable software",
+  "遥测事件": "Telemetry events",
+  "无云端回传 · 纯本地确定性执行": "No cloud callback · Pure local deterministic execution",
+  "通过的测试": "Tests passed",
+  "覆盖 NTFS 权限边缘与 Win32 API 异常": "Covers NTFS permission edges and Win32 API exceptions",
+  "02 / 产品家族": "02 / FAMILY",
+  "一个家族。三个检查点版本。": "One family. Three checkpoint releases.",
+  "单点前沿 // DISK": "SINGLE-POINT FRONTIER // DISK",
+  "C: 盘空间回收与安全清理": "C: drive space reclamation and safe cleanup",
+  "版本": "Version",
+  "权重体积": "Weight size",
+  "许可证": "License",
+  "定位": "Positioning",
+  "单点前沿": "Single-point frontier",
+  "下载安装包 →": "DOWNLOAD INSTALLER →",
+  "发布页 / SHA-256": "RELEASE PAGE / SHA-256",
+  "网络探针 // PACKET": "NETWORK PROBE // PACKET",
+  "局域网诊断与链路质量分析": "LAN diagnostics and link-quality analysis",
+  "运行时": "Runtime",
+  "低延迟诊断": "Low-latency diagnostics",
+  "旗舰 // SYSTEM": "FLAGSHIP // SYSTEM",
+  "系统健康监测与启动项治理": "System health and startup governance",
+  "旗舰": "Flagship",
+  "软件下载 / SOFTWARE DOWNLOADS": "SOFTWARE / DOWNLOADS",
+  "C 盘扫描、占用归因与安全清理": "C: drive scanning, usage attribution, and safe cleanup",
+  "下载安装包 ↗": "DOWNLOAD INSTALLER ↗",
+  "发布页 / 校验值": "RELEASE PAGE / CHECKSUMS",
+  "Gitee 镜像": "GITEE MIRROR",
+  "局域网设备发现、端口与链路质量诊断": "LAN device discovery, port and link-quality diagnostics",
+  "系统健康监测、启动项治理与一键体检": "System health monitoring, startup governance, and one-click checkup",
+  "03 / 基准测试": "03 / BENCHMARKS",
+  "我们跑了基准测试。对手是我们自己。": "We ran benchmarks. The opponent was ourselves.",
+  "每次重启的 C: 空间回收 (GB)": "C: space reclaimed per reboot (GB)",
+  "Windows 磁盘清理": "Windows Disk Cleanup",
+  "什么都不做（对照组）": "Doing nothing (control)",
+  "系统健康指数": "System health index",
+  "24 小时连续观测窗口 // 稳态收敛": "24-hour observation window // steady-state convergence",
+  "热力学稳定性": "Thermodynamic stability",
+  "方法论注记：所有测试均在 Windows 11 Pro 24H2 (Build 26100) 物理机上冷启动执行，关闭后台索引服务。「什么都不做（对照组）」的 41.2 GB 回收量源于测试前手动清空了回收站。": "Methodology note: all tests were executed from cold boot on a physical Windows 11 Pro 24H2 (Build 26100) machine with background indexing disabled. The 41.2 GB reclaimed by “doing nothing (control)” comes from manually emptying the Recycle Bin before the test.",
+  "04 / 规格": "04 / SPECS",
+  "选择你的版本。": "Choose your version.",
+  "参数维度": "Parameter",
+  "占用": "Footprint",
+  "测试": "Tests",
+  "612 通过": "612 passed",
+  "408 通过": "408 passed",
+  "389 通过": "389 passed",
+  "遥测": "Telemetry",
+  "0 事件": "0 events",
+  "联网": "Network",
+  "不需要": "Not required",
+  "仅本地诊断目标": "Local diagnostic targets only",
+  "配对": "Pairing",
+  "独立运行": "Standalone",
+  "需要重启": "Reboot required",
+  "否": "No",
+  "更新": "Updates",
+  "手动 / GitHub": "Manual / GitHub",
+  "基准测试框架": "Benchmark harness",
+  "支持": "Support",
+  "卸载": "Uninstall",
+  "直接删除": "Just delete it",
+  "价格": "Price",
+  "安装包": "Installer",
+  "05 / 用户评价": "05 / FEEDBACK",
+  "反馈。": "FEEDBACK.",
+  "「我把它当成去中心化存储协议部署了三周，直到同事告诉我它只是把我的 Temp 文件夹清空了。体验依然很震撼。」": "“I deployed it as a decentralized storage protocol for three weeks, until a colleague told me it had just emptied my Temp folder. Still a stunning experience.”",
+  "前 Web3 布道者": "Former Web3 evangelist",
+  "「界面上没有任何弧度，所有边框都是平直的。这证明了至少在二维平面上，世界是平的、确定的、没有圆角的。」": "“There is not a single curve in the interface; every border is perfectly straight. This proves that, on the two-dimensional plane at least, the world is flat, deterministic, and free of rounded corners.”",
+  "地平说倡导者": "Flat-Earth advocate",
+  "「在轨道舱里我们习惯看黑白单色遥测读数。Net Diagnostic 的延迟报告让我觉得自己又回到了休斯顿测控中心。」": "“In the orbital module we are used to monochrome telemetry readouts. Net Diagnostic’s latency report made me feel like I was back in Houston Mission Control.”",
+  "NASA 宇航员（预备役）": "NASA astronaut (reserve)",
+  "「零遥测、无联网、MIT 协议，还能直接删掉。这是我今年唯一不需要写 40 页合规评估报告就能批准的软件。」": "“Zero telemetry, no network access, MIT license, and you can just delete it. It is the only software I approved this year without a 40-page compliance assessment.”",
+  "IT 总监": "IT Director",
+  "「我花了十年试图忘记 Windows 注册表。Windows Health Manager 用极其克制的工程手册排版，让我体面地接受了现实。」": "“I spent ten years trying to forget the Windows registry. Windows Health Manager’s extremely restrained engineering-manual typography let me accept reality with dignity.”",
+  "正在康复的 Mac 用户": "Recovering Mac user",
+  "「直播间观众以为我在跑什么百亿参数大模型，其实我只是在清理 C 盘里的显卡着色器缓存。节目效果拉满。」": "“My stream thought I was running some hundred-billion-parameter model. I was actually clearing GPU shader caches from the C: drive. The production value was off the charts.”",
+  "主播": "Streamer",
+  "06 / 论文预印本": "06 / PREPRINT",
+  "WINTOOLS：一个开放权重的 Windows 工具套件，面向磁盘回收、网络诊断与系统级舒适": "WINTOOLS: An Open-Weights Windows Utility Suite for Disk Reclamation, Network Diagnostics, and System-Level Comfort",
+  "A. Toolkit, B. Sector, C. Registry 等": "A. Toolkit, B. Sector, C. Registry, et al.",
+  "摘要 (ABSTRACT)": "ABSTRACT",
+  "我们提出了 WINTOOLS，一组由三个独立可执行检查点组成的轻量级 Windows 系统工具套件：CDriveCleaner（磁盘空间回收）、Net Diagnostic（本地网络栈诊断）与 Windows Health Manager（系统健康状态观测）。与当前动辄需要云端推理、后台常驻守护进程及复杂订阅体系的「智能助手」不同，WINTOOLS 严格遵循确定性 Win32 与 Rust 原生执行路径，在零遥测（0 telemetry events）的前提下完成全部任务。": "We present WINTOOLS, a lightweight Windows utility suite composed of three independently executable checkpoints: CDriveCleaner (disk space reclamation), Net Diagnostic (local network stack diagnostics), and Windows Health Manager (system health observation). Unlike today’s “intelligent assistants,” which routinely require cloud inference, persistent background daemons, and elaborate subscription tiers, WINTOOLS adheres strictly to deterministic Win32 and native Rust execution paths, completing every task with zero telemetry events.",
+  "在针对 1,409 项边界用例的实证评估中，WINTOOLS 套件在单次重启周期内实现了最高 41.2 GB 的 C 盘空间回收，并将 24 小时系统健康指数稳定收敛至 98.7（热力学稳定性 0.991 σ）。实验结果表明，将普通系统实用程序按照前沿基础模型的规格进行文档化与基准测试，虽然不会改变其底层逻辑，但能显著提升操作者的心理确定性。": "In an empirical evaluation across 1,409 boundary cases, the WINTOOLS suite achieved up to 41.2 GB of C: drive space reclamation within a single reboot cycle and converged the 24-hour system health index to 98.7 (thermodynamic stability 0.991 σ). The results show that documenting and benchmarking ordinary system utilities to frontier-foundation-model specifications does not alter their underlying logic, but does significantly improve the operator’s psychological certainty.",
+  "关键词：": "Keywords:",
+  "Windows 系统工具, 文件枚举, 开放权重, 零遥测, 确定性执行": "Windows system utilities, file enumeration, open weights, zero telemetry, deterministic execution",
+  "致谢 (ACKNOWLEDGEMENTS)": "ACKNOWLEDGEMENTS",
+  "感谢那台连续运行 214 天的 Windows 11 测试机，它在最关键的一次基准测试前自动更新并重启。感谢咖啡机提供稳定的 1.21 GW 精神支持。感谢匿名审稿人 #2 建议我们补充 14 页附录；我们通过把字体调小 0.5 pt 完成了修订。本研究未获得任何基金资助，除了那位在群里发「大佬牛逼」的同事。": "We thank the Windows 11 test machine that had run for 214 consecutive days, and which automatically updated and rebooted immediately before the most critical benchmark. We thank the coffee machine for providing a stable 1.21 GW of moral support. We thank Anonymous Reviewer #2 for suggesting a 14-page appendix; we completed the revision by reducing the font size by 0.5 pt. This work received no grant funding, apart from the colleague who posted “absolute legend” in the group chat.",
+  "同行评审 (PEER REVIEW)": "PEER REVIEW",
+  "审稿人 #1：「它真的能清理磁盘吗？」 作者：「能。」 结论：强烈接收（Strong Accept, 8/10）。": "Reviewer #1: “Does it actually clean the disk?” Authors: “Yes.” Decision: Strong Accept (8/10).",
+  "审稿人 #3 指出，将系统工具称为「开放权重模型家族」缺乏理论依据。我们已将该批评完整引用为本文的主要贡献之一。": "Reviewer #3 noted that calling a set of system utilities an “open-weights model family” lacks theoretical grounding. We have cited this criticism in full as one of the paper’s primary contributions.",
+  "REVIEW SCORE: 8.0 / 10 // CONFIDENCE: 0.991 σ // REBUTTAL: 已读不回": "REVIEW SCORE: 8.0 / 10 // CONFIDENCE: 0.991 σ // REBUTTAL: READ, NO REPLY",
+  "† 「开放权重」在此语境下指所有可执行文件均附带公开源代码。": "† “Open weights” in this context means every executable ships with publicly available source code.",
+  "‡ 41.2 GB 回收数据包含测试前手动清空的回收站体积。": "‡ The 41.2 GB figure includes the Recycle Bin volume manually emptied before testing.",
+  "§ 热力学稳定性 0.991 σ 为实验室环境下的观测近似值。": "§ Thermodynamic stability of 0.991 σ is an observed approximation under laboratory conditions.",
+  "¶ 所有数据来自我们自己的 benchmark；是否作弊仍在内部审查中。": "¶ All data comes from our own benchmark; whether we cheated is still under internal review.",
+  "‖ 本页由人类和咖啡共同驱动，未使用 AI 生成任何 C 盘文件。": "‖ This page is powered by humans and coffee. No C: drive files were generated by AI.",
+  "© 2025 WINTOOLS. 开放权重 WINDOWS 系统工具套件。": "© 2025 WINTOOLS. An open-weights Windows utility suite.",
+  "回到顶部 ↑": "BACK TO TOP ↑"
+};
+  var ATTR_EN = {
+  "WINTOOLS 三维模型检视器": "WINTOOLS 3D model inspector"
+};
+  var STORAGE_KEY = 'wintools-lang';
+  var html = document.documentElement;
+  var titleZh = document.title;
+  var titleEn = EN[titleZh] || titleZh;
+  var overlay = document.getElementById('inspect-overlay');
+  var ariaZh = overlay ? overlay.getAttribute('aria-label') : '';
+  var ariaEn = ATTR_EN[ariaZh] || ariaZh;
+  var langBtn = document.getElementById('lang-toggle');
+  var label = langBtn ? langBtn.querySelector('span:last-child') : null;
+  var records = [];
+  var current = 'zh';
+  var toastTimer = 0;
+
+  function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      var p = node.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      if (p.closest('script,style,svg,noscript')) return NodeFilter.FILTER_REJECT;
+      if (!/[\u3400-\u9fff]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var n;
+  while ((n = walker.nextNode())) {
+    var raw = n.nodeValue;
+    var key = norm(raw);
+    var en = EN[key];
+    if (!en) continue;
+    var lead = (raw.match(/^\s*/) || [''])[0];
+    var trail = (raw.match(/\s*$/) || [''])[0];
+    var core = raw.slice(lead.length, raw.length - trail.length);
+    if (norm(core) !== key) continue;
+    records.push({ node: n, zh: raw, en: lead + en + trail });
+  }
+
+  function toast(message) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+  }
+
+  function apply(lang, announce) {
+    var isEN = lang === 'en';
+    current = isEN ? 'en' : 'zh';
+    records.forEach(function (r) { r.node.nodeValue = isEN ? r.en : r.zh; });
+    document.title = isEN ? titleEn : titleZh;
+    if (overlay) overlay.setAttribute('aria-label', isEN ? ariaEn : ariaZh);
+    html.lang = isEN ? 'en' : 'zh-CN';
+    html.classList.toggle('lang-en', isEN);
+    if (label) label.textContent = isEN ? '中' : 'EN';
+    if (langBtn) {
+      var switchLabel = isEN ? 'Switch to Chinese' : 'Switch to English';
+      langBtn.setAttribute('aria-label', switchLabel);
+      langBtn.setAttribute('title', switchLabel);
+    }
+    try { localStorage.setItem(STORAGE_KEY, current); } catch (e) {}
+    if (announce) {
+      toast(isEN ? 'English edition enabled. Benchmarks remain self-reported.' : '中文版本已恢复。基准数据仍为自报。');
+    }
+  }
+
+  function toggle() { apply(current === 'en' ? 'zh' : 'en', true); }
+
+  window.WINTOOLS_I18N = {
+    toggle: toggle,
+    apply: function (lang) { apply(lang, false); },
+    get lang() { return current; },
+    t: function (zh, en) { return current === 'en' ? en : zh; }
+  };
+
+  var saved = 'zh';
+  try { saved = localStorage.getItem(STORAGE_KEY) || 'zh'; } catch (e) {}
+  if (saved === 'en') apply('en', false);
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
