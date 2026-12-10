@@ -208,6 +208,244 @@ body.inspecting{overflow:hidden;}
 html.lang-en header nav{gap:1.1rem;font-size:.8125rem;}
 html.lang-en h1{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.02em;}
 html.lang-en #paper h2{max-width:58rem;}
+
+/* ============================================================
+   R2 · PRECISION-INSTRUMENT PASS
+   ============================================================ */
+:root{
+  --paper-hi:#F9F7F2;
+  --paper-lo:#E7E1D5;
+  --line:rgba(16,18,20,.22);
+  --line-soft:rgba(16,18,20,.11);
+  --mute:rgba(16,18,20,.62);
+  --mute-2:rgba(16,18,20,.46);
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:'Archivo Narrow','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --ease:cubic-bezier(.16,.84,.32,1);
+}
+body{text-rendering:optimizeLegibility;}
+.font-mono,table,.stat-value{font-variant-numeric:tabular-nums lining-nums;}
+:where(a,button,summary):focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+
+.mono-label{font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-2);}
+.chip-solid{display:inline-flex;align-items:center;background:var(--orange);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;padding:5px 9px;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;border:1px solid var(--ink);transition:background-color .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease);}
+.btn-solid{background:var(--ink);color:var(--paper-hi);}
+.btn-solid:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-1px);}
+.btn-line{background:transparent;color:var(--ink);}
+.btn-line:hover{background:var(--ink);color:var(--paper-hi);transform:translateY(-1px);}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(36px,4vw,60px);}
+.hero-title{font-family:var(--display);font-weight:700;font-size:clamp(48px,6.7vw,97px);line-height:.9;letter-spacing:-.035em;margin:0;}
+html.lang-en .hero-title{font-size:clamp(46px,6vw,88px);letter-spacing:-.028em;}
+.hero-lead{font-size:clamp(16px,1.15vw,19px);line-height:1.78;color:rgba(16,18,20,.86);max-width:33em;}
+.stage-frame{position:relative;display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--paper-hi);}
+.stage-cap{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(16,18,20,.62);}
+.stage-frame .stage-wrap{height:clamp(318px,33vw,430px);border:0;background:transparent;}
+.stage-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-top:1px solid var(--line);}
+.stage-dim{position:absolute;left:12px;top:56px;bottom:70px;width:1px;background:rgba(16,18,20,.3);z-index:5;pointer-events:none;}
+.stage-dim::before,.stage-dim::after{content:"";position:absolute;left:-5px;width:11px;height:1px;background:rgba(16,18,20,.55);}
+.stage-dim::before{top:0}.stage-dim::after{bottom:0}
+.stage-dim span{position:absolute;left:6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:rgba(16,18,20,.45);white-space:nowrap;}
+@media(max-width:640px){.stage-dim{display:none;}.stage-frame .stage-wrap{height:clamp(280px,74vw,350px);}.hero-title{font-size:clamp(44px,12vw,62px);}}
+
+/* ---------- section heads ---------- */
+.sec-head{align-items:start;}
+@media(min-width:1024px){
+  .sec-rail{position:sticky;top:88px;}
+}
+.sec-rail > div:first-child{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--orange);}
+.sec-rail > div:first-child::before{content:"";width:18px;height:1px;background:var(--orange);display:inline-block;}
+.sec-head h2{line-height:1.16;letter-spacing:-.015em;}
+html.lang-en .sec-head h2{line-height:1.08;letter-spacing:-.02em;}
+
+/* ---------- stat panels ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);background:var(--paper-hi);}
+.stat-cell{position:relative;overflow:hidden;padding:clamp(20px,2.3vw,32px);border-right:1px solid var(--line);}
+.stat-cell:last-child{border-right:0;}
+.stat-cell::before{content:"";position:absolute;left:0;top:0;width:34px;height:2px;background:var(--orange);}
+.stat-value{display:block;font-family:var(--display);font-weight:700;font-size:clamp(52px,5vw,80px);line-height:.84;letter-spacing:-.01em;color:var(--ink);}
+.stat-label{display:block;margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(16,18,20,.74);}
+.stat-note{margin-top:8px;font-family:var(--mono);font-size:11px;line-height:1.7;color:rgba(16,18,20,.48);}
+@media(max-width:767px){.stat-grid{grid-template-columns:1fr;}.stat-cell{border-right:0;border-bottom:1px solid var(--line);}.stat-cell:last-child{border-bottom:0;}}
+
+/* ---------- product cards ---------- */
+.tool-card{position:relative;overflow:hidden;border:1px solid var(--ink);background:var(--paper-hi);transition:transform .5s var(--ease),box-shadow .5s var(--ease),background-color .5s var(--ease);}
+.tool-card::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);pointer-events:none;}
+.tool-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -48px rgba(16,18,20,.85);}
+.tool-card:hover::before{transform:scaleX(1);}
+.tool-card h3{letter-spacing:-.012em;line-height:1.04;}
+.tool-card dl{margin-top:18px;margin-bottom:18px;}
+.tool-card dl > div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-family:var(--mono);font-size:11.5px;}
+.tool-card dl dt{color:rgba(16,18,20,.52);letter-spacing:.07em;}
+.tool-card dl dd{color:var(--ink);font-weight:500;text-align:right;}
+.tool-card .solid-box{padding:12px 16px;font-size:11px;letter-spacing:.08em;}
+
+/* ---------- downloads ---------- */
+.dl{border:1px solid var(--ink);background:var(--paper-hi);}
+.dl-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);}
+.dl-head h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink);}
+.dl-row{position:relative;display:grid;grid-template-columns:46px minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,.85fr);gap:20px;align-items:center;padding:20px;border-bottom:1px solid var(--line);transition:background-color .3s var(--ease);}
+.dl-row::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease);}
+.dl-row:hover{background:rgba(217,72,15,.045);}
+.dl-row:hover::after{transform:scaleY(1);}
+.dl-idx{align-self:start;padding-top:4px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:rgba(16,18,20,.3);}
+.dl-name{font-family:var(--display);font-weight:700;font-size:23px;line-height:1;letter-spacing:-.01em;color:var(--ink);}
+.dl-ver{display:inline-block;margin-left:7px;padding:2px 5px;border:1px solid var(--line);font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;color:rgba(16,18,20,.58);vertical-align:2px;white-space:nowrap;}
+.dl-desc{margin-top:6px;font-size:12.5px;line-height:1.6;color:rgba(16,18,20,.6);}
+.dl-file{font-family:var(--mono);font-size:11px;line-height:1.85;color:rgba(16,18,20,.72);word-break:break-all;}
+.dl-file b{font-weight:500;color:rgba(16,18,20,.86);}
+.dl-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 14px;}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:var(--ink);color:var(--paper-hi);font-family:var(--mono);font-size:11px;letter-spacing:.05em;transition:background-color .25s,color .25s;}
+.dl-btn:hover{background:var(--orange);color:#fff;}
+.dl-link{font-family:var(--mono);font-size:10.5px;color:rgba(16,18,20,.5);border-bottom:1px solid transparent;transition:color .25s,border-color .25s;}
+.dl-link:hover{color:var(--orange);border-color:var(--orange);}
+.dl-ext{padding:16px 20px 18px;border-top:1px solid var(--line);}
+.dl-ext h4{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--ink);}
+.dl-ext .ext-grid{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;}
+.dl-ext .ext-grid a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-width:0;padding:9px 0;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;color:rgba(16,18,20,.74);transition:color .25s;}
+.dl-ext .ext-grid a:hover{color:var(--orange);}
+@media(max-width:900px){.dl-row{grid-template-columns:1fr;gap:14px;padding:18px;}.dl-row > div:last-child{justify-content:flex-start;}.dl-ext .ext-grid{grid-template-columns:1fr;}}
+
+/* ---------- benchmarks ---------- */
+.bench-panel{display:flex;flex-direction:column;padding:clamp(18px,2vw,26px);border:1px solid var(--ink);background:var(--paper-hi);}
+.panel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);}
+.panel-head h3{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
+.panel-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--orange);}
+.plot-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(16,18,20,.4);padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid var(--line);}
+.plot-row{padding:8px 0;}
+.plot-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-family:var(--mono);font-size:11px;}
+.plot-meta .v{font-weight:600;font-variant-numeric:tabular-nums;}
+.plot-meta .dim{color:rgba(16,18,20,.55);}
+.bar-track{position:relative;height:12px;border:1px solid var(--line);background:rgba(16,18,20,.045);}
+.bar-track > div{height:100%;}
+.bench-note{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;line-height:1.75;color:rgba(16,18,20,.5);}
+.chart-box{position:relative;height:190px;border:1px solid var(--line);padding:12px;}
+.bench-tick{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(16,18,20,.42);}
+.gauge-value{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:-.01em;}
+
+/* ---------- specs table ---------- */
+.spec-table{width:100%;min-width:760px;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;background:var(--paper-hi);}
+.spec-table thead th{padding:12px 16px;background:var(--paper-lo);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(16,18,20,.66);border-bottom:1px solid var(--ink);}
+.spec-table tbody td{padding:11px 16px;vertical-align:top;border-bottom:1px solid var(--line-soft);color:rgba(16,18,20,.84);}
+.spec-table tbody tr:nth-child(even){background:rgba(16,18,20,.018);}
+.spec-table tbody tr:hover{background:rgba(217,72,15,.05);}
+.spec-table tbody td:first-child{color:rgba(16,18,20,.52);letter-spacing:.06em;white-space:nowrap;}
+.spec-table tbody tr:last-child td{border-bottom:0;}
+.spec-table a{color:var(--orange);border-bottom:1px solid transparent;}
+.spec-table a:hover{border-color:var(--orange);}
+
+/* ---------- feedback ---------- */
+.fb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);background:var(--paper-hi);}
+.fb-cell{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2vw,28px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .3s var(--ease);}
+.fb-cell::before{content:"\201C";position:absolute;right:16px;top:2px;font-family:var(--display);font-size:62px;line-height:1;color:rgba(16,18,20,.07);pointer-events:none;}
+.fb-cell:nth-child(3n){border-right:0;}
+.fb-cell:nth-child(n+4){border-bottom:0;}
+.fb-cell:hover{background:rgba(217,72,15,.035);}
+.fb-cell p{font-size:13.5px;line-height:1.85;color:rgba(16,18,20,.88);}
+.fb-cell .fb-by{padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;}
+.fb-cell .fb-by strong{display:block;font-weight:600;color:var(--ink);letter-spacing:.02em;}
+.fb-cell .fb-by span{display:block;margin-top:3px;color:rgba(16,18,20,.5);}
+@media(max-width:1023px){.fb-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.fb-cell:nth-child(3n){border-right:1px solid var(--line);}.fb-cell:nth-child(2n){border-right:0;}.fb-cell:nth-child(n+4){border-bottom:1px solid var(--line);}.fb-cell:nth-child(n+5){border-bottom:0;}}
+@media(max-width:767px){.fb-grid{grid-template-columns:1fr;}.fb-cell{border-right:0;}.fb-cell:nth-child(n){border-right:0;}.fb-cell:nth-child(n+5){border-bottom:1px solid var(--line);}.fb-cell:last-child{border-bottom:0;}}
+
+/* ---------- paper ---------- */
+.paper-abstract{text-align:justify;text-justify:inter-ideograph;font-size:13.5px;line-height:1.92;color:rgba(16,18,20,.88);}
+.paper-abstract p + p{margin-top:1.05em;}
+.paper-title{line-height:1.22;letter-spacing:-.012em;}
+.bib-block{position:relative;background:#0C0E10;border:1px solid #0C0E10;color:var(--bone);}
+.bib-block::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(232,228,220,.035) 0 1px,transparent 1px 4px);}
+.bib-block pre{position:relative;}
+
+/* ---------- footer ---------- */
+.site-footer{position:relative;overflow:hidden;background:var(--ink);color:var(--bone);}
+.site-footer::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(232,228,220,.05) 0 1px,transparent 1px 96px),repeating-linear-gradient(0deg,rgba(232,228,220,.05) 0 1px,transparent 1px 96px);}
+.site-footer-inner{position:relative;}
+.site-footer a{color:rgba(232,228,220,.62);transition:color .25s var(--ease);}
+.site-footer a:hover{color:var(--orange);}
+.site-footer .hairline-b{border-color:rgba(232,228,220,.16);}
+.footer-mark{font-family:var(--display);font-weight:700;font-size:clamp(52px,6.4vw,88px);line-height:.84;letter-spacing:-.02em;color:var(--bone);}
+.footer-note{color:rgba(232,228,220,.56);}
+.footer-fn{font-family:var(--mono);font-size:11px;line-height:1.8;color:rgba(232,228,220,.56);}
+.footer-fn b{color:rgba(232,228,220,.85);font-weight:500;}
+.footer-fn > div::first-letter{color:var(--orange);}
+
+/* ---------- motion + chrome ---------- */
+.js-reveal{transform:translateY(14px);transition-duration:.72s;}
+#read-progress{position:fixed;left:0;top:0;z-index:200;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;}
+@media(prefers-reduced-motion:reduce){#read-progress{transition:none;}}
+
+/* ---------- hero release index ---------- */
+.hero-index{margin-top:30px;border-top:1px solid var(--line);}
+.hero-index-head{display:flex;justify-content:space-between;gap:12px;padding:10px 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute-2);}
+.hero-index-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11.5px;color:rgba(16,18,20,.8);transition:color .25s var(--ease),padding-left .25s var(--ease);}
+.hero-index-row:hover{color:var(--orange);padding-left:4px;}
+.hero-index-row .hi-meta{white-space:nowrap;font-size:10.5px;letter-spacing:.02em;color:rgba(16,18,20,.42);}
+.hero-index-row .hi-arrow{color:rgba(16,18,20,.3);}
+
+/* ---------- feedback extras ---------- */
+.fb-grid > div{position:relative;transition:background-color .3s var(--ease);}
+.fb-grid > div::before{content:"\201C";position:absolute;right:16px;top:2px;font-family:var(--display);font-size:62px;line-height:1;color:rgba(16,18,20,.07);pointer-events:none;}
+.fb-grid > div:hover{background:rgba(217,72,15,.035);}
+.fb-grid p{font-size:13.5px;line-height:1.85;color:rgba(16,18,20,.88);}
+
+
+/* ---------- downloads positional styling ---------- */
+.dl-row > div{grid-column:auto;min-width:0;}
+.dl-row > div:nth-child(2) .font-display{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.06;letter-spacing:-.012em;color:var(--ink);}
+.dl-row > div:nth-child(2) .font-display .font-mono{display:inline-block;margin-left:7px;padding:2px 5px;border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.05em;color:rgba(16,18,20,.58);vertical-align:2px;white-space:nowrap;}
+.dl-row > div:nth-child(2) .font-sans{margin-top:6px;font-size:12px;line-height:1.6;color:rgba(16,18,20,.6);}
+.dl-row > div:nth-child(3){font-size:11px;line-height:1.9;color:rgba(16,18,20,.72);}
+.dl-row > div:nth-child(3) > span:first-child{font-weight:500;color:rgba(16,18,20,.88);}
+.dl-row > div:nth-child(3) code{font-size:10.5px;color:rgba(16,18,20,.5);}
+.dl-row > div:last-child{justify-content:flex-end;}
+.dl-row > div:last-child > a{white-space:nowrap;}
+.dl-row > div:last-child > a:first-child{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:var(--ink);color:var(--paper-hi)!important;font-size:11px;letter-spacing:.05em;text-decoration:none;transition:background-color .25s;}
+.dl-row > div:last-child > a:first-child:hover{background:var(--orange);color:#fff!important;}
+.dl-row > div:last-child > a:not(:first-child){font-size:10.5px;color:rgba(16,18,20,.5);text-decoration:none;border-bottom:1px solid transparent;transition:color .25s,border-color .25s;}
+.dl-row > div:last-child > a:not(:first-child):hover{color:var(--orange);border-color:var(--orange);}
+.dl-ext > .font-mono:first-child{letter-spacing:.12em;}
+.dl-ext .mt-4 a{padding:8px 0!important;font-size:11px!important;}
+
+/* ---------- specs wrap ---------- */
+.spec-wrap{border:1px solid var(--ink);background:var(--paper-hi);}
+
+/* ---------- benchmark panel polish ---------- */
+#benchmarks .bench-panel .pb-4{border-bottom:1px solid var(--line);margin-bottom:18px;padding-bottom:12px;}
+#benchmarks .bench-panel h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
+#benchmarks .space-y-5 > div{padding:7px 0;}
+#benchmarks .space-y-5 .flex.justify-between{margin-bottom:7px;font-size:11px;}
+#benchmarks .h-4{height:12px;border:1px solid var(--line);background:rgba(16,18,20,.05) repeating-linear-gradient(90deg,rgba(16,18,20,.13) 0 1px,transparent 1px 10%);}
+#benchmarks .h-4 > div{height:100%;}
+#benchmarks .h-48{border:1px solid var(--line);background:rgba(16,18,20,.02);}
+#benchmarks .text-2xl{font-family:var(--display);font-size:34px;letter-spacing:-.01em;}
+
+/* ---------- footer ---------- */
+.footer-top{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(232,228,220,.34);padding:10px 16px;font-family:var(--mono);font-size:11px;color:rgba(232,228,220,.85);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);}
+.footer-top:hover{background:var(--bone);color:var(--ink);border-color:var(--bone);}
+
+
+/* ---------- r2b: chart + stage refinement ---------- */
+.stage-frame .stage-wrap{height:clamp(330px,35vw,466px);}
+#benchmarks .h-4{height:10px;border:1px solid var(--line);background:rgba(16,18,20,.04) repeating-linear-gradient(90deg,rgba(16,18,20,.12) 0 1px,transparent 1px 10%);}
+#benchmarks .space-y-5 > div{padding:10px 0;}
+#benchmarks .space-y-5 .flex.justify-between{margin-bottom:8px;font-size:11.5px;}
+#benchmarks [class*="bg-manual-ink/25"]{background:repeating-linear-gradient(45deg,rgba(16,18,20,.32) 0 1px,transparent 1px 5px);}
+#benchmarks [class*="bg-manual-ink/40"]{background:repeating-linear-gradient(45deg,rgba(16,18,20,.4) 0 1px,transparent 1px 4px);}
+#benchmarks .bench-panel > div:first-child{flex:1;display:flex;flex-direction:column;}
+#benchmarks .bench-panel .h-48{height:auto;flex:1 1 auto;min-height:238px;}
+#benchmarks .bench-panel .h-48 svg{height:100%;}
+#benchmarks .bench-panel .font-mono.text-[11px]{margin-top:14px;}
+
+
+/* ---------- r2c: closing details ---------- */
+.footer-colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid rgba(232,228,220,.16);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.42);}
+.footer-colophon b{font-weight:500;color:var(--orange);letter-spacing:.2em;}
+@media(min-width:901px){.dl-row{grid-template-columns:46px minmax(0,1.15fr) minmax(0,1.2fr) minmax(300px,auto);}}
+@media(max-width:640px){header a > span:nth-child(2){display:none;}}
+
 </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white rounded-none shadow-none">
@@ -240,27 +478,36 @@ html.lang-en #paper h2{max-width:58rem;}
 </header>
 <main class="max-w-[1440px] mx-auto px-6 md:px-10" id="top">
 <!-- 2. 首屏 (Hero Section) -->
-<section class="relative pt-12 pb-16 md:pt-16 md:pb-20 hairline-b">
+<section class="hero relative hairline-b">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
 <!-- Left column -->
-<div class="lg:col-span-6 flex flex-col justify-between">
+<div class="lg:col-span-6 flex flex-col justify-between gap-10">
 <div>
-<div class="font-mono text-xs tracking-wider text-manual-ink/70 mb-6 flex items-center gap-2">
+<div class="mono-label flex items-center gap-2.5 mb-7">
 <span class="inline-block w-2 h-2 bg-primary"></span>
 <span>为磁盘而生。为系统而立。</span>
 </div>
-<div class="flex flex-wrap items-baseline gap-4 mb-8">
-<h1 class="font-display font-extrabold text-6xl sm:text-7xl xl:text-[84px] leading-[0.95] tracking-tight text-manual-ink">
+<h1 class="hero-title text-manual-ink">
                 由 AI 驱动*
               </h1>
-<span class="font-mono text-xs font-semibold px-2.5 py-1 bg-primary text-white tracking-widest align-middle">
-                WINTOOLS
-              </span>
+<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+<span class="chip-solid">WINTOOLS</span>
+<span class="mono-label">SYSTEM-LEVEL SOTA · OPEN-WEIGHT · ZERO CLOUD</span>
 </div>
-<div class="font-mono text-[10px] tracking-[.22em] text-manual-ink/45 mb-6">SYSTEM-LEVEL SOTA · OPEN-WEIGHT · ZERO CLOUD</div>
-<p class="font-sans text-lg md:text-xl leading-relaxed text-manual-ink/90 max-w-xl mb-10">
+<p class="hero-lead mt-8">
               一个 Windows 工具家族，以通常只留给「可能抢走我们饭碗的模型」的隆重规格发布。一个负责释放 C 盘空间。一个负责诊断你的网络。第三个还办了发布会。
             </p>
+<div class="mt-9 flex flex-wrap items-center gap-3">
+<a class="btn btn-solid" href="#downloads">下载安装包 →</a>
+<a class="btn btn-line" href="#family"><span>产品家族</span><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<!-- Release index -->
+<div class="hero-index max-w-lg">
+<div class="hero-index-head"><span>LATEST RELEASES</span><span>STABLE CHANNEL</span></div>
+<a class="hero-index-row" href="#dl-cdrivecleaner"><span>CDriveCleaner</span><span class="hi-meta">v3.0.31 · 69.1 MB</span><span class="hi-arrow">↓</span></a>
+<a class="hero-index-row" href="#dl-net-diagnostic"><span>Net Diagnostic</span><span class="hi-meta">v1.1.3 · 9.97 MB</span><span class="hi-arrow">↓</span></a>
+<a class="hero-index-row" href="#dl-windows-health-manager"><span>Windows Health Manager</span><span class="hi-meta">v0.27.1 · 14.7 MB</span><span class="hi-arrow">↓</span></a>
 </div>
 <!-- Bottom-left footnote -->
 <div class="pt-6 hairline-t max-w-lg">
@@ -270,21 +517,13 @@ html.lang-en #paper h2{max-width:58rem;}
 </div>
 </div>
 <!-- Right column: 3D HDD Platter + CAD crosshairs + PLAY button -->
-<div class="lg:col-span-6 flex flex-col justify-between print:hidden">
-<div class="relative hairline-box bg-manual-bg p-4 md:p-6">
-<!-- CAD Corner Crosshairs -->
-<div class="cad-crosshair absolute -top-[5px] -left-[5px] w-3 h-3 pointer-events-none"></div>
-<div class="cad-crosshair absolute -top-[5px] -right-[5px] w-3 h-3 pointer-events-none"></div>
-<div class="cad-crosshair absolute -bottom-[5px] -left-[5px] w-3 h-3 pointer-events-none"></div>
-<div class="cad-crosshair absolute -bottom-[5px] -right-[5px] w-3 h-3 pointer-events-none"></div>
-<!-- Top Dimension Callout -->
-<div class="flex items-center justify-between font-mono text-[10px] text-manual-ink/60 mb-3">
+<div class="lg:col-span-6 print:hidden">
+<figure class="stage-frame m-0">
+<div class="stage-cap">
 <span>FIG 0.1 // 3.5-INCH MAGNETIC PLATTER ASSEMBLY</span>
 <span>TOLERANCE: ±0.002 MM</span>
 </div>
-<!-- Image Container -->
-<div class="relative overflow-hidden hairline-box bg-manual-bg">
-<div class="relative overflow-hidden hairline-box stage-wrap" id="platter-stage">
+<div class="relative overflow-hidden stage-wrap" id="platter-stage">
   <svg class="stage-fallback" viewBox="0 0 600 520" aria-hidden="true">
     <defs>
       <radialGradient id="platterFallbackGlow" cx="50%" cy="45%" r="58%">
@@ -325,25 +564,26 @@ html.lang-en #paper h2{max-width:58rem;}
   <div class="stage-hud stage-hud-br">FIG 0.2 // REAL-TIME MESH</div>
   <div class="stage-reticle tl" aria-hidden="true"></div>
   <div class="stage-reticle br" aria-hidden="true"></div>
+  <div class="stage-dim" aria-hidden="true"><span>Ø 95.0 MM</span></div>
 </div>
 
 <!-- Bottom-right PLAY button & spec bar -->
-<div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+<div class="stage-foot">
   <div class="flex flex-col gap-1">
-    <span class="font-mono text-[11px] text-manual-ink/60">SCALE 1:1 // WIN32 NATIVE</span>
-    <span class="font-mono text-[9px] text-manual-ink/40">WEBGL 2.0 // REALTIME LIGHTING</span>
+    <span class="font-mono text-[10px] tracking-[.12em] text-manual-ink/60">SCALE 1:1 // WIN32 NATIVE</span>
+    <span class="font-mono text-[9px] tracking-[.14em] text-manual-ink/40">WEBGL 2.0 // REALTIME LIGHTING</span>
   </div>
   <button id="play-btn" type="button" aria-expanded="false" aria-controls="inspect-overlay" class="inline-flex items-center gap-2.5 px-5 py-2.5 bg-manual-ink text-manual-bg hover:bg-primary transition-colors font-mono text-xs font-medium tracking-wider solid-box rounded-none">
     <span class="w-1.5 h-1.5 bg-primary"></span>
     <span>▶ PLAY / 进入模型</span>
   </button>
 </div>
-</div>
+</figure>
 </div>
 </div>
 <!-- Bottom center scroll cue -->
-<div class="mt-12 flex justify-center">
-<a class="inline-flex flex-col items-center gap-1.5 font-mono text-[11px] text-manual-ink/60 hover:text-primary transition-colors" href="#intro">
+<div class="mt-10 flex justify-center">
+<a class="inline-flex flex-col items-center gap-1.5 font-mono text-[10px] tracking-[.18em] text-manual-ink/50 hover:text-primary transition-colors" href="#intro">
 <span>向下滚动</span>
 <span class="text-sm leading-none">↓</span>
 </a>
@@ -351,8 +591,8 @@ html.lang-en #paper h2{max-width:58rem;}
 </section>
 <!-- 3. 01 / 简介 (Introduction) -->
 <section class="py-16 md:py-24 hairline-b" id="intro">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">01 / 简介</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">ARCHITECTURAL OVERVIEW</div>
 </div>
@@ -362,29 +602,29 @@ html.lang-en #paper h2{max-width:58rem;}
           </h2>
 </div>
 </div>
-<!-- Three large mono stat blocks separated by 1px vertical hairlines -->
-<div class="grid grid-cols-1 md:grid-cols-3 hairline-box bg-manual-bg">
-<div class="p-8 md:p-10 md:hairline-r hairline-b md:border-b-0">
-<div class="font-mono text-5xl md:text-6xl font-semibold text-manual-ink tracking-tight mb-3">3</div>
-<div class="font-mono text-xs text-manual-ink/70 tracking-wider">可下载软件</div>
-<div class="font-mono text-[11px] text-manual-ink/50 mt-2">CDriveCleaner · Net Diagnostic · Windows Health Manager</div>
+<!-- Three stat blocks -->
+<div class="stat-grid">
+<div class="stat-cell">
+<div class="stat-value font-mono text-5xl">3</div>
+<div class="stat-label">可下载软件</div>
+<div class="stat-note">CDriveCleaner · Net Diagnostic · Windows Health Manager</div>
 </div>
-<div class="p-8 md:p-10 md:hairline-r hairline-b md:border-b-0">
-<div class="font-mono text-5xl md:text-6xl font-semibold text-manual-ink tracking-tight mb-3">0</div>
-<div class="font-mono text-xs text-manual-ink/70 tracking-wider">遥测事件</div>
-<div class="font-mono text-[11px] text-manual-ink/50 mt-2">无云端回传 · 纯本地确定性执行</div>
+<div class="stat-cell">
+<div class="stat-value font-mono text-5xl">0</div>
+<div class="stat-label">遥测事件</div>
+<div class="stat-note">无云端回传 · 纯本地确定性执行</div>
 </div>
-<div class="p-8 md:p-10">
-<div class="font-mono text-5xl md:text-6xl font-semibold text-manual-ink tracking-tight mb-3">1,409</div>
-<div class="font-mono text-xs text-manual-ink/70 tracking-wider">通过的测试</div>
-<div class="font-mono text-[11px] text-manual-ink/50 mt-2">覆盖 NTFS 权限边缘与 Win32 API 异常</div>
+<div class="stat-cell">
+<div class="stat-value font-mono text-5xl">1,409</div>
+<div class="stat-label">通过的测试</div>
+<div class="stat-note">覆盖 NTFS 权限边缘与 Win32 API 异常</div>
 </div>
 </div>
 </section>
 <!-- 4. 02 / 产品家族 (Model Family) -->
 <section class="py-16 md:py-24 hairline-b" id="family">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">02 / 产品家族</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">CHECKPOINT LINEUP</div>
 </div>
@@ -551,8 +791,8 @@ html.lang-en #paper h2{max-width:58rem;}
 </div>
 <!-- Field evidence: real running windows captured from installed builds -->
 <div class="mt-16 md:mt-24 pt-16 md:pt-24 hairline-t" id="field">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">02.5 / 实机画面</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">FIELD EVIDENCE · UNEDITED</div>
 </div>
@@ -599,13 +839,14 @@ html.lang-en #paper h2{max-width:58rem;}
 </p>
 </div>
 <!-- Download channels: real production installers -->
-<div class="mt-16 md:mt-20 hairline-box bg-manual-bg scroll-mt-24" id="downloads">
-<div class="flex flex-wrap items-end justify-between gap-3 p-5 hairline-b">
+<div class="dl mt-16 md:mt-20 scroll-mt-24" id="downloads">
+<div class="dl-head">
 <h3 class="font-mono text-xs font-semibold tracking-wider text-manual-ink">软件下载 / SOFTWARE DOWNLOADS</h3>
 <span class="font-mono text-[10px] text-manual-ink/50">DIRECT FROM GITHUB RELEASES · SHA-256 BELOW</span>
 </div>
 <div class="divide-y divide-manual-ink/15">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center scroll-mt-24" id="dl-cdrivecleaner">
+<div class="dl-row scroll-mt-24" id="dl-cdrivecleaner">
+<div class="dl-idx">01</div>
 <div class="md:col-span-4">
 <div class="font-display font-bold text-lg text-manual-ink">CDriveCleaner <span class="font-mono text-[10px] font-medium text-manual-ink/50">v3.0.31 · MIT</span></div>
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">C 盘扫描、占用归因与安全清理</div>
@@ -623,7 +864,8 @@ html.lang-en #paper h2{max-width:58rem;}
 <a class="font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="https://gitee.com/guoyu901010/CDriveCleaner/releases" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
 </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center scroll-mt-24" id="dl-net-diagnostic">
+<div class="dl-row scroll-mt-24" id="dl-net-diagnostic">
+<div class="dl-idx">02</div>
 <div class="md:col-span-4">
 <div class="font-display font-bold text-lg text-manual-ink">Net Diagnostic <span class="font-mono text-[10px] font-medium text-manual-ink/50">v1.1.3 · Rust</span></div>
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">局域网设备发现、端口与链路质量诊断</div>
@@ -640,7 +882,8 @@ html.lang-en #paper h2{max-width:58rem;}
 <a class="font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.3" target="_blank" rel="noopener noreferrer">发布页 / 校验值</a>
 </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center scroll-mt-24" id="dl-windows-health-manager">
+<div class="dl-row scroll-mt-24" id="dl-windows-health-manager">
+<div class="dl-idx">03</div>
 <div class="md:col-span-4">
 <div class="font-display font-bold text-lg text-manual-ink">Windows Health Manager <span class="font-mono text-[10px] font-medium text-manual-ink/50">v0.27.1 · PySide6</span></div>
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">系统健康监测、启动项治理与一键体检</div>
@@ -658,7 +901,7 @@ html.lang-en #paper h2{max-width:58rem;}
 </div>
 </div>
 <!-- Additional distributions: portable builds, MSIX, checksum manifests -->
-<div class="p-5 hairline-t">
+<div class="dl-ext">
 <div class="font-mono text-[11px] font-semibold tracking-wider text-manual-ink">附加资产 / ADDITIONAL DISTRIBUTIONS</div>
 <div class="font-mono text-[10px] text-manual-ink/50 mt-1">便携构建、MSIX 与企业部署包 · 同一发布页校验</div>
 <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 font-mono text-[11px]">
@@ -708,8 +951,8 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </section>
 <!-- 5. 03 / 基准测试 (Benchmarks) -->
 <section class="py-16 md:py-24 hairline-b" id="benchmarks">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">03 / 基准测试</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">EMPIRICAL EVALUATION</div>
 </div>
@@ -721,7 +964,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <!-- Chart 1: Horizontal bar chart -->
-<div class="lg:col-span-6 hairline-box bg-manual-bg p-7">
+<div class="lg:col-span-6 bench-panel">
 <div class="flex items-center justify-between pb-4 mb-6 hairline-b">
 <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">每次重启的 C: 空间回收 (GB)</h3>
 <span class="font-mono text-[11px] text-primary">HIGHER IS BETTER</span>
@@ -775,7 +1018,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </div>
 </div>
 <!-- Chart 2: Line chart (24-hour curve rising to 98.7) -->
-<div class="lg:col-span-4 hairline-box bg-manual-bg p-7 flex flex-col justify-between">
+<div class="lg:col-span-4 bench-panel">
 <div>
 <div class="flex items-center justify-between pb-4 mb-6 hairline-b">
 <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">系统健康指数</h3>
@@ -804,7 +1047,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
           </div>
 </div>
 <!-- Chart 3: Technical gauge -->
-<div class="lg:col-span-2 hairline-box bg-manual-bg p-7 flex flex-col justify-between">
+<div class="lg:col-span-2 bench-panel">
 <div class="pb-4 hairline-b">
 <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">热力学稳定性</h3>
 </div>
@@ -829,8 +1072,8 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </section>
 <!-- 6. 04 / 规格 (Specifications) -->
 <section class="py-16 md:py-24 hairline-b" id="specs">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">04 / 规格</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">TECHNICAL MATRIX</div>
 </div>
@@ -840,8 +1083,8 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
           </h2>
 </div>
 </div>
-<div class="overflow-x-auto hairline-box bg-manual-bg">
-<table class="w-full text-left border-collapse font-mono text-xs">
+<div class="spec-wrap overflow-x-auto hairline-box bg-manual-bg">
+<table class="spec-table w-full text-left border-collapse font-mono text-xs">
 <thead>
 <tr class="hairline-b bg-manual-ink/5">
 <th class="p-4 font-semibold text-manual-ink/70 w-1/4">参数维度</th>
@@ -953,8 +1196,8 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </section>
 <!-- 7. 05 / 用户评价 (Feedback) -->
 <section class="py-16 md:py-24 hairline-b" id="feedback">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">05 / 用户评价</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">FIELD OBSERVATIONS</div>
 </div>
@@ -965,7 +1208,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </div>
 </div>
 <!-- 6-card wireframe grid (3x2) -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 hairline-box bg-manual-bg">
+<div class="fb-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
 <div class="p-7 hairline-b lg:hairline-r flex flex-col justify-between">
 <p class="font-sans text-sm leading-relaxed text-manual-ink/90 mb-6">
             「我把它当成去中心化存储协议部署了三周，直到同事告诉我它只是把我的 Temp 文件夹清空了。体验依然很震撼。」
@@ -1024,8 +1267,8 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </section>
 <!-- 8. 06 / 论文预印本 (Preprint Paper) -->
 <section class="py-16 md:py-24 hairline-b" id="paper">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-<div class="lg:col-span-3">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">06 / 论文预印本</div>
 <div class="font-mono text-[11px] text-manual-ink/50 mt-1">ARXIV:2504.00192 [CS.OS]</div>
 </div>
@@ -1037,7 +1280,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
             A. Toolkit, B. Sector, C. Registry 等
           </div>
 <!-- Two-paragraph academic abstract + Keywords -->
-<div class="hairline-box bg-manual-bg p-7 md:p-8 mb-8 space-y-4 font-sans text-sm leading-relaxed text-manual-ink/90">
+<div class="paper-abstract hairline-box bg-manual-bg p-7 md:p-8 mb-8 space-y-4 font-sans text-sm leading-relaxed text-manual-ink/90">
 <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-manual-ink/60">摘要 (ABSTRACT)</div>
 <p>
               我们提出了 WINTOOLS，一组由三个独立可执行检查点组成的轻量级 Windows 系统工具套件：CDriveCleaner（磁盘空间回收）、Net Diagnostic（本地网络栈诊断）与 Windows Health Manager（系统健康状态观测）。与当前动辄需要云端推理、后台常驻守护进程及复杂订阅体系的「智能助手」不同，WINTOOLS 严格遵循确定性 Win32 与 Rust 原生执行路径，在零遥测（0 telemetry events）的前提下完成全部任务。
@@ -1069,7 +1312,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   </div>
 </div>
 <!-- Monospace BibTeX code block -->
-<div class="hairline-box bg-manual-ink text-manual-bg p-6 font-mono text-xs overflow-x-auto">
+<div class="bib-block hairline-box bg-manual-ink text-manual-bg p-6 font-mono text-xs overflow-x-auto">
 <div class="flex items-center justify-between gap-4 mb-2">
 <div class="text-manual-bg/50">// BIBTEX CITATION</div>
 <button class="copy-btn" type="button" data-copy-bib>COPY BIBTEX</button>
@@ -1088,9 +1331,11 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </section>
 </main>
 <!-- 9. 页脚 (Footer) -->
-<footer class="max-w-[1440px] mx-auto px-6 md:px-10 py-14" id="footer">
-<!-- Five symbol footnotes -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pb-10 hairline-b font-mono text-[11px] text-manual-ink/65 leading-relaxed">
+<footer class="site-footer" id="footer">
+<div class="site-footer-inner max-w-[1440px] mx-auto px-6 md:px-10 py-14">
+<div class="footer-colophon"><span><b>END OF DOCUMENT</b> // WINTOOLS REFERENCE MANUAL</span><span>REV. 2025.04 · SYS-SUITE</span></div>
+<!-- Symbol footnotes -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pb-10 hairline-b footer-fn">
 <div>* 真正的智能。一个人、一把键盘，还有一直在后台的任务管理器。</div>
 <div>† 「开放权重」在此语境下指所有可执行文件均附带公开源代码。</div>
 <div>‡ 41.2 GB 回收数据包含测试前手动清空的回收站体积。</div>
@@ -1099,18 +1344,17 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 <div>‖ 本页由人类和咖啡共同驱动，未使用 AI 生成任何 C 盘文件。</div>
 </div>
 <!-- Bottom bar -->
-<div class="pt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+<div class="pt-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
 <div>
-<div class="font-display font-extrabold text-5xl tracking-tight text-manual-ink mb-3">WINTOOLS</div>
-<div class="font-mono text-xs text-manual-ink/70">
+<div class="footer-mark">WINTOOLS</div>
+<div class="footer-note font-mono text-xs mt-5">
           © 2025 WINTOOLS. 开放权重 WINDOWS 系统工具套件。
         </div>
 </div>
-<div class="flex flex-wrap items-center gap-4">
-<a class="font-mono text-xs text-manual-ink/60 hover:text-primary transition-colors" href="/changelog/">变更日志 / CHANGELOG ↗</a>
-<a class="inline-flex items-center gap-2 px-4 py-2.5 solid-box font-mono text-xs font-medium text-manual-ink hover:bg-manual-ink hover:text-manual-bg transition-colors rounded-none" href="#top">
-<span>回到顶部 ↑</span>
-</a>
+<div class="flex flex-wrap items-center gap-5">
+<a class="font-mono text-xs" href="/changelog/">变更日志 / CHANGELOG ↗</a>
+<a class="footer-top" href="#top"><span>回到顶部 ↑</span></a>
+</div>
 </div>
 </div>
 </footer>
@@ -1149,7 +1393,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
     });
   }
 
-  const sectionIds = ['intro', 'family', 'benchmarks', 'specs', 'feedback', 'paper'];
+  const sectionIds = ['intro', 'family', 'downloads', 'benchmarks', 'specs', 'feedback', 'paper'];
   const navByHash = new Map(navLinks.map((a) => [a.getAttribute('href'), a]));
   const navObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -1931,8 +2175,8 @@ if (stage && stageHost && overlay && inspectMount) {
   }
 
   function applyCamera() {
-    const baseZ = state.overlay ? 7.6 : 7.0;
-    camera.position.set(0, state.overlay ? 3.35 : 3.2, baseZ * state.zoom);
+    const baseZ = state.overlay ? 7.6 : 6.35;
+    camera.position.set(0, state.overlay ? 3.35 : 3.02, baseZ * state.zoom);
     camera.lookAt(0, 0.02, 0);
   }
 
@@ -2054,6 +2298,24 @@ if (stage && stageHost && overlay && inspectMount) {
   function go(){ var el = document.getElementById(id); if(el) el.scrollIntoView({block:"start"}); }
   window.addEventListener("load", function(){ setTimeout(go, 80); setTimeout(go, 700); });
   if(document.readyState === "complete"){ setTimeout(go, 80); setTimeout(go, 700); }
+})();
+</script>
+<script>
+/* reading progress rail */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bar = document.createElement('div');
+  bar.id = 'read-progress';
+  document.body.appendChild(bar);
+  let raf = 0;
+  function update() {
+    raf = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ')';
+  }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
 })();
 </script>
 </body></html>
