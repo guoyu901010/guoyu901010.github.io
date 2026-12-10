@@ -48,7 +48,7 @@ h2 .zh{font-family:'IBM Plex Sans','PingFang SC',sans-serif;font-weight:400;font
 .latest{font-size:8.5px;letter-spacing:.16em;color:#fff;background:var(--orange);padding:2px 6px}
 time{margin-left:auto;font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
 .assets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
-.chip{font-size:10.5px;border:1px solid var(--hair);padding:3px 8px;color:#3a4046;letter-spacing:.01em}
+.chip{font-size:10.5px;border:1px solid var(--hair);padding:3px 8px;color:#3a4046;letter-spacing:.01em;overflow-wrap:anywhere}
 .chip span{color:var(--faint);margin-left:4px}
 .chip:hover{border-color:var(--orange);color:var(--orange)}
 .chip:hover span{color:var(--orange)}
@@ -58,12 +58,12 @@ time{margin-left:auto;font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
 .notes summary::before{content:'+';font-size:12px;line-height:1}
 .notes[open] summary::before{content:'−'}
 .notes[open] summary{color:var(--dim)}
-.md{margin-top:12px;max-width:880px;font-size:13.5px;line-height:1.8;color:#3a4046}
+.md{margin-top:12px;max-width:880px;font-size:13.5px;line-height:1.8;color:#3a4046;overflow-wrap:anywhere}
 .md h3,.md h4,.md h5,.md h6{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:16px 0 6px;font-weight:600}
 .md p{margin:6px 0}
 .md ul{margin:6px 0;padding-left:18px}
 .md li{margin:2px 0}
-.md code{font-size:12px;background:rgba(16,18,20,.07);padding:1px 4px}
+.md code{font-size:12px;background:rgba(16,18,20,.07);padding:1px 4px;word-break:break-all}
 .md a{color:var(--orange);border-bottom:1px solid rgba(217,72,15,.35)}
 .md pre{overflow-x:auto;background:rgba(16,18,20,.06);border:1px solid var(--hair-soft);padding:10px 12px;font-size:12px}
 .md blockquote{border-left:2px solid var(--hair);margin:8px 0;padding-left:12px;color:var(--dim)}
