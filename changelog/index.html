@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更日志 — WINTOOLS</title>
+<meta name="description" content="WINTOOLS 三条 Windows 工具产品线的完整发布历史，数据直接来自 GitHub Releases。">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--paper:#F1EFE9;--ink:#101214;--dim:#5c646d;--faint:#8b929a;--orange:#D9480F;--hair:rgba(16,18,20,.18);--hair-soft:rgba(16,18,20,.09)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(to right,rgba(16,18,20,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(16,18,20,.06) 1px,transparent 1px);background-size:24px 24px;font:14px/1.6 'IBM Plex Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:#fff}
+.mono,.kicker,.role,.prod-meta,.ver,.latest,.chip,.rel-links,.stats,.foot,.rev,.notes summary,.md h3,.md h4,.md h5,time{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+.bar{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--hair);background:rgba(241,239,233,.95)}
+.bar-in{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,40px);height:60px;display:flex;align-items:center;gap:20px}
+.brand{font-family:'Archivo Narrow',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.rev{font-size:10px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--hair);padding:2px 6px}
+.bar-nav{margin-left:auto;display:flex;gap:18px;font-size:12.5px;color:var(--dim)}
+.bar-nav a:hover{color:var(--orange)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,40px) 72px}
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--hair)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.dot{width:6px;height:6px;background:var(--orange);display:inline-block}
+h1{font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.02em;margin:22px 0 0}
+.lede{max-width:760px;margin:22px 0 0;font-size:15px;line-height:1.8;color:#3a4046}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.stats span{display:inline-flex;align-items:center;gap:8px}
+.stats span::before{content:'';width:14px;height:1px;background:var(--hair)}
+.jump{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0}
+.jump a{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--hair);padding:4px 10px}
+.jump a:hover{color:var(--orange);border-color:var(--orange)}
+.product{padding:56px 0 20px;border-bottom:1px solid var(--hair);scroll-margin-top:74px}
+.prod-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+.role{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+h2{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.01em;margin:0}
+h2 .zh{font-family:'IBM Plex Sans','PingFang SC',sans-serif;font-weight:400;font-size:14px;color:var(--faint);margin-left:8px;letter-spacing:0}
+.prod-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.prod-meta a{border-bottom:1px solid var(--hair);padding-bottom:2px}
+.prod-meta a:hover{color:var(--orange);border-color:var(--orange)}
+.rel{border-top:1px solid var(--hair-soft);padding:22px 0 18px}
+.rel:first-child{border-top:1px solid var(--hair)}
+.rel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ver{font-size:12.5px;font-weight:600;letter-spacing:.02em;border:1px solid var(--hair);padding:2px 8px;color:var(--ink)}
+.rel-name{font-size:14.5px;font-weight:500;letter-spacing:-.005em}
+.latest{font-size:8.5px;letter-spacing:.16em;color:#fff;background:var(--orange);padding:2px 6px}
+time{margin-left:auto;font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
+.assets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chip{font-size:10.5px;border:1px solid var(--hair);padding:3px 8px;color:#3a4046;letter-spacing:.01em}
+.chip span{color:var(--faint);margin-left:4px}
+.chip:hover{border-color:var(--orange);color:var(--orange)}
+.chip:hover span{color:var(--orange)}
+.notes{margin-top:10px}
+.notes summary{cursor:pointer;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);list-style:none;display:inline-flex;align-items:center;gap:8px}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary::before{content:'+';font-size:12px;line-height:1}
+.notes[open] summary::before{content:'−'}
+.notes[open] summary{color:var(--dim)}
+.md{margin-top:12px;max-width:880px;font-size:13.5px;line-height:1.8;color:#3a4046}
+.md h3,.md h4,.md h5,.md h6{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:16px 0 6px;font-weight:600}
+.md p{margin:6px 0}
+.md ul{margin:6px 0;padding-left:18px}
+.md li{margin:2px 0}
+.md code{font-size:12px;background:rgba(16,18,20,.07);padding:1px 4px}
+.md a{color:var(--orange);border-bottom:1px solid rgba(217,72,15,.35)}
+.md pre{overflow-x:auto;background:rgba(16,18,20,.06);border:1px solid var(--hair-soft);padding:10px 12px;font-size:12px}
+.md blockquote{border-left:2px solid var(--hair);margin:8px 0;padding-left:12px;color:var(--dim)}
+.md hr{border:0;border-top:1px solid var(--hair-soft);margin:14px 0}
+.rel-links{margin-top:10px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rel-links a{border-bottom:1px solid var(--hair-soft)}
+.rel-links a:hover{color:var(--orange);border-color:var(--orange)}
+.foot{border-top:1px solid var(--hair);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
+.foot a{border-bottom:1px solid var(--hair-soft)}
+.foot a:hover{color:var(--orange)}
+@media(max-width:640px){.hero{padding:40px 0 30px}.product{padding:38px 0 12px}time{margin-left:0;width:100%}.rev{display:none}.bar-in{height:56px;gap:12px}.bar-nav{gap:14px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="/">WINTOOLS</a>
+<span class="rev">REV. 2025.04 / CHANGELOG</span>
+<nav class="bar-nav"><a href="/">首页</a><a href="/#downloads">下载</a><a href="/#paper">论文</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker"><span class="dot"></span>04.5 / 变更日志 · CHANGELOG</div>
+<h1>每一次发布，<br>都有据可查。</h1>
+<p class="lede">三条产品线、24 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
+<div class="stats"><span>3 条产品线</span><span>24 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.27.1</span><span>自动生成</span></div>
+<div class="jump"><a href="#cdrivecleaner">CDriveCleaner ↓</a><a href="#net-diagnostic">Net Diagnostic ↓</a><a href="#windows-health-manager">Windows Health Manager ↓</a></div>
+</section>
+<section class="product" id="cdrivecleaner">
+<header class="prod-head">
+<div>
+<div class="role">单点前沿 // DISK</div>
+<h2>CDriveCleaner <span class="zh">C 盘清理助手</span></h2>
+</div>
+<div class="prod-meta">
+<span>8 次发布 / v3.0.31</span>
+<a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases" rel="noopener noreferrer">GitHub Releases ↗</a>
+</div>
+</header>
+<div class="releases"><article class="rel" id="cdrivecleaner-v3.0.31">
+<div class="rel-head">
+<span class="ver">v3.0.31</span>
+<span class="rel-name">C盘清理助手 3.0.31</span>
+<span class="latest">LATEST</span>
+<time datetime="2026-12-07">2026-12-07</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner-Setup-3.0.31.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.31.exe <span>138.2 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner-v3.0.31-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.31-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>281 B</span></a></div>
+<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.31 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.31.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.31-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.31.exe: 02d754ce53b46686f633405cf6d611f769d60610c28ec34284e0384624743273</li>
+<li>CDriveCleaner.exe: 80035b1a911b90406f94bf50f8d3c83f5c6f6970586ae49898445e99de9f2d67</li>
+<li>CDriveCleaner-v3.0.31-win-x64.zip: a173ffcbd86163b007116ac357e3167b9b157240103b1b89d60516282d97421a</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 258 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.31" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.30">
+<div class="rel-head">
+<span class="ver">v3.0.30</span>
+<span class="rel-name">C盘清理助手 3.0.30</span>
+<time datetime="2026-12-01">2026-12-01</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.30/CDriveCleaner-Setup-3.0.30.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.30.exe <span>138.2 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.30/CDriveCleaner-v3.0.30-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.30-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.30/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.30/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>281 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.30 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.30.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.30-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.30.exe: 76793e0f0c6f54e0279e8d923e93e4ef3515c093dfe3db837dde75bcbcc10cbc</li>
+<li>CDriveCleaner.exe: 9b90a26b7be2699458b8e8805842d8d574600705b9f7255defd2b170df825d61</li>
+<li>CDriveCleaner-v3.0.30-win-x64.zip: 3adf7cb7b6762fd03b769c5ac205b00121e73f740d68fa86eaa6d1bbd5ddcdda</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 251 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.30" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.29">
+<div class="rel-head">
+<span class="ver">v3.0.29</span>
+<span class="rel-name">C盘清理助手 3.0.29</span>
+<time datetime="2026-12-01">2026-12-01</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.29/CDriveCleaner-Setup-3.0.29.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.29.exe <span>138.2 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.29/CDriveCleaner-v3.0.29-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.29-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.29/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.29/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>281 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.29 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.29.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.29-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.29.exe: ae784cad95f98e137b542a0edfefc3115107d238667b63031b0d62cb9d50d201</li>
+<li>CDriveCleaner.exe: cccb9dd3179f5089f5d83175e1874ce7e138b298b363be89a378ecc4e27f2fc8</li>
+<li>CDriveCleaner-v3.0.29-win-x64.zip: 4d1b26cbd509e40a7eca0b2ff98b1e639655e903149ee76151de6be4916992a2</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 251 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.29" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.28">
+<div class="rel-head">
+<span class="ver">v3.0.28</span>
+<span class="rel-name">C盘清理助手 3.0.28</span>
+<time datetime="2026-11-27">2026-11-27</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.28/CDriveCleaner-Setup-3.0.28.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.28.exe <span>138.2 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.28/CDriveCleaner-v3.0.28-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.28-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.28/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.28/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>281 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.28 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.28.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.28-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.28.exe: c501683f87c93098b1896af2e5b5ea1cec1681a2d89502c02ad2907c0230e93b</li>
+<li>CDriveCleaner.exe: 8eb9d63a24098860d5432c39265f88cac2c0b62dc943f12cf0ca6c61c275b255</li>
+<li>CDriveCleaner-v3.0.28-win-x64.zip: 1aea4603e71dde5e1b866463a026de9d44ecd7ca74a207c128062ab2a293d4d9</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 236 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.28" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.27">
+<div class="rel-head">
+<span class="ver">v3.0.27</span>
+<span class="rel-name">C盘清理助手 3.0.27</span>
+<time datetime="2026-11-25">2026-11-25</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.27/CDriveCleaner-Setup-3.0.27.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.27.exe <span>138.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.27/CDriveCleaner-v3.0.27-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.27-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.27/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.1 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.27 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.27.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.27-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.27.exe: c9daeb0a272883c17656388ba21e397cb7f3130ddaa149799448bb45056a68e5</li>
+<li>CDriveCleaner.exe: 60fc2807b5d100190aa05e5f03e6eac26db5214190fbbfd4e928945284ed4f86</li>
+<li>CDriveCleaner-v3.0.27-win-x64.zip: 445e16a4269b4fe7739a80d858e8c84015c7fb8f37d9d2e37188b08912c944ad</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 122 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.27" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.26">
+<div class="rel-head">
+<span class="ver">v3.0.26</span>
+<span class="rel-name">C盘清理助手 3.0.26</span>
+<time datetime="2026-11-25">2026-11-25</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.26/CDriveCleaner-Setup-3.0.26.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.26.exe <span>138.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.26/CDriveCleaner-v3.0.26-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.26-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.26/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.0 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.26 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.26.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.26-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.26.exe: 48ce2d0595f82c23908f9eeeb9329529a814c3bf88d7f44b915308167c5f8c13</li>
+<li>CDriveCleaner.exe: 9cbca19bc25ed5473af497b2ef54af963caaddf3e15130e4c6535601a12f7ffa</li>
+<li>CDriveCleaner-v3.0.26-win-x64.zip: 12230f37bd11d418c9cb7a1e206c5cedbddc131d91c2cb109e648c9277f2e736</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 122 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.26" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.25">
+<div class="rel-head">
+<span class="ver">v3.0.25</span>
+<span class="rel-name">C盘清理助手 3.0.25</span>
+<time datetime="2026-11-25">2026-11-25</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.25/CDriveCleaner-Setup-3.0.25.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.25.exe <span>138.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.25/CDriveCleaner-v3.0.25-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.25-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.25/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.0 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.25 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.25.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.25-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.25.exe: 9cc0951b577fc93c58afc5a7f65a7bfc431a606f80d5b1581008a71f45094a94</li>
+<li>CDriveCleaner.exe: e887892f16e36b398be73ccae5e3ea6c94c3f40c03ad9c2c1b1731cf52117d3b</li>
+<li>CDriveCleaner-v3.0.25-win-x64.zip: c9a21b3c83411551f41f719f56fa131174ab49b35c15548943f83439a9d9c743</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 122 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.25" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="cdrivecleaner-v3.0.24">
+<div class="rel-head">
+<span class="ver">v3.0.24</span>
+<span class="rel-name">C盘清理助手 3.0.24</span>
+<time datetime="2026-11-24">2026-11-24</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.24/CDriveCleaner-Setup-3.0.24.exe" rel="noopener noreferrer">CDriveCleaner-Setup-3.0.24.exe <span>138.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.24/CDriveCleaner-v3.0.24-win-x64.zip" rel="noopener noreferrer">CDriveCleaner-v3.0.24-win-x64.zip <span>63.9 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.24/CDriveCleaner.exe" rel="noopener noreferrer">CDriveCleaner.exe <span>69.0 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>C盘清理助手 3.0.24 — 由 GitHub Actions 从私有源码构建并发布</p>
+<h4>下载</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.24.exe：安装程序（推荐，按用户安装，无需管理员）</li>
+<li>CDriveCleaner.exe：单文件便携版</li>
+<li>CDriveCleaner-v3.0.24-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE）</li>
+</ul>
+<h4>校验（SHA256）</h4>
+<ul>
+<li>CDriveCleaner-Setup-3.0.24.exe: cf3c94f4ca3322bce81d4e04b5e800274ca44b4d302fe148a9e52ba15f6730ee</li>
+<li>CDriveCleaner.exe: 37427378cd3b7b087b5cc81b94a5e276099cb63e3d8ffe140655aa6f2a99634d</li>
+<li>CDriveCleaner-v3.0.24-win-x64.zip: 258aad881c7ff9b9fbb71224918530da957b30f8961e4cc9575d588c0a6b76d0</li>
+</ul>
+<p>构建机：windows-latest · .NET 8 · 单元测试 122 项通过</p>
+<p>安全说明：默认不删除任何文件；清理 = 同卷原子改名到暂存箱，14 天内可原路恢复。</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.24" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article></div>
+</section>
+<section class="product" id="net-diagnostic">
+<header class="prod-head">
+<div>
+<div class="role">网络探针 // PACKET</div>
+<h2>Net Diagnostic <span class="zh">网络诊断</span></h2>
+</div>
+<div class="prod-meta">
+<span>8 次发布 / v1.1.3</span>
+<a href="https://github.com/guoyu901010/net-diagnostic-releases/releases" rel="noopener noreferrer">GitHub Releases ↗</a>
+</div>
+</header>
+<div class="releases"><article class="rel" id="net-diagnostic-v1.1.3">
+<div class="rel-head">
+<span class="ver">v1.1.3</span>
+<span class="rel-name">Net Diagnostic v1.1.3</span>
+<span class="latest">LATEST</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>10.0 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/NetDiagnostic-1.1.3-x64.msi" rel="noopener noreferrer">NetDiagnostic-1.1.3-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>301 B</span></a></div>
+<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.1.3</h3></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.3" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v1.1.2">
+<div class="rel-head">
+<span class="ver">v1.1.2</span>
+<span class="rel-name">Net Diagnostic v1.1.2</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.2/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>10.0 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.2/NetDiagnostic-1.1.2-x64.msi" rel="noopener noreferrer">NetDiagnostic-1.1.2-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.2/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>301 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.1.2</h3>
+<h5>修复</h5>
+<ul>
+<li>顶栏「发现 vX.Y.Z」徽章此前点击会跳转浏览器，被误读为&quot;客户端不能直接更新&quot;。现在徽章直接触发应用内下载与安装（下载按钮「更新到 vX.Y.Z」）；发布信息没有直链时才回退到打开发布页。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.2" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v1.1.1">
+<div class="rel-head">
+<span class="ver">v1.1.1</span>
+<span class="rel-name">Net Diagnostic v1.1.1</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.1/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>10.0 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.1/NetDiagnostic-1.1.1-x64.msi" rel="noopener noreferrer">NetDiagnostic-1.1.1-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.1/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>301 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.1.1</h3>
+<h5>修复</h5>
+<ul>
+<li>CI 上 UDP 回环测试偶发失败：Windows runner 的 Hyper-V 保留端口段会让 `port=0` 分配的 5 个临时端口全部绑不上 UDP（os error 10013）。临时端口重试上限提到 20 次。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.1" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v1.1.0">
+<div class="rel-head">
+<span class="ver">v1.1.0</span>
+<span class="rel-name">Net Diagnostic v1.1.0</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.0/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>10.0 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.0/NetDiagnostic-1.1.0-x64.msi" rel="noopener noreferrer">NetDiagnostic-1.1.0-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.0/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>301 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.1.0</h3>
+<h5>工程</h5>
+<ul>
+<li>hickory-resolver / hickory-proto 0.24.4 -&gt; 0.25.2：错误分类迁移到新的 `ProtoErrorKind::NoRecordsFound` 形状（NXDOMAIN/SERVFAIL 语义不变），hosts 文件关闭方式改用 `ResolveHosts::Never`。实测解析 17ms 正常。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v1.0.1">
+<div class="rel-head">
+<span class="ver">v1.0.1</span>
+<span class="rel-name">Net Diagnostic v1.0.1</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.0.1/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>9.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.0.1/NetDiagnostic-1.0.1-x64.msi" rel="noopener noreferrer">NetDiagnostic-1.0.1-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.0.1/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>301 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.0.1</h3>
+<h5>修复</h5>
+<ul>
+<li>DNS 查询只使用&quot;已启用网卡&quot;上的 DNS 服务器，不再把已断开网卡的服务器排进候选。此前逐个尝试会吃满单次 2 秒超时，表现为两个域名同时超时、误报 DNS 路径异常。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.0.1" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v1.0.0">
+<div class="rel-head">
+<span class="ver">v1.0.0</span>
+<span class="rel-name">Net Diagnostic v1.0.0</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.0.0/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>9.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.0.0/NetDiagnostic-1.0.0-x64.msi" rel="noopener noreferrer">NetDiagnostic-1.0.0-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>301 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.0.0</h3>
+<h5>文档</h5>
+<ul>
+<li>新增 \`docs/USER-GUIDE.md\`（使用手册）与 \`docs/INDEX.md\`（文档索引）。</li>
+<li>README 增加文档入口。</li>
+</ul>
+<h5>说明</h5>
+<ul>
+<li>功能冻结：此后只修问题，不再新增功能。</li>
+<li>hickory-resolver 0.25 升级因本机无法访问 crates.io 暂缓，保持 0.24。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.0.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v0.14.0">
+<div class="rel-head">
+<span class="ver">v0.14.0</span>
+<span class="rel-name">Net Diagnostic v0.14.0</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v0.14.0/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>9.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v0.14.0/NetDiagnostic-0.14.0-x64.msi" rel="noopener noreferrer">NetDiagnostic-0.14.0-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v0.14.0/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>303 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v0.14.0</h3>
+<h5>新增</h5>
+<ul>
+<li>「巡检」页：图形界面启动/停止巡检，实时显示后台输出；异常轮次自动保存报告与诊断包。</li>
+<li>文档 \`docs/PATROL.md\`：界面与命令行用法、判读方式。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v0.14.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="net-diagnostic-v0.13.0">
+<div class="rel-head">
+<span class="ver">v0.13.0</span>
+<span class="rel-name">Net Diagnostic v0.13.0</span>
+<time datetime="2026-11-21">2026-11-21</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v0.13.0/net-diagnostic.exe" rel="noopener noreferrer">net-diagnostic.exe <span>9.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v0.13.0/NetDiagnostic-0.13.0-x64.msi" rel="noopener noreferrer">NetDiagnostic-0.13.0-x64.msi <span>3.8 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v0.13.0/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>303 B</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v0.13.0</h3>
+<h5>新增</h5>
+<ul>
+<li>巡检模式：`net-diagnostic.exe --watch --interval 5m --cycles 48 --out D:\\diag`，定时跑完整诊断，只保存异常轮次的报告与诊断包，结束输出汇总。</li>
+<li>测速端点支持清华 TUNA / 中科大 USTC 一键预设。</li>
+<li>测速首段遇到 403/429/5xx 时自动等待 800ms 重试一次。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v0.13.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article></div>
+</section>
+<section class="product" id="windows-health-manager">
+<header class="prod-head">
+<div>
+<div class="role">旗舰 // SYSTEM</div>
+<h2>Windows Health Manager <span class="zh">系统健康管家</span></h2>
+</div>
+<div class="prod-meta">
+<span>8 次发布 / v0.27.1</span>
+<a href="https://github.com/guoyu901010/windows-health-manager-releases/releases" rel="noopener noreferrer">GitHub Releases ↗</a>
+</div>
+</header>
+<div class="releases"><article class="rel" id="windows-health-manager-v0.27.1">
+<div class="rel-head">
+<span class="ver">v0.27.1</span>
+<span class="rel-name">Windows Health Manager v0.27.1</span>
+<span class="latest">LATEST</span>
+<time datetime="2026-12-09">2026-12-09</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-0.27.1-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.27.1-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-Portable-0.27.1.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.27.1.zip <span>24.7 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-Setup-0.27.1.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.27.1.exe <span>14.7 MiB</span></a></div>
+<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.27.1 i18n cache fix</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.1" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.27.0">
+<div class="rel-head">
+<span class="ver">v0.27.0</span>
+<span class="rel-name">Windows Health Manager v0.27.0</span>
+<time datetime="2026-12-09">2026-12-09</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.0/WindowsHealthManager-0.27.0-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.27.0-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.0/WindowsHealthManager-Portable-0.27.0.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.27.0.zip <span>24.7 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.0/WindowsHealthManager-Setup-0.27.0.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.27.0.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.27.0 tray tooltip, upgrade notice, one-click fix</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.26.0">
+<div class="rel-head">
+<span class="ver">v0.26.0</span>
+<span class="rel-name">Windows Health Manager v0.26.0</span>
+<time datetime="2026-12-08">2026-12-08</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.26.0/WindowsHealthManager-0.26.0-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.26.0-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.26.0/WindowsHealthManager-Portable-0.26.0.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.26.0.zip <span>24.6 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.26.0/WindowsHealthManager-Setup-0.26.0.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.26.0.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.26.0 advice savings and report branding</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.26.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.25.4">
+<div class="rel-head">
+<span class="ver">v0.25.4</span>
+<span class="rel-name">Windows Health Manager v0.25.4</span>
+<time datetime="2026-12-08">2026-12-08</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.4/WindowsHealthManager-0.25.4-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.25.4-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.4/WindowsHealthManager-Portable-0.25.4.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.25.4.zip <span>24.6 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.4/WindowsHealthManager-Setup-0.25.4.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.25.4.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.25.4 ui update fixes</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.4" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.25.3">
+<div class="rel-head">
+<span class="ver">v0.25.3</span>
+<span class="rel-name">Windows Health Manager v0.25.3</span>
+<time datetime="2026-12-08">2026-12-08</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.3/WindowsHealthManager-0.25.3-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.25.3-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.3/WindowsHealthManager-Portable-0.25.3.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.25.3.zip <span>24.6 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.3/WindowsHealthManager-Setup-0.25.3.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.25.3.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.25.3 ui update fixes</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.3" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.25.2">
+<div class="rel-head">
+<span class="ver">v0.25.2</span>
+<span class="rel-name">Windows Health Manager v0.25.2</span>
+<time datetime="2026-12-08">2026-12-08</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.2/WindowsHealthManager-0.25.2-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.25.2-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.2/WindowsHealthManager-Portable-0.25.2.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.25.2.zip <span>24.6 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.2/WindowsHealthManager-Setup-0.25.2.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.25.2.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.25.2 UI update drill</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.2" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.25.1">
+<div class="rel-head">
+<span class="ver">v0.25.1</span>
+<span class="rel-name">Windows Health Manager v0.25.1</span>
+<time datetime="2026-12-08">2026-12-08</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.1/WindowsHealthManager-0.25.1-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.25.1-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.1/WindowsHealthManager-Portable-0.25.1.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.25.1.zip <span>24.6 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.1/WindowsHealthManager-Setup-0.25.1.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.25.1.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.25.1 auto update drill</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.1" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="windows-health-manager-v0.25.0">
+<div class="rel-head">
+<span class="ver">v0.25.0</span>
+<span class="rel-name">Windows Health Manager v0.25.0</span>
+<time datetime="2026-12-08">2026-12-08</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.0/WindowsHealthManager-0.25.0-x64.msix" rel="noopener noreferrer">WindowsHealthManager-0.25.0-x64.msix <span>12.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.0/WindowsHealthManager-Portable-0.25.0.zip" rel="noopener noreferrer">WindowsHealthManager-Portable-0.25.0.zip <span>24.6 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.25.0/WindowsHealthManager-Setup-0.25.0.exe" rel="noopener noreferrer">WindowsHealthManager-Setup-0.25.0.exe <span>14.7 MiB</span></a></div>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>v0.25.0 scan speed and update tooling</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article></div>
+</section>
+<footer class="foot"><span>本页由 tools/build-changelog.mjs 从 GitHub Releases 自动生成；版本以各仓库 Release 为准。</span><span><a href="/">← 返回首页</a></span></footer>
+</main>
+</body>
+</html>

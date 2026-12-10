@@ -82,6 +82,16 @@ GitHub Pages 对 HTML/静态资源使用 `Cache-Control: max-age=600`，推送�
 
 页面下载区的 SHA-256 直接取自 GitHub Releases API 中发布资产的 digest，可在下载行内展开核对。
 
+## 变更日志（`/changelog/`）
+
+`tools/build-changelog.mjs` 从三个 release 仓库的 GitHub Releases 拉取版本、日期、产物体积与更新说明，
+渲染成静态页 `changelog/index.html`（含每款产品的最新 8 次发布）。
+
+- 手动重建：在仓库根目录或工作区根目录执行 `node tools/build-changelog.mjs`
+- CI：`.github/workflows/build-changelog.yml` 每周一 03:00 UTC 自动重建并提交（提交信息带 `[skip ci]`），
+  也可在 Actions 页手动触发
+- 部署前重建：`node tools/deploy.mjs --changelog --message "..."`
+
 ## 自定义域名（未配置）
 
 如需绑定自有域名：在仓库 Settings → Pages → Custom domain 填写域名，或在根目录放 `CNAME` 文件，
