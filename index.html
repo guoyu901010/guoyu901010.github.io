@@ -1880,15 +1880,20 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   if (reduced || slow) { frame.classList.add('stage-static'); return; }
   document.documentElement.classList.add('lib-pending');
 
-  function fallback() {
+  let watchdog = 0;
+  function settle() {
     document.documentElement.classList.remove('lib-pending');
+    if (watchdog) { clearTimeout(watchdog); watchdog = 0; }
+  }
+  function fallback() {
+    settle();
     if (!window.__wintools3dReady) frame.classList.add('stage-static');
   }
   function waitReady() {
     const t0 = Date.now();
     (function poll() {
-      if (window.__wintools3dReady) { document.documentElement.classList.remove('lib-pending'); return; }
-      if (Date.now() - t0 > 9000) { fallback(); return; }
+      if (window.__wintools3dReady) { frame.classList.remove('stage-static'); settle(); return; }
+      if (Date.now() - t0 > 20000) { fallback(); return; }
       setTimeout(poll, 150);
     })();
   }
@@ -1896,6 +1901,14 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   function start() {
     if (started) return;
     started = true;
+    // If the runtime has not produced a frame within 6s (slow network / old
+    // GPU), stop pretending to load and show the static platter instead. The
+    // download keeps going and upgrades the stage if it eventually succeeds.
+    watchdog = setTimeout(() => {
+      if (window.__wintools3dReady) return;
+      frame.classList.add('stage-static');
+      document.documentElement.classList.remove('lib-pending');
+    }, 6000);
     import('./assets/hero3d.js').then(waitReady).catch((err) => {
       console.warn('hero 3d unavailable:', err && err.message);
       fallback();
