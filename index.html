@@ -397,7 +397,7 @@ html.lang-en #paper h2{max-width:58rem;}
 <!-- Three structured engineering spec cards -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 <!-- Card 1: CDriveCleaner -->
-<article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card">
+<article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card scroll-mt-24" id="product-cdrivecleaner">
 <div>
 <div class="flex items-start justify-between gap-4 pb-5 hairline-b">
 <div>
@@ -441,9 +441,13 @@ html.lang-en #paper h2{max-width:58rem;}
 <span>发布页 / SHA-256</span>
 <span>↗</span>
 </a>
+<a class="mt-2 inline-flex items-center justify-between w-full px-1 font-mono text-[10px] text-manual-ink/50 hover:text-primary transition-colors" href="#dl-cdrivecleaner">
+<span>下载与附加资产</span>
+<span>↓</span>
+</a>
 </article>
 <!-- Card 2: Net Diagnostic -->
-<article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card">
+<article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card scroll-mt-24" id="product-net-diagnostic">
 <div>
 <div class="flex items-start justify-between gap-4 pb-5 hairline-b">
 <div>
@@ -487,9 +491,13 @@ html.lang-en #paper h2{max-width:58rem;}
 <span>发布页 / SHA-256</span>
 <span>↗</span>
 </a>
+<a class="mt-2 inline-flex items-center justify-between w-full px-1 font-mono text-[10px] text-manual-ink/50 hover:text-primary transition-colors" href="#dl-net-diagnostic">
+<span>下载与附加资产</span>
+<span>↓</span>
+</a>
 </article>
 <!-- Card 3: Windows Health Manager -->
-<article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card">
+<article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card scroll-mt-24" id="product-windows-health-manager">
 <div>
 <div class="flex items-start justify-between gap-4 pb-5 hairline-b">
 <div>
@@ -535,16 +543,69 @@ html.lang-en #paper h2{max-width:58rem;}
 <span>发布页 / SHA-256</span>
 <span>↗</span>
 </a>
+<a class="mt-2 inline-flex items-center justify-between w-full px-1 font-mono text-[10px] text-manual-ink/50 hover:text-primary transition-colors" href="#dl-windows-health-manager">
+<span>下载与附加资产</span>
+<span>↓</span>
+</a>
 </article>
 </div>
+<!-- Field evidence: real running windows captured from installed builds -->
+<div class="mt-16 md:mt-24 pt-16 md:pt-24 hairline-t" id="field">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3">
+<div class="font-mono text-sm font-semibold text-primary tracking-wider">02.5 / 实机画面</div>
+<div class="font-mono text-[11px] text-manual-ink/50 mt-1">FIELD EVIDENCE · UNEDITED</div>
+</div>
+<div class="lg:col-span-9">
+<h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.1] tracking-tight text-manual-ink max-w-4xl">
+不是渲染图。是一台真实 Windows 机器上正在运行的窗口。
+</h2>
+<p class="font-sans text-base md:text-lg leading-relaxed text-manual-ink/70 mt-5 max-w-2xl">
+三张截图分别来自三套已安装构建，窗口以 PrintWindow 抓取、裁去边框。我们没有调整分辨率、没有补数据，也没有在截图上加发光滤镜——尽管我们很想。
+</p>
+</div>
+</div>
+<figure class="hairline-box bg-manual-bg p-2 md:p-3">
+<div class="overflow-hidden hairline-box">
+<img alt="CDriveCleaner 实机界面：C 盘本地系统卷总览" class="block w-full h-auto transition-transform duration-700 ease-out hover:scale-[1.02]" decoding="async" height="867" loading="lazy" src="assets/shots/cdrivecleaner.jpg" width="1600"/>
+</div>
+<figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pt-3 font-mono text-[10px] text-manual-ink/60">
+<span>FIG 02.5.1 // CDRIVECLEANER — 总览 · C: 本地系统卷</span>
+<span class="text-manual-ink/45">1920 × 1040 · 实机抓取</span>
+</figcaption>
+</figure>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<figure class="hairline-box bg-manual-bg p-2 md:p-3">
+<div class="overflow-hidden hairline-box">
+<img alt="Net Diagnostic 实机界面：互联网诊断工作台" class="block w-full h-auto transition-transform duration-700 ease-out hover:scale-[1.02]" decoding="async" height="848" loading="lazy" src="assets/shots/netdiag.jpg" width="1600"/>
+</div>
+<figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pt-3 font-mono text-[10px] text-manual-ink/60">
+<span>FIG 02.5.2 // NET DIAGNOSTIC — 互联网诊断工作台 · 等待诊断</span>
+<span class="text-manual-ink/45">1920 × 1017 · 实机抓取</span>
+</figcaption>
+</figure>
+<figure class="hairline-box bg-manual-bg p-2 md:p-3">
+<div class="overflow-hidden hairline-box">
+<img alt="Windows Health Manager 实机界面：概览体检与系统综合评分" class="block w-full h-auto transition-transform duration-700 ease-out hover:scale-[1.02]" decoding="async" height="873" loading="lazy" src="assets/shots/windows-health-manager.jpg" width="1600"/>
+</div>
+<figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pt-3 font-mono text-[10px] text-manual-ink/60">
+<span>FIG 02.5.3 // WINDOWS HEALTH MANAGER — 概览体检 · 系统综合评分</span>
+<span class="text-manual-ink/45">1936 × 1056 · 实机抓取</span>
+</figcaption>
+</figure>
+</div>
+<p class="font-mono text-[10px] leading-relaxed text-manual-ink/50 mt-8 max-w-3xl">
+* 截图拍摄于我们按下任何「开始扫描 / 立即体检」之前。空状态是真实的，懒也是。
+</p>
+</div>
 <!-- Download channels: real production installers -->
-<div class="mt-8 hairline-box bg-manual-bg scroll-mt-24" id="downloads">
+<div class="mt-16 md:mt-20 hairline-box bg-manual-bg scroll-mt-24" id="downloads">
 <div class="flex flex-wrap items-end justify-between gap-3 p-5 hairline-b">
 <h3 class="font-mono text-xs font-semibold tracking-wider text-manual-ink">软件下载 / SOFTWARE DOWNLOADS</h3>
 <span class="font-mono text-[10px] text-manual-ink/50">DIRECT FROM GITHUB RELEASES · SHA-256 BELOW</span>
 </div>
 <div class="divide-y divide-manual-ink/15">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center scroll-mt-24" id="dl-cdrivecleaner">
 <div class="md:col-span-4">
 <div class="font-display font-bold text-lg text-manual-ink">CDriveCleaner <span class="font-mono text-[10px] font-medium text-manual-ink/50">v3.0.31 · MIT</span></div>
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">C 盘扫描、占用归因与安全清理</div>
@@ -562,7 +623,7 @@ html.lang-en #paper h2{max-width:58rem;}
 <a class="font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="https://gitee.com/guoyu901010/CDriveCleaner/releases" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
 </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center scroll-mt-24" id="dl-net-diagnostic">
 <div class="md:col-span-4">
 <div class="font-display font-bold text-lg text-manual-ink">Net Diagnostic <span class="font-mono text-[10px] font-medium text-manual-ink/50">v1.1.3 · Rust</span></div>
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">局域网设备发现、端口与链路质量诊断</div>
@@ -579,7 +640,7 @@ html.lang-en #paper h2{max-width:58rem;}
 <a class="font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.3" target="_blank" rel="noopener noreferrer">发布页 / 校验值</a>
 </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 p-5 items-center scroll-mt-24" id="dl-windows-health-manager">
 <div class="md:col-span-4">
 <div class="font-display font-bold text-lg text-manual-ink">Windows Health Manager <span class="font-mono text-[10px] font-medium text-manual-ink/50">v0.27.1 · PySide6</span></div>
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">系统健康监测、启动项治理与一键体检</div>
@@ -595,6 +656,52 @@ html.lang-en #paper h2{max-width:58rem;}
 <a class="inline-flex items-center gap-2 px-3 py-2 bg-manual-ink text-manual-bg font-mono text-[11px] hover:bg-primary transition-colors" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-Setup-0.27.1.exe" target="_blank" rel="noopener noreferrer">下载安装包 ↗</a>
 <a class="font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.1" target="_blank" rel="noopener noreferrer">发布页 / 校验值</a>
 </div>
+</div>
+<!-- Additional distributions: portable builds, MSIX, checksum manifests -->
+<div class="p-5 hairline-t">
+<div class="font-mono text-[11px] font-semibold tracking-wider text-manual-ink">附加资产 / ADDITIONAL DISTRIBUTIONS</div>
+<div class="font-mono text-[10px] text-manual-ink/50 mt-1">便携构建、MSIX 与企业部署包 · 同一发布页校验</div>
+<div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 font-mono text-[11px]">
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner.exe" target="_blank" rel="noopener noreferrer">
+<span class="truncate">CDriveCleaner.exe · 便携单文件</span>
+<span class="shrink-0 text-manual-ink/50">69.1 MiB</span>
+</a>
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner-v3.0.31-win-x64.zip" target="_blank" rel="noopener noreferrer">
+<span class="truncate">CDriveCleaner-v3.0.31-win-x64.zip · 便携 ZIP</span>
+<span class="shrink-0 text-manual-ink/50">63.9 MiB</span>
+</a>
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">
+<span class="truncate">SHA256SUMS.txt · 校验值清单</span>
+<span class="shrink-0 text-manual-ink/50">281 B</span>
+</a>
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/net-diagnostic.exe" target="_blank" rel="noopener noreferrer">
+<span class="truncate">net-diagnostic.exe · 免安装单文件</span>
+<span class="shrink-0 text-manual-ink/50">9.97 MiB</span>
+</a>
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">
+<span class="truncate">SHA256SUMS.txt · 校验值清单</span>
+<span class="shrink-0 text-manual-ink/50">301 B</span>
+</a>
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-Portable-0.27.1.zip" target="_blank" rel="noopener noreferrer">
+<span class="truncate">WindowsHealthManager-Portable-0.27.1.zip · 便携 ZIP</span>
+<span class="shrink-0 text-manual-ink/50">24.7 MiB</span>
+</a>
+<a class="flex items-baseline justify-between gap-4 py-1.5 hairline-b text-manual-ink/80 hover:text-primary transition-colors" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.27.1/WindowsHealthManager-0.27.1-x64.msix" target="_blank" rel="noopener noreferrer">
+<span class="truncate">WindowsHealthManager-0.27.1-x64.msix · MSIX 应用包</span>
+<span class="shrink-0 text-manual-ink/50">12.4 MiB</span>
+</a>
+</div>
+<details class="group mt-4">
+<summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 · ALL ADDITIONAL ASSETS</summary>
+<code class="mt-2 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">CDriveCleaner.exe 80035b1a911b90406f94bf50f8d3c83f5c6f6970586ae49898445e99de9f2d67
+CDriveCleaner-v3.0.31-win-x64.zip a173ffcbd86163b007116ac357e3167b9b157240103b1b89d60516282d97421a
+SHA256SUMS.txt (CDriveCleaner) d5b04a6b88bd4c562e805a6c41e31e8e5ea85bfe53c584cc66fafb2c718548a4
+net-diagnostic.exe a34c8c8c25b689d61945af725ba3d8d04044a348d0725747f89ed92335c9a297
+SHA256SUMS.txt (Net Diagnostic) a39d2a4e37dce902fa0573e517e075ea3a8924079606e560ace52bf0c380664f
+WindowsHealthManager-Portable-0.27.1.zip 7503e4271b96154fb695c9f046d3ed9bf9bf34a5937c672160dde6c548baab56
+WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b55298dfc8f44a717b31b3cc8a</code>
+</details>
+<p class="font-mono text-[10px] leading-relaxed text-manual-ink/45 mt-3">全部资产均来自同一发布 tag 的 GitHub Release；有 SHA256SUMS.txt 的产品以该文件为准。</p>
 </div>
 </div>
 </div>
@@ -1060,6 +1167,8 @@ html.lang-en #paper h2{max-width:58rem;}
     '#intro .hairline-box > div',
     '#family h2',
     '#family article',
+    '#field h2',
+    '#field figure',
     '#benchmarks h2',
     '#benchmarks .hairline-box',
     '#specs h2',
@@ -1355,7 +1464,27 @@ html.lang-en #paper h2{max-width:58rem;}
   "¶ 所有数据来自我们自己的 benchmark；是否作弊仍在内部审查中。": "¶ All data comes from our own benchmark; whether we cheated is still under internal review.",
   "‖ 本页由人类和咖啡共同驱动，未使用 AI 生成任何 C 盘文件。": "‖ This page is powered by humans and coffee. No C: drive files were generated by AI.",
   "© 2025 WINTOOLS. 开放权重 WINDOWS 系统工具套件。": "© 2025 WINTOOLS. An open-weights Windows utility suite.",
-  "回到顶部 ↑": "BACK TO TOP ↑"
+  "回到顶部 ↑": "BACK TO TOP ↑",
+  "下载与附加资产": "DOWNLOADS & EXTRA ASSETS",
+  "02.5 / 实机画面": "02.5 / FIELD EVIDENCE",
+  "不是渲染图。是一台真实 Windows 机器上正在运行的窗口。": "Not a render. These are windows running on a real Windows machine.",
+  "三张截图分别来自三套已安装构建，窗口以 PrintWindow 抓取、裁去边框。我们没有调整分辨率、没有补数据，也没有在截图上加发光滤镜——尽管我们很想。": "All three screenshots come from three installed builds; windows were captured with PrintWindow and cropped of their frames. We did not touch the resolution, we did not patch in data, and we did not add a glow filter—though we really wanted to.",
+  "FIG 02.5.1 // CDRIVECLEANER — 总览 · C: 本地系统卷": "FIG 02.5.1 // CDRIVECLEANER — OVERVIEW · C: LOCAL SYSTEM VOLUME",
+  "FIG 02.5.2 // NET DIAGNOSTIC — 互联网诊断工作台 · 等待诊断": "FIG 02.5.2 // NET DIAGNOSTIC — INTERNET DIAGNOSTICS · AWAITING RUN",
+  "FIG 02.5.3 // WINDOWS HEALTH MANAGER — 概览体检 · 系统综合评分": "FIG 02.5.3 // WINDOWS HEALTH MANAGER — OVERVIEW CHECKUP · SYSTEM SCORE",
+  "1920 × 1040 · 实机抓取": "1920 × 1040 · CAPTURED LIVE",
+  "1920 × 1017 · 实机抓取": "1920 × 1017 · CAPTURED LIVE",
+  "1936 × 1056 · 实机抓取": "1936 × 1056 · CAPTURED LIVE",
+  "* 截图拍摄于我们按下任何「开始扫描 / 立即体检」之前。空状态是真实的，懒也是。": "* Screenshots were taken before we pressed any “Start Scan / Run Checkup.” The empty states are real. So is the laziness.",
+  "附加资产 / ADDITIONAL DISTRIBUTIONS": "ADDITIONAL DISTRIBUTIONS",
+  "便携构建、MSIX 与企业部署包 · 同一发布页校验": "Portable builds, MSIX, and enterprise deployment packages · verified on the same release page",
+  "CDriveCleaner.exe · 便携单文件": "CDriveCleaner.exe · portable single file",
+  "CDriveCleaner-v3.0.31-win-x64.zip · 便携 ZIP": "CDriveCleaner-v3.0.31-win-x64.zip · portable ZIP",
+  "SHA256SUMS.txt · 校验值清单": "SHA256SUMS.txt · checksum manifest",
+  "net-diagnostic.exe · 免安装单文件": "net-diagnostic.exe · no-install single file",
+  "WindowsHealthManager-Portable-0.27.1.zip · 便携 ZIP": "WindowsHealthManager-Portable-0.27.1.zip · portable ZIP",
+  "WindowsHealthManager-0.27.1-x64.msix · MSIX 应用包": "WindowsHealthManager-0.27.1-x64.msix · MSIX package",
+  "全部资产均来自同一发布 tag 的 GitHub Release；有 SHA256SUMS.txt 的产品以该文件为准。": "All assets come from the GitHub Release of the same tag; for products with a SHA256SUMS.txt, that file is authoritative."
 };
   var ATTR_EN = {
   "WINTOOLS 三维模型检视器": "WINTOOLS 3D model inspector"
