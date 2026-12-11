@@ -2,7 +2,9 @@ name: health
 
 on:
   schedule:
-    - cron: '*/5 * * * *'   # TEMP: first-run verification, revert to 17 */6
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
