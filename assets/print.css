@@ -1,0 +1,660 @@
+/* ==========================================================================
+   WINTOOLS · A4 打印 / PDF 样式表  (assets/print.css)
+   --------------------------------------------------------------------------
+   自包含：无 @import、无新增 HTML、无 JS 依赖；只覆盖现有 index.html 的 DOM。
+   用法：<link rel="stylesheet" href="assets/print.css" media="print">
+        （本文件整体包在 @media print 内，误用为 screen 样式也不会污染网页）
+   目标：白纸黑字、单列 A4 手册；保留 24px 网格的工业说明书气质；
+        去掉纸色底纹 / 3D 展台 / 浮层 / 导航 / 深色页脚；分页处不切断卡片、
+        图表与表格行；表格 thead 每页重复；外链不展开长 URL。
+   ========================================================================== */
+
+@media print {
+
+  /* ---------- 0. 页面几何 ---------- */
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  /* ---------- 1. 白纸黑字（去掉纸色 / 24px 网格 / 深色块） ---------- */
+  html,
+  body {
+    background-color: #fff !important;
+    background-image: none !important;
+    color: #101214 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+    font-size: 10.5pt;          /* 正文 10.5pt —— 落在 9.5–11pt 区间 */
+    line-height: 1.45;
+    text-rendering: optimizeLegibility;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 关闭一切纸色底、网格线、深色块、阴影与动效；文字统一墨黑 */
+  *,
+  *::before,
+  *::after {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    color: #101214 !important;
+    transition: none !important;
+    animation: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    background-color: #fff !important;
+  }
+
+  /* ---------- 2. 打印专用页眉：位于文档流最前 → 只出现在第一页顶部 ---------- */
+  body::before {
+    content: "WINTOOLS — SYS-SUITE · REV. 2025.04 · guoyu901010.github.io";
+    display: block;
+    margin: 0 0 5mm;
+    padding: 0 0 2.2mm;
+    border-bottom: 0.75pt solid #101214;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 7.6pt;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: none;
+    line-height: 1.25;
+  }
+
+  /* ---------- 3. 隐藏：3D 展台 / HUD / 浮层 / 导航 / 交互控件 ---------- */
+  header,
+  .skip-link,
+  .index-menu,
+  #index-menu,
+  .index-btn,
+  #index-open,
+  #index-close,
+  #lang-toggle,
+  nav,
+  #read-progress,
+  #toast,
+  .inspect-overlay,
+  #inspect-overlay,
+  .inspect-close,
+  .stage-frame,
+  #platter-stage,
+  .stage-wrap,
+  .stage-hud,
+  .stage-reticle,
+  .stage-scan,
+  .stage-loading,
+  .stage-dim,
+  .stage-cap,
+  .stage-foot,
+  .stage-canvas-host,
+  #play-btn,
+  button,
+  .btn,
+  .copy-btn,
+  .sha-caret,
+  .footer-top,
+  .hi-arrow,
+  .im-arrow,
+  .hero > .mt-10,
+  .nav-link::after,
+  .dl-row::after,
+  .tool-card::before,
+  .fb-grid > div::before {
+    display: none !important;
+  }
+
+  /* 滚动进场动画的元素在打印时必须完整显示 */
+  .js-reveal,
+  .js-reveal.is-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .chart-line,
+  .gauge-progress {
+    stroke-dashoffset: 0 !important;
+  }
+
+  /* ---------- 4. 单列流式版式：去掉 1440px 容器与多栏网格 ---------- */
+  main {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .hero,
+  .dl,
+  .dl-head,
+  .dl-row,
+  .dl-ext,
+  .spec-wrap {
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .grid,
+  [class*="grid-cols"],
+  .stat-grid,
+  .fb-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-flow: row !important;
+    gap: 3mm !important;
+  }
+
+  [class*="col-span"] {
+    grid-column: auto !important;
+  }
+
+  /* ---------- 5. 章节节奏（保留 hairline 分隔，压缩 py-16/py-24 留白） ---------- */
+  main > section {
+    padding: 0 !important;
+    margin: 0 0 6.5mm !important;
+    break-inside: auto;
+  }
+
+  main > section:last-of-type {
+    margin-bottom: 0 !important;
+  }
+
+  .hero {
+    padding: 0 !important;
+  }
+
+  .sec-head {
+    margin-bottom: 3.5mm !important;
+    gap: 2mm !important;
+  }
+  .sec-head h2 {
+    margin: 0 !important;
+  }
+
+  .sec-rail {
+    position: static !important;
+  }
+  .sec-rail > div:first-child {
+    font-size: 8.5pt !important;
+    letter-spacing: 0.08em !important;
+    margin-bottom: 1mm !important;
+  }
+  /* 装饰横线在打印中省略（避免与序号错位）；序号本身已足够定位 */
+  .sec-rail > div:first-child::before {
+    display: none !important;
+  }
+  .sec-rail > div:nth-child(2) {
+    margin-top: 0 !important;
+    font-size: 7.6pt !important;
+  }
+
+  #intro h2,
+  #family h2,
+  #benchmarks h2,
+  #specs h2,
+  #feedback h2,
+  #paper h2 {
+    font-size: 14.5pt !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.01em !important;
+    max-width: none !important;
+  }
+
+  /* ---------- 6. 首屏 Hero（3D 展台已隐藏 → 单列文案） ---------- */
+  .hero-title {
+    font-size: 25pt !important;
+    line-height: 1.03 !important;
+    letter-spacing: -0.015em !important;
+    margin: 0 0 3mm !important;
+  }
+  .hero .mono-label {
+    margin-bottom: 2.5mm !important;
+  }
+  .hero-lead {
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+    margin-top: 3.5mm !important;
+    max-width: none !important;
+  }
+  .hero .mt-6 {
+    margin-top: 3mm !important;
+  }
+  /* CTA 按钮行已隐藏，去掉其残留间距 */
+  .hero .mt-9 {
+    display: none !important;
+  }
+  .chip-solid {
+    background: transparent !important;
+    color: #101214 !important;
+    border: 0.75pt solid #101214 !important;
+    font-size: 8pt !important;
+    letter-spacing: 0.16em !important;
+    padding: 0.8mm 2mm !important;
+  }
+  .hero-index {
+    margin-top: 4mm !important;
+    max-width: none !important;
+  }
+  .hero-index-head {
+    font-size: 7.6pt !important;
+    padding: 1.5mm 0 1mm !important;
+  }
+  .hero-index-row {
+    font-size: 8.5pt !important;
+    padding: 1.6mm 0 !important;
+  }
+  .hero-index-row .hi-meta {
+    font-size: 7.6pt !important;
+  }
+  .hero .pt-6 {
+    padding-top: 2.5mm !important;
+  }
+  .hero .pt-6 p {
+    font-size: 8pt !important;
+  }
+
+  /* ---------- 7. 01 / 简介：统计条（单列） ---------- */
+  .stat-grid {
+    border: 0.75pt solid #101214 !important;
+  }
+  .stat-cell {
+    padding: 3.5mm !important;
+    border-right: 0 !important;
+    border-bottom: 0.5pt solid rgba(16, 18, 20, 0.35) !important;
+    break-inside: avoid;
+  }
+  .stat-cell:last-child {
+    border-bottom: 0 !important;
+  }
+  /* 橙色顶端短线 → 墨线 */
+  .stat-cell::before {
+    width: 9mm !important;
+    height: 0 !important;
+    background: none !important;
+    border-top: 2pt solid #101214 !important;
+  }
+  .stat-value {
+    font-size: 20pt !important;
+    line-height: 1 !important;
+  }
+  .stat-label {
+    margin-top: 2.5mm !important;
+    font-size: 8.5pt !important;
+  }
+  .stat-note {
+    font-size: 8pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* ---------- 8. 02 / 产品家族：卡片单列 ---------- */
+  .tool-card {
+    padding: 4mm !important;
+    border: 0.75pt solid #101214 !important;
+    break-inside: avoid;
+  }
+  .tool-card h3 {
+    font-size: 12pt !important;
+    line-height: 1.15 !important;
+  }
+  .tool-card dl > div {
+    padding: 1.5mm 0 !important;
+    font-size: 8.5pt !important;
+  }
+  .tool-card .solid-box {
+    padding: 2mm 3mm !important;
+    font-size: 8.5pt !important;
+    border: 0.75pt solid #101214 !important;
+  }
+  .tool-card .truncate {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  /* ---------- 9. 下载区（单列、行不断裂、SHA 可读） ---------- */
+  #downloads {
+    margin-top: 7mm !important;
+  }
+  .dl-head {
+    padding: 2mm 3mm !important;
+    border-bottom: 0.75pt solid #101214 !important;
+    break-after: avoid;
+  }
+  .dl-head h3 {
+    font-size: 9pt !important;
+  }
+  .dl-row {
+    grid-template-columns: 1fr !important;
+    gap: 1.8mm !important;
+    padding: 3mm !important;
+    border-bottom: 0.5pt solid rgba(16, 18, 20, 0.35) !important;
+    break-inside: avoid;
+  }
+  .dl-idx {
+    font-size: 8pt !important;
+    padding-top: 0 !important;
+  }
+  .dl-row > div:nth-child(2) .font-display {
+    font-size: 11pt !important;
+    line-height: 1.2 !important;
+  }
+  .dl-row > div:nth-child(2) .font-sans {
+    font-size: 8.5pt !important;
+    margin-top: 1mm !important;
+  }
+  .dl-row > div:nth-child(3) {
+    font-size: 8.5pt !important;
+    line-height: 1.6 !important;
+  }
+  .dl-row > div:nth-child(3) code {
+    font-size: 7.2pt !important;
+    line-height: 1.5 !important;
+  }
+  .dl-row > div:last-child {
+    justify-content: flex-start !important;
+    gap: 2mm 4mm !important;
+  }
+  .dl-row > div:last-child > a {
+    white-space: normal !important;
+    font-size: 8.5pt !important;
+  }
+  /* 屏幕上的实心黑按钮 → 打印用的描边链接 */
+  .dl-row > div:last-child > a:first-child {
+    background: transparent !important;
+    color: #101214 !important;
+    border: 0.75pt solid #101214 !important;
+    padding: 1.2mm 2.5mm !important;
+    font-size: 8.5pt !important;
+  }
+  .dl-row > div:last-child > a:not(:first-child) {
+    font-size: 8pt !important;
+    color: #101214 !important;
+    text-decoration: underline;
+    text-underline-offset: 1.5px;
+  }
+  summary {
+    list-style: none !important;
+  }
+  summary::-webkit-details-marker,
+  summary::marker {
+    display: none !important;
+  }
+  /* 打印时展开 SHA-256 折叠内容：Chrome 131+ 的 ::details-content 默认
+     content-visibility:hidden，这里覆盖为 visible（不依赖改 HTML 的 open 属性）。 */
+  details::details-content {
+    content-visibility: visible !important;
+    block-size: auto !important;
+  }
+  details:not([open]) > *:not(summary) {
+    display: block !important;
+  }
+  .sha-toggle {
+    font-size: 7.2pt !important;
+  }
+  .dl-ext {
+    padding: 3mm !important;
+    border-top: 0.75pt solid #101214 !important;
+  }
+  .dl-ext h4,
+  .dl-ext > .font-mono:first-child {
+    font-size: 8.5pt !important;
+  }
+  .dl-ext .mt-4 a {
+    padding: 1.2mm 0 !important;
+    font-size: 7.8pt !important;
+  }
+  .dl-ext .truncate {
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  /* ---------- 10. 03 / 基准测试：图表单列、条形图在无背景打印下仍可见 ---------- */
+  .bench-panel {
+    padding: 4mm !important;
+    border: 0.75pt solid #101214 !important;
+    break-inside: avoid;
+  }
+  .bench-panel + .bench-panel {
+    margin-top: 3mm !important;
+  }
+  #benchmarks .bench-panel h3 {
+    font-size: 8.5pt !important;
+  }
+  #benchmarks .h-48 {
+    height: 38mm !important;
+    min-height: 0 !important;
+  }
+  #benchmarks .gauge-progress {
+    stroke: #101214 !important;
+  }
+  /* 进度条：JS 进场动画会把填充条 width 置 0%（原值存于 data-final-width），
+     打印时必须恢复长度，否则 PDF 里只剩空槽。按 DOM 顺序恢复当前页面数据：
+     96% / 90% / 91% / 2% / 96%（与 index.html 内联 width 一致）。 */
+  #benchmarks .space-y-5 > div:nth-child(1) .h-4 > div { width: 96% !important; }
+  #benchmarks .space-y-5 > div:nth-child(2) .h-4 > div { width: 90% !important; }
+  #benchmarks .space-y-5 > div:nth-child(3) .h-4 > div { width: 91% !important; }
+  #benchmarks .space-y-5 > div:nth-child(4) .h-4 > div { width: 2% !important; }
+  #benchmarks .space-y-5 > div:nth-child(5) .h-4 > div { width: 96% !important; }
+
+  /* 进度条：用 border 绘制实心条，即使关闭「背景图形」也能打印出来 */
+  #benchmarks .w-full.h-4 {
+    height: 4mm !important;
+    border: 0.5pt solid #101214 !important;
+    overflow: visible !important;
+  }
+  #benchmarks .w-full.h-4 > div {
+    height: 0 !important;
+    min-height: 0 !important;
+    border-bottom: 3.2mm solid #101214 !important;
+    background-color: #101214 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #benchmarks .w-full.h-4 > div[class*="bg-manual-ink/"] {
+    border-bottom-color: #5a5a5a !important;
+    background-color: transparent !important;
+  }
+  #benchmarks .font-mono.text-\[11px\],
+  #benchmarks .text-\[10px\] {
+    font-size: 7.8pt !important;
+  }
+
+  /* ---------- 11. 04 / 规格：表格不溢出、thead 每页重复、行不断裂 ---------- */
+  .spec-wrap {
+    overflow: visible !important;
+    border: 0.75pt solid #101214 !important;
+  }
+  .spec-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 7.8pt !important;
+  }
+  .spec-table thead {
+    display: table-header-group !important;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 1.4mm 1.8mm !important;
+    vertical-align: top !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+  .spec-table thead th {
+    font-size: 7.4pt !important;
+    border-bottom: 0.75pt solid #101214 !important;
+  }
+  .spec-table tbody td {
+    font-size: 7.8pt !important;
+    line-height: 1.45 !important;
+    border-bottom: 0.35pt solid rgba(16, 18, 20, 0.3) !important;
+  }
+  .spec-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+  }
+  .spec-table a {
+    text-decoration: underline;
+    text-underline-offset: 1.5px;
+  }
+
+  /* ---------- 12. 05 / 用户评价：单列卡片 ---------- */
+  .fb-grid {
+    border: 0.75pt solid #101214 !important;
+  }
+  .fb-grid > div {
+    padding: 3.5mm !important;
+    border-right: 0 !important;
+    border-bottom: 0.5pt solid rgba(16, 18, 20, 0.35) !important;
+    break-inside: avoid;
+  }
+  .fb-grid > div:last-child {
+    border-bottom: 0 !important;
+  }
+  .fb-grid p {
+    font-size: 9pt !important;
+    line-height: 1.5 !important;
+    margin-bottom: 2.5mm !important;
+  }
+
+  /* ---------- 13. 06 / 论文：摘要 / 致谢 / 评审 / BibTeX（深色块转白底描边） ---------- */
+  .paper-abstract {
+    font-size: 9.5pt !important;
+    line-height: 1.55 !important;
+    padding: 4mm !important;
+    border: 0.75pt solid #101214 !important;
+    text-align: justify;
+    break-inside: avoid;
+  }
+  #paper .hairline-box {
+    padding: 4mm !important;
+    border: 0.75pt solid rgba(16, 18, 20, 0.55) !important;
+    break-inside: avoid;
+  }
+  .bib-block {
+    background: #fff !important;
+    color: #101214 !important;
+    border: 0.75pt solid #101214 !important;
+    padding: 4mm !important;
+    overflow: visible !important;
+    break-inside: avoid;
+  }
+  .bib-block::before {
+    display: none !important;
+  }
+  .bib-block pre {
+    font-size: 7.4pt !important;
+    line-height: 1.5 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* ---------- 14. 页脚：深色 → 浅底 + 上细线 ---------- */
+  .site-footer {
+    background: #fff !important;
+    color: #101214 !important;
+    border-top: 0.75pt solid #101214 !important;
+    margin-top: 6mm !important;
+    break-inside: auto;
+  }
+  .site-footer::before {
+    display: none !important;
+  }
+  .site-footer-inner {
+    padding: 4mm 0 !important;
+    max-width: none !important;
+  }
+  .site-footer .footer-colophon {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    gap: 2mm 6mm !important;
+    padding-bottom: 2.5mm !important;
+    border-bottom: 0.5pt solid rgba(16, 18, 20, 0.4) !important;
+    font-size: 7.4pt !important;
+    letter-spacing: 0.1em !important;
+  }
+  .site-footer .grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.5mm 6mm !important;
+    padding-bottom: 4mm !important;
+    border-bottom: 0.5pt solid rgba(16, 18, 20, 0.4) !important;
+  }
+  .footer-fn,
+  .footer-note {
+    font-size: 7.8pt !important;
+    line-height: 1.5 !important;
+  }
+  .footer-mark {
+    font-size: 16pt !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+  }
+  .site-footer .pt-12 {
+    padding-top: 4mm !important;
+  }
+  .site-footer a {
+    text-decoration: underline;
+    text-underline-offset: 1.5px;
+  }
+
+  /* ---------- 15. 分页与断裂控制 ---------- */
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  p, li, dt, dd, blockquote {
+    orphans: 2;
+    widows: 2;
+  }
+
+  figure,
+  table,
+  tr,
+  .stat-cell,
+  .tool-card,
+  .bench-panel,
+  .fb-grid > div,
+  .dl-row,
+  .dl-ext,
+  .bib-block,
+  .paper-abstract,
+  .hairline-box:not(.spec-wrap),
+  .site-footer .grid > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .spec-table thead {
+    display: table-header-group !important;
+  }
+  .spec-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 外链只保留可读文字，不展开长 URL（不加 a::after { content: attr(href) }） */
+  a {
+    text-decoration: none;
+  }
+  .spec-table a,
+  .dl-ext a,
+  .site-footer a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.5pt;
+  }
+}
