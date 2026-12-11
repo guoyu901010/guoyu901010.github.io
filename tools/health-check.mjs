@@ -195,6 +195,17 @@ const CHECKS = [
       return res.body.indexOf('WINTOOLS') >= 0 ? [] : ['正文不含 WINTOOLS'];
     },
   },
+  {
+    id: 'compare',
+    title: '/compare/ 200 + 正文含 WINTOOLS',
+    path: '/compare/',
+    type: 'html',
+    accept: HTML_ACCEPT,
+    passNote: '正文含 WINTOOLS ✓',
+    validate: function (res) {
+      return res.body.indexOf('WINTOOLS') >= 0 ? [] : ['正文不含 WINTOOLS'];
+    },
+  },
   productCheck('cdrivecleaner', '/cdrivecleaner/'),
   productCheck('net-diagnostic', '/net-diagnostic/'),
   productCheck('windows-health-manager', '/windows-health-manager/'),

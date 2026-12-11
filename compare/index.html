@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三款工具，一张表 — WINTOOLS 对比</title>
+<meta name="description" content="WINTOOLS 三款 Windows 工具横向对比：定位、版本、安装包体积、运行时、许可证、价格、遥测、联网、重启、更新、卸载等 14 个维度。CDriveCleaner v3.0.31 · Net Diagnostic v1.1.3 · Windows Health Manager v0.27.1，全部 MIT、零遥测、无需重启、手动更新、可直接删除。">
+<meta name="theme-color" content="#F1EFE9">
+<link rel="canonical" href="https://guoyu901010.github.io/compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WINTOOLS">
+<meta property="og:title" content="三款工具，一张表 — WINTOOLS 对比">
+<meta property="og:description" content="同一组 14 个维度，三份答案。CDriveCleaner、Net Diagnostic、Windows Health Manager：全部 MIT、零遥测、无需重启、手动更新、直接删除。">
+<meta property="og:url" content="https://guoyu901010.github.io/compare/">
+<meta property="og:image" content="https://guoyu901010.github.io/assets/og/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="三款工具，一张表 — WINTOOLS 对比">
+<meta name="twitter:description" content="同一组 14 个维度，三份答案。全部 MIT、零遥测、无需重启、手动更新、直接删除。">
+<meta name="twitter:image" content="https://guoyu901010.github.io/assets/og/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F1EFE9'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23101214' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D9480F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://guoyu901010.github.io/compare/#webpage","url":"https://guoyu901010.github.io/compare/","name":"三款工具，一张表 — WINTOOLS 对比","description":"WINTOOLS 三款 Windows 工具在 14 个维度上的横向对比：定位、版本、体积、运行时、许可证、价格、遥测、联网、重启、更新、卸载。","inLanguage":"zh-CN","isPartOf":{"@id":"https://guoyu901010.github.io/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WINTOOLS","item":"https://guoyu901010.github.io/"},{"@type":"ListItem","position":2,"name":"对比","item":"https://guoyu901010.github.io/compare/"}]}]}</script>
+<style>
+:root{--paper:#F1EFE9;--ink:#101214;--dim:#5c646d;--faint:#8b929a;--orange:#D9480F;--hair:rgba(16,18,20,.18);--hair-soft:rgba(16,18,20,.1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(to right,rgba(16,18,20,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(16,18,20,.06) 1px,transparent 1px);background-size:24px 24px;font:14px/1.6 'IBM Plex Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-48px;z-index:100;background:var(--ink);color:var(--paper);padding:9px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em}
+.skip:focus{top:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+/* --- top bar --- */
+.bar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--hair);background:rgba(241,239,233,.96)}
+.bar-in{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,40px);height:60px;display:flex;align-items:center;gap:14px}
+.brand{font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:24px;line-height:1;letter-spacing:-.01em;flex:none}
+.brand:hover{color:var(--orange)}
+.rev{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--hair);padding:3px 7px;white-space:nowrap;flex:none}
+.bar-nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--dim);flex-wrap:nowrap}
+.bar-nav a{white-space:nowrap;border-bottom:1px solid transparent;padding-bottom:2px}
+.bar-nav a:hover{color:var(--orange);border-color:var(--orange)}
+/* --- hero --- */
+.hero{padding:62px 0 46px;border-bottom:1px solid var(--hair)}
+.kicker{display:inline-flex;align-items:center;gap:9px;margin:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.dot{width:6px;height:6px;background:var(--orange);display:inline-block;flex:none}
+h1{font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:clamp(42px,6.2vw,82px);line-height:.98;letter-spacing:-.02em;margin:22px 0 0}
+.hero-en{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:var(--faint);margin:18px 0 0;text-transform:uppercase}
+.lede{max-width:730px;margin:20px 0 0;font-size:14.5px;line-height:1.85;color:#3a4046}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.stats span{display:inline-flex;align-items:center;gap:8px}
+.stats span::before{content:'';width:14px;height:1px;background:var(--hair);display:inline-block}
+.jump{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0}
+.jump a{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--hair);padding:5px 10px}
+.jump a:hover{color:var(--orange);border-color:var(--orange)}
+/* --- section heads --- */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 26px}
+.sec-kicker{margin:0 0 10px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+h2{font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:clamp(27px,3.3vw,40px);line-height:1.04;letter-spacing:-.01em;margin:0}
+.sec-note{margin:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:right}
+/* --- matrix --- */
+.matrix{padding:56px 0 4px}
+.scroll-hint{display:none;margin:0 0 10px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);background:var(--paper);scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.table-scroll:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tbl{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;table-layout:auto}
+.tbl caption{text-align:left}
+.tbl th,.tbl td{padding:13px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--hair-soft)}
+.tbl thead th{border-top:0;border-bottom:1px solid var(--hair);background:rgba(16,18,20,.025);padding-top:16px;padding-bottom:15px}
+.tbl tbody tr:first-child th,.tbl tbody tr:first-child td{border-top:0}
+.th-prod{border-left:1px solid var(--hair);min-width:190px}
+.th-prod + .th-prod{border-left:1px solid var(--hair)}
+.ptab{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.pname{display:block;margin-top:9px;font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:25px;line-height:1.02;letter-spacing:-.01em}
+.pmeta{display:block;margin-top:9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.pdl{display:inline-block;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--hair);padding-bottom:2px}
+.pdl:hover{color:var(--orange);border-color:var(--orange)}
+.dim-th,.dim-td{position:sticky;left:0;z-index:2;background:var(--paper);border-right:1px solid var(--hair);width:190px;min-width:190px}
+.th-dim{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.th-zh{display:block;margin-top:6px;font-size:13px;font-weight:500}
+.dim-code{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--faint)}
+.dim-zh{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.35}
+.dim-en{display:block;margin-top:2px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.tbl tbody td{font-size:13px;line-height:1.55;color:#2c3237}
+.tbl tbody td + td{border-left:1px solid var(--hair-soft)}
+.tbl tbody tr:hover td{background:rgba(16,18,20,.035)}
+.tbl tbody tr:hover .dim-td{background:#EAE8E2}
+.v-mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.01em}
+.v-muted{color:var(--dim)}
+.v-zero::before{content:'';display:inline-block;width:5px;height:5px;background:var(--orange);margin-right:7px;vertical-align:2px}
+.tbl tbody tr:hover .dim-zh{color:var(--orange)}
+.table-foot{margin:12px 0 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+/* --- choose --- */
+.choose{padding:62px 0 6px;margin-top:52px;border-top:1px solid var(--hair)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--hair);background:rgba(241,239,233,.55)}
+.card{display:flex;flex-direction:column;min-width:0;padding:26px 22px 24px;border-left:1px solid var(--hair);transition:background-color .12s linear}
+.card:first-child{border-left:0}
+.card:hover{background:rgba(217,72,15,.045)}
+.card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.case{margin:0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.card h3{margin:16px 0 0;font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:26px;line-height:1.05;letter-spacing:-.01em}
+.card-role{margin:10px 0 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.card p{margin:14px 0 0;font-size:13px;line-height:1.8;color:#3a4046}
+.card p + p{margin-top:9px}
+.card-link{align-self:flex-start;margin-top:auto;padding:22px 0 2px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--hair)}
+.card-link:hover{color:var(--orange);border-color:var(--orange)}
+.choose-foot{margin:18px 0 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+/* --- footer --- */
+.site-foot{border-top:1px solid var(--hair);margin-top:64px}
+.foot-in{padding:22px 0 56px}
+.colophon{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;padding:0 0 18px;border-bottom:1px solid var(--hair-soft);font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.colophon b{color:var(--ink);font-weight:500}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:18px 0 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--dim)}
+.foot-links a{border-bottom:1px solid var(--hair-soft);padding-bottom:2px}
+.foot-links a:hover{color:var(--orange);border-color:var(--orange)}
+.foot-right{margin-left:auto;color:var(--faint);letter-spacing:.1em}
+/* --- responsive --- */
+@media(max-width:900px){
+  .cards{grid-template-columns:1fr}
+  .card{border-left:0;border-top:1px solid var(--hair)}
+  .card:first-child{border-top:0}
+}
+@media(max-width:760px){
+  .bar-in{height:56px;gap:10px}
+  .rev{display:none}
+  .brand{font-size:21px}
+  .bar-nav{gap:13px;font-size:9.5px}
+  .hero{padding:42px 0 34px}
+  .hero-en{letter-spacing:.18em}
+  .lede{font-size:13.5px}
+  .scroll-hint{display:block}
+  .matrix{padding:40px 0 2px}
+  .tbl{min-width:780px}
+  .dim-th,.dim-td{width:150px;min-width:150px;padding-left:11px;padding-right:11px}
+  .tbl th,.tbl td{padding:11px 12px}
+  .pname{font-size:22px}
+  .sec-note{text-align:left}
+  .choose{padding-top:44px;margin-top:40px}
+  .card{padding:22px 18px 20px}
+  .foot-links{gap:8px 14px}
+  .foot-right{margin-left:0;width:100%}
+}
+@media(max-width:420px){
+  .bar-nav{gap:11px;font-size:9px}
+  .brand{font-size:20px}
+  .tbl{min-width:720px}
+  .dim-th,.dim-td{width:132px;min-width:132px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff}
+  .bar{position:static}
+  .jump,.scroll-hint,.skip{display:none}
+  .table-scroll{overflow:visible}
+  .tbl{min-width:0}
+  .dim-th,.dim-td{position:static}
+  .card{break-inside:avoid}
+  .site-foot{margin-top:32px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#matrix">跳到对比矩阵</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/">WINTOOLS</a>
+    <span class="rev">REV. 2025.04 // COMPARE</span>
+    <nav class="bar-nav" aria-label="站点导航">
+      <a href="/">← 返回首页</a>
+      <a href="/#downloads">下载</a>
+      <a href="/changelog/">变更日志</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>COMPARE SHEET · 产品对比</p>
+    <h1>三款工具，<br>一张表。</h1>
+    <p class="hero-en">THREE TOOLS / ONE TABLE / ZERO TELEMETRY</p>
+    <p class="lede">三款工具都免费、都零遥测、都不需要联网、都能直接删掉。差别只在：它们修的不是同一个问题。这张表把它们放进同一组维度里——不排序、不打分，只对事实。装错的成本，是一次卸载。</p>
+    <div class="stats">
+      <span>3 PRODUCTS</span>
+      <span>14 DIMENSIONS</span>
+      <span>0 TELEMETRY</span>
+      <span>MIT LICENSE</span>
+    </div>
+    <nav class="jump" aria-label="本页跳转">
+      <a href="#matrix">对比矩阵 ↓</a>
+      <a href="#choose">怎么选 ↓</a>
+    </nav>
+  </section>
+
+  <section class="matrix" id="matrix" aria-labelledby="matrix-title">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">01 / MATRIX · 对比矩阵</p>
+        <h2 id="matrix-title">同一组维度，三份答案</h2>
+      </div>
+      <p class="sec-note">DATA SYNCED WITH HOMEPAGE<br>2026-12-11</p>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">横向滑动查看 3 款产品 →</p>
+    <div class="table-scroll" role="region" aria-label="三款产品对比矩阵，可横向滚动" tabindex="0">
+      <table class="tbl">
+        <caption class="sr">WINTOOLS 三款工具在 14 个维度上的对比</caption>
+        <thead>
+          <tr>
+            <th class="dim-th" scope="col">
+              <span class="th-dim">DIMENSION</span>
+              <span class="th-zh">参数维度</span>
+            </th>
+            <th class="th-prod" scope="col">
+              <span class="ptab">01 / DISK · 磁盘</span>
+              <span class="pname">CDriveCleaner</span>
+              <span class="pmeta">v3.0.31 · 69.1 MB</span>
+              <a class="pdl" href="/#downloads">下载安装包 ↓</a>
+            </th>
+            <th class="th-prod" scope="col">
+              <span class="ptab">02 / NET · 网络</span>
+              <span class="pname">Net Diagnostic</span>
+              <span class="pmeta">v1.1.3 · 9.97 MB</span>
+              <a class="pdl" href="/#downloads">下载安装包 ↓</a>
+            </th>
+            <th class="th-prod" scope="col">
+              <span class="ptab">03 / HEALTH · 健康</span>
+              <span class="pname">Windows Health Manager</span>
+              <span class="pmeta">v0.27.1 · 14.7 MB</span>
+              <a class="pdl" href="/#downloads">下载安装包 ↓</a>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.01</span><span class="dim-zh">定位</span><span class="dim-en">ROLE</span></th>
+            <td>C 盘空间回收与占用归因</td>
+            <td>本机网络栈与链路诊断</td>
+            <td>系统健康状态的观测与管理</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.02</span><span class="dim-zh">版本</span><span class="dim-en">VERSION</span></th>
+            <td><span class="v-mono">v3.0.31</span></td>
+            <td><span class="v-mono">v1.1.3</span></td>
+            <td><span class="v-mono">v0.27.1</span></td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.03</span><span class="dim-zh">安装包体积</span><span class="dim-en">PACKAGE SIZE</span></th>
+            <td><span class="v-mono">69.1 MB</span></td>
+            <td><span class="v-mono">9.97 MB</span></td>
+            <td><span class="v-mono">14.7 MB</span></td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.04</span><span class="dim-zh">运行时</span><span class="dim-en">RUNTIME</span></th>
+            <td><span class="v-mono">Win32 · .NET</span></td>
+            <td><span class="v-mono">Rust</span></td>
+            <td><span class="v-mono">Python + PySide6</span></td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.05</span><span class="dim-zh">平台</span><span class="dim-en">PLATFORM</span></th>
+            <td>Windows 10 · 11 / x64</td>
+            <td>Windows 10 · 11 / x64</td>
+            <td>Windows 10 · 11 / x64</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.06</span><span class="dim-zh">许可证</span><span class="dim-en">LICENSE</span></th>
+            <td><span class="v-mono">MIT</span></td>
+            <td><span class="v-mono">MIT</span></td>
+            <td><span class="v-mono">MIT</span></td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.07</span><span class="dim-zh">价格</span><span class="dim-en">PRICE</span></th>
+            <td><span class="v-mono v-zero">¥0</span></td>
+            <td><span class="v-mono v-zero">¥0</span></td>
+            <td><span class="v-mono v-zero">¥0</span></td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.08</span><span class="dim-zh">遥测</span><span class="dim-en">TELEMETRY</span></th>
+            <td><span class="v-mono v-zero">0 事件</span></td>
+            <td><span class="v-mono v-zero">0 事件</span></td>
+            <td><span class="v-mono v-zero">0 事件</span></td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.09</span><span class="dim-zh">联网</span><span class="dim-en">NETWORK</span></th>
+            <td>不需要</td>
+            <td>仅本地诊断目标</td>
+            <td>不需要</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.10</span><span class="dim-zh">需要重启</span><span class="dim-en">REBOOT</span></th>
+            <td>否</td>
+            <td>否</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.11</span><span class="dim-zh">更新方式</span><span class="dim-en">UPDATE</span></th>
+            <td>手动 / GitHub Releases</td>
+            <td>手动 / GitHub Releases</td>
+            <td>手动 / GitHub Releases</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.12</span><span class="dim-zh">卸载</span><span class="dim-en">UNINSTALL</span></th>
+            <td>直接删除</td>
+            <td>直接删除</td>
+            <td>直接删除</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.13</span><span class="dim-zh">配对</span><span class="dim-en">PAIRING</span></th>
+            <td>独立运行</td>
+            <td>独立运行</td>
+            <td>独立运行</td>
+          </tr>
+          <tr>
+            <th class="dim-td" scope="row"><span class="dim-code">DIM.14</span><span class="dim-zh">单元测试</span><span class="dim-en">TESTS PASSED</span></th>
+            <td><span class="v-mono">612 通过</span></td>
+            <td><span class="v-mono">408 通过</span></td>
+            <td><span class="v-mono">389 通过</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-foot">体积数值与主页规格表一致（MB，十进制）· 全部 14 项数据同步自主页 · 最后更新 2026-12-11</p>
+  </section>
+
+  <section class="choose" id="choose" aria-labelledby="choose-title">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">02 / PICK ONE · 怎么选</p>
+        <h2 id="choose-title">对号入座，比看参数快</h2>
+      </div>
+      <p class="sec-note">按症状选，不按功能选</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><p class="case">CASE 01 / 磁盘告急</p></div>
+        <h3>C 盘红了</h3>
+        <p class="card-role">→ CDriveCleaner · v3.0.31</p>
+        <p>回收站清了、临时文件夹也清了，C 盘还是红的。它做的是扫描 → 占用归因 → 你逐项确认 → 清理，把「哪块占了多少」摊开给你看。</p>
+        <p>清理不是默认删除：文件被同卷原子改名到暂存箱，14 天内可以原路恢复。</p>
+        <a class="card-link" href="/#downloads">去下载 CDriveCleaner ↓</a>
+      </article>
+      <article class="card">
+        <div class="card-top"><p class="case">CASE 02 / 网络异常</p></div>
+        <h3>网断了，但说不出哪断了</h3>
+        <p class="card-role">→ Net Diagnostic · v1.1.3</p>
+        <p>网页打不开，路由器灯正常，别的设备还能上网。它只诊断本机网络栈与链路，给出证据，而不是一个「一键修复」的按钮。</p>
+        <p>诊断目标仅限本地：不调用云端服务，也不上传任何诊断结果。</p>
+        <a class="card-link" href="/#downloads">去下载 Net Diagnostic ↓</a>
+      </article>
+      <article class="card">
+        <div class="card-top"><p class="case">CASE 03 / 状态不明</p></div>
+        <h3>说不上哪坏了，就是不对劲</h3>
+        <p class="card-role">→ Windows Health Manager · v0.27.1</p>
+        <p>风扇转得没道理，开机变慢，任务管理器里又一切正常。它把这台机器的健康状态摆出来——是观测台，不是优化大师。</p>
+        <p>只在你本机读数据：零遥测、无需联网、无需重启。</p>
+        <a class="card-link" href="/#downloads">去下载 Windows Health Manager ↓</a>
+      </article>
+    </div>
+    <p class="choose-foot">三款都可直接删除，没有后台常驻的更新器；选错的成本，是一次卸载。</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="colophon">
+      <span><b>END OF DOCUMENT</b> // WINTOOLS COMPARISON SHEET</span>
+      <span>REV. 2025.04 · SYS-SUITE · 14 DIMENSIONS</span>
+    </div>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="/">← 返回首页</a>
+      <a href="/#downloads">下载区</a>
+      <a href="/changelog/">变更日志</a>
+      <a href="#matrix">回到对比矩阵 ↑</a>
+      <span class="foot-right">数据与主页同步 · 2026-12-11</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

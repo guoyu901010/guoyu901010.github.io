@@ -628,6 +628,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <a href="#faq"><span class="im-num">07</span><span class="im-label">常见问题</span><span class="im-arrow">↘</span></a>
 <a href="#footer"><span class="im-num">08</span><span class="im-label">联系</span><span class="im-arrow">↘</span></a>
 <a href="/changelog/"><span class="im-num">09</span><span class="im-label">变更日志</span><span class="im-arrow">↗</span></a>
+<a href="/compare/"><span class="im-num">10</span><span class="im-label">产品对比</span><span class="im-arrow">↗</span></a>
 </nav>
 <div class="index-menu-foot"><span>WINTOOLS · SYS-SUITE</span><span>ZERO CLOUD · ZERO TELEMETRY</span></div>
 </div>
@@ -1574,6 +1575,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 <div class="flex flex-wrap items-center gap-5">
 <a class="font-mono text-xs" href="#faq">常见问题 / FAQ</a>
 <a class="font-mono text-xs" href="/changelog/">变更日志 / CHANGELOG ↗</a>
+<a class="font-mono text-xs" href="/compare/">产品对比 / COMPARE ↗</a>
 <a class="font-mono text-xs manual-pdf-link" href="assets/manual.pdf" download>印刷版手册 / MANUAL (PDF) ↗</a>
 <a class="footer-top" href="#top"><span>回到顶部 ↑</span></a>
 </div>
@@ -1945,45 +1947,47 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   "WindowsHealthManager-0.27.1-x64.msix · MSIX 应用包": "WindowsHealthManager-0.27.1-x64.msix · MSIX package",
   "全部资产均来自同一发布 tag 的 GitHub Release；有 SHA256SUMS.txt 的产品以该文件为准。": "All assets come from the GitHub Release for a single tag; where a SHA256SUMS.txt is provided, that file is authoritative.",
   "变更日志 / CHANGELOG ↗": "CHANGELOG ↗",
+  "产品对比 / COMPARE ↗": "COMPARE ↗",
+  "产品对比": "Compare",
   "印刷版手册 / MANUAL (PDF) ↗": "Printed manual / MANUAL (PDF) ↗",
   "MANUAL (PDF) ↗": "MANUAL (PDF) ↗",
   "07 / 常见问题": "07 / FAQ",
-  "装之前想知道的事，和装之后会遇到的事。": "What you want to know before installing, and what you'll run into after.",
-  "以下答案按实际出现频率排序。大部分安装问题都有确定解，不需要提交工单。": "Ordered by how often they actually come up. Most install problems have a definite answer; no ticket required.",
+  "装之前想知道的事，和装之后会遇到的事。": "What you want to know before you install, and what you'll run into afterwards.",
+  "以下答案按实际出现频率排序。大部分安装问题都有确定解，不需要提交工单。": "Ordered by how often they actually come up. Most install problems have a definite fix — no support ticket required.",
   "常见问题": "FAQ",
   "常见问题 / FAQ": "FAQ",
-  "双击安装包，Windows 弹出「已保护你的电脑」，是不是有毒？": "Windows says “Windows protected your PC” when I double-click the installer. Is it malware?",
-  "这是 SmartScreen 在判断文件来源，不是杀毒扫描的结论。我们没有购买 EV 代码签名证书：一张证书的价格可以买很多杯咖啡，而咖啡是本研究唯一承认的资助来源。": "That's SmartScreen judging where the file came from, not an antivirus verdict. We didn't buy an EV code-signing certificate: one certificate costs about as much as a lot of coffee, and coffee is the only funding source this study acknowledges.",
-  "处理方式：点「更多信息」→「仍要运行」。运行之前，请先按下载区底部的 SHA-256 教程核对一遍文件。企业环境里更稳妥的做法是让 IT 把安装包加入白名单，而不是教同事点「仍要运行」。": "What to do: click “More info” → “Run anyway”. Before running, check the file against the SHA-256 guide at the bottom of the downloads section. Inside a company, the safer move is to have IT allowlist the installer rather than teach colleagues to click “Run anyway”.",
-  "安装需要管理员权限吗？能不能装到 D 盘？": "Does installing need admin rights? Can I install it to D:?",
-  "安装器会请求 UAC：它要写 Program Files、注册卸载项、创建开始菜单快捷方式。这和清理 C 盘是两件事——你可以把程序装到 D 盘，但卸载信息仍然记在系统盘。": "The installer asks for UAC because it writes to Program Files, registers an uninstall entry, and creates Start-menu shortcuts. That's separate from cleaning the C: drive: you can install the app on D:, but the uninstall record still lives on the system drive.",
-  "不想碰注册表就下载便携版：CDriveCleaner.exe 和 net-diagnostic.exe 解压即用，不需要管理员权限。Windows Health Manager 的 MSIX 包由 Windows 管理安装位置，不会额外询问路径。": "If you'd rather not touch the registry, grab a portable build: CDriveCleaner.exe and net-diagnostic.exe run from the extracted folder and need no admin rights. Windows Health Manager's MSIX package lets Windows manage the install location, so it never asks for a path.",
-  "三款软件的系统要求一样吗？": "Do all three have the same system requirements?",
-  "共同底线是 Windows 10（建议 1809 及以上）与 Windows 11，x64 架构。三款都不要求你先装 Python、Node 或 VC++ 运行库；Windows Health Manager 的安装包已经内含运行时。": "The shared floor is Windows 10 (1809 or later recommended) and Windows 11, x64. None of them require Python, Node, or the VC++ runtime up front; Windows Health Manager's installer already bundles its runtime.",
-  "差异在权限和联网：CDriveCleaner 扫描普通用户即可启动，清理系统目录时会请求提升权限；Net Diagnostic 需要访问局域网，首次运行会弹防火墙提示；Windows Health Manager 读取性能计数器与启动项，部分指标需要管理员权限。": "They differ on permissions and network access: CDriveCleaner scans as a normal user and requests elevation when cleaning system folders; Net Diagnostic needs LAN access and shows a firewall prompt on first run; Windows Health Manager reads performance counters and startup items, and some metrics need admin rights.",
-  "ARM64 目前没有原生构建。Windows 11 on ARM 可以靠 x64 模拟运行，但我们没做过完整测试，不写进承诺里。": "There are no native ARM64 builds yet. Windows 11 on ARM can run them through x64 emulation, but we haven't tested that thoroughly, so we won't promise it.",
-  "怎么卸载？会不会留一堆东西？": "How do I uninstall it? Will it leave a pile of stuff behind?",
-  "安装版：设置 → 应用 → 已安装的应用 → 找到对应条目 → 卸载。MSIX 版在开始菜单里右键卸载。便携版没有卸载器，删掉文件夹就结束了。": "Installed builds: Settings → Apps → Installed apps → find the entry → Uninstall. For the MSIX package, right-click it in the Start menu. Portable builds have no uninstaller; delete the folder and you're done.",
-  "卸载器只处理安装目录和注册表项；程序在 %LOCALAPPDATA% 下留下的日志或缓存需要手动删除。我们觉得这不值得再写一个 40 页的清理脚本。": "The uninstaller only covers the install directory and registry entries; logs or caches left under %LOCALAPPDATA% are yours to delete by hand. We didn't think that justified writing another 40-page cleanup script.",
-  "为什么叫「模型家族」？它们真的是模型吗？": "Why “model family”? Are these actually models?",
-  "不是。三个程序里没有神经网络，也没有权重文件——规格表里「权重体积」那一列写的就是安装包大小。": "No. There's no neural network and no weights file in any of the three — the “weights” row in the spec table is just the installer size.",
-  "这是一次发布策略实验：把系统工具的文档、基准与版本号，按前沿模型的规格来组织，看操作者的心理确定性会不会跟着提高。初步结果是会。": "It's a release-strategy experiment: document and benchmark ordinary system utilities to frontier-model specifications and see whether the operator's sense of certainty rises with it. Early results say yes.",
-  "论文里我们把这条批评原样引用了，审稿人 #3 至今没有回信。": "We quoted that objection verbatim in the paper. Reviewer #3 still hasn't written back.",
-  "真的零遥测吗？程序会联网吗？": "Is it really zero telemetry? Do the apps go online?",
-  "站点没有统计脚本、没有 cookie、没有字体 CDN；程序本身不带遥测 SDK，不上报使用数据。": "The site has no analytics scripts, no cookies, no font CDN; the apps ship no telemetry SDK and report no usage data.",
-  "联网只发生在两种情况：你主动点开 GitHub 或 Gitee 链接，以及 Net Diagnostic 探测你指定的本地网络目标。检查更新是手动的，没有后台轮询。": "Network access happens in exactly two cases: you open a GitHub or Gitee link, or Net Diagnostic probes a local target you specify. Update checks are manual; nothing polls in the background.",
-  "版本怎么更新？有自动更新吗？": "How do updates work? Is there an auto-updater?",
-  "没有自动更新，也不会在后台检查更新。新版本发布在 GitHub Releases，下载页上的版本号就是当前稳定版；想升级就重新下载安装包覆盖安装。": "No auto-updater, and no background update checks. New versions land in GitHub Releases; the version number on this page is the current stable one. To upgrade, download the new installer and install over the old one.",
-  "不放心覆盖安装，就先卸载再装。之所以不做自动更新，是因为一个需要常驻联网的更新器，会和「零遥测」的承诺直接打架。": "If an over-install makes you nervous, uninstall first, then install. The reason there's no auto-updater is simple: an updater that has to stay online would directly contradict the zero-telemetry promise.",
+  "双击安装包，Windows 弹出「已保护你的电脑」，是不是有毒？": "Double-clicking the installer brings up “Windows protected your PC.” Is it malware?",
+  "这是 SmartScreen 在判断文件来源，不是杀毒扫描的结论。我们没有购买 EV 代码签名证书：一张证书的价格可以买很多杯咖啡，而咖啡是本研究唯一承认的资助来源。": "That's SmartScreen judging where the file came from, not an antivirus verdict. We didn't buy an EV code-signing certificate: one costs about as much as a lot of coffee, and coffee is the only funding source this study acknowledges.",
+  "处理方式：点「更多信息」→「仍要运行」。运行之前，请先按下载区底部的 SHA-256 教程核对一遍文件。企业环境里更稳妥的做法是让 IT 把安装包加入白名单，而不是教同事点「仍要运行」。": "Your move: click “More info” → “Run anyway”. Before you run it, check the file against the SHA-256 guide at the bottom of the downloads section. At work, the better move is to get IT to allowlist the installer — not to teach your colleagues to click “Run anyway”.",
+  "安装需要管理员权限吗？能不能装到 D 盘？": "Do I need admin rights? Can I install to D:?",
+  "安装器会请求 UAC：它要写 Program Files、注册卸载项、创建开始菜单快捷方式。这和清理 C 盘是两件事——你可以把程序装到 D 盘，但卸载信息仍然记在系统盘。": "The installer triggers UAC because it writes to Program Files, registers an uninstall entry, and creates Start-menu shortcuts. That's a different job from cleaning C: — install to D: if you like, but the uninstall record still lives on the system drive.",
+  "不想碰注册表就下载便携版：CDriveCleaner.exe 和 net-diagnostic.exe 解压即用，不需要管理员权限。Windows Health Manager 的 MSIX 包由 Windows 管理安装位置，不会额外询问路径。": "Want to skip the registry entirely? Take a portable build: unpack CDriveCleaner.exe or net-diagnostic.exe and run it — no admin rights needed. Windows Health Manager's MSIX package lets Windows pick the install location, so it never asks you for a path.",
+  "三款软件的系统要求一样吗？": "Are the system requirements the same across all three?",
+  "共同底线是 Windows 10（建议 1809 及以上）与 Windows 11，x64 架构。三款都不要求你先装 Python、Node 或 VC++ 运行库；Windows Health Manager 的安装包已经内含运行时。": "The shared floor: Windows 10 (1809 or later recommended) or Windows 11, x64. None of them ask you to preinstall Python, Node, or the VC++ runtime — Windows Health Manager's installer already ships its runtime.",
+  "差异在权限和联网：CDriveCleaner 扫描普通用户即可启动，清理系统目录时会请求提升权限；Net Diagnostic 需要访问局域网，首次运行会弹防火墙提示；Windows Health Manager 读取性能计数器与启动项，部分指标需要管理员权限。": "They differ on permissions and network access. CDriveCleaner scans as a standard user and requests elevation only when it cleans system folders. Net Diagnostic needs LAN access and trips a firewall prompt on first run. Windows Health Manager reads performance counters and startup items; some metrics need admin rights.",
+  "ARM64 目前没有原生构建。Windows 11 on ARM 可以靠 x64 模拟运行，但我们没做过完整测试，不写进承诺里。": "No native ARM64 builds yet. Windows 11 on ARM will run them under x64 emulation, but we haven't tested that properly, so it stays out of the promise.",
+  "怎么卸载？会不会留一堆东西？": "How do I uninstall it? Will it leave junk behind?",
+  "安装版：设置 → 应用 → 已安装的应用 → 找到对应条目 → 卸载。MSIX 版在开始菜单里右键卸载。便携版没有卸载器，删掉文件夹就结束了。": "Installed build: Settings → Apps → Installed apps → find the entry → Uninstall. MSIX: right-click it in the Start menu. Portable: no uninstaller — delete the folder and you're done.",
+  "卸载器只处理安装目录和注册表项；程序在 %LOCALAPPDATA% 下留下的日志或缓存需要手动删除。我们觉得这不值得再写一个 40 页的清理脚本。": "The uninstaller covers the install directory and registry entries. Logs and caches left under %LOCALAPPDATA% are yours to delete by hand. We didn't think that warranted writing another 40-page cleanup script.",
+  "为什么叫「模型家族」？它们真的是模型吗？": "Why call it a “model family”? Are these actually models?",
+  "不是。三个程序里没有神经网络，也没有权重文件——规格表里「权重体积」那一列写的就是安装包大小。": "No. There's no neural network and no weights file in any of the three — the “weights” figure in the spec table is just the installer size.",
+  "这是一次发布策略实验：把系统工具的文档、基准与版本号，按前沿模型的规格来组织，看操作者的心理确定性会不会跟着提高。初步结果是会。": "It's an experiment in release strategy: we organize the docs, benchmarks, and version numbers of ordinary system utilities the way frontier models get documented, then watch whether the operator's sense of certainty rises. Early results say yes.",
+  "论文里我们把这条批评原样引用了，审稿人 #3 至今没有回信。": "We quoted that criticism verbatim in the paper. Reviewer #3 still hasn't written back.",
+  "真的零遥测吗？程序会联网吗？": "Is it really zero telemetry? Do the apps ever go online?",
+  "站点没有统计脚本、没有 cookie、没有字体 CDN；程序本身不带遥测 SDK，不上报使用数据。": "This site runs no analytics, no cookies, no font CDN. The apps ship no telemetry SDK and report nothing about how you use them.",
+  "联网只发生在两种情况：你主动点开 GitHub 或 Gitee 链接，以及 Net Diagnostic 探测你指定的本地网络目标。检查更新是手动的，没有后台轮询。": "Traffic happens in exactly two cases: you click a GitHub or Gitee link, or Net Diagnostic probes a local target you picked. Update checks are manual — nothing polls in the background.",
+  "版本怎么更新？有自动更新吗？": "How do I update? Is there an auto-updater?",
+  "没有自动更新，也不会在后台检查更新。新版本发布在 GitHub Releases，下载页上的版本号就是当前稳定版；想升级就重新下载安装包覆盖安装。": "No auto-updater, and nothing checks for updates in the background. New versions land on GitHub Releases; the number on the download page is the current stable one. To upgrade, download the new installer and install over the old one.",
+  "不放心覆盖安装，就先卸载再装。之所以不做自动更新，是因为一个需要常驻联网的更新器，会和「零遥测」的承诺直接打架。": "If installing over the top makes you nervous, uninstall first. Why no auto-updater? An updater that has to stay online would collide head-on with the zero-telemetry promise.",
   "如何验证 SHA-256 / HOW TO VERIFY": "HOW TO VERIFY SHA-256",
-  "安装包下载完成后先算一遍校验值，再双击。传输中损坏、镜像被替换，哈希都会对不上。": "Hash the installer before you double-click it. A corrupted download or a swapped mirror shows up as a mismatch.",
-  "Windows 自带 Get-FileHash，不需要装任何东西。在下载文件夹里按住 Shift 右键「在此处打开 PowerShell 窗口」，然后：": "Windows ships Get-FileHash, so there's nothing to install. In the download folder, Shift-right-click “Open PowerShell window here”, then run:",
-  "输出里的 Hash 一行就是 64 位十六进制。不想用眼睛比对，可以直接让它判真假：": "The Hash line holds 64 hex characters. To skip the eyeballing, let PowerShell return true or false:",
-  "习惯 cmd 的话，certutil 一样能算：": "If you live in cmd, certutil computes the same digest:",
-  "旧版 Windows 的 certutil 会把哈希按字节拆开、用空格分隔；比对前先把空格去掉。Get-FileHash 没有这个问题。": "On older Windows builds certutil prints the hash as space-separated bytes; strip the spaces before comparing. Get-FileHash doesn't do that.",
+  "安装包下载完成后先算一遍校验值，再双击。传输中损坏、镜像被替换，哈希都会对不上。": "Hash the installer before you double-click it. A download corrupted in transit or a swapped mirror shows up as a mismatch.",
+  "Windows 自带 Get-FileHash，不需要装任何东西。在下载文件夹里按住 Shift 右键「在此处打开 PowerShell 窗口」，然后：": "Windows ships Get-FileHash — nothing to install. In your Downloads folder, Shift-right-click and choose “Open PowerShell window here”, then run:",
+  "输出里的 Hash 一行就是 64 位十六进制。不想用眼睛比对，可以直接让它判真假：": "The Hash line is 64 hex characters. Don't feel like eyeballing it? Let PowerShell do the comparison:",
+  "习惯 cmd 的话，certutil 一样能算：": "More at home in cmd? certutil hashes the same file:",
+  "旧版 Windows 的 certutil 会把哈希按字节拆开、用空格分隔；比对前先把空格去掉。Get-FileHash 没有这个问题。": "On older Windows builds, certutil prints the hash as space-separated bytes; strip the spaces before comparing. Get-FileHash doesn't do that.",
   "把结果与本页每个安装包的 SHA-256 折叠行逐字符比对，或对照发布页里的 SHA256SUMS.txt。大小写不影响结果，错一个字符就说明文件不一样。": "Compare the result character by character against the SHA-256 line under each installer, or against SHA256SUMS.txt on the release page. Case doesn't matter; one wrong character means a different file.",
-  "对不上时：删掉重下一遍，优先换网络或换 Gitee 镜像；重下仍不一致就不要运行，把文件名和两串哈希贴到对应仓库的 Issues。": "No match: delete the file and download again — preferably over another network or from the Gitee mirror. If it still doesn't match, don't run it; post the filename and both hashes to the Issues page of the matching repository.",
-  "本页只展示安装包与附加资产的 SHA-256；SHA256SUMS.txt 是同一批文件的机器可读清单，两者应当一致。": "This page lists SHA-256 for installers and extra assets only; SHA256SUMS.txt is the machine-readable manifest for the same set, and the two should agree."
+  "对不上时：删掉重下一遍，优先换网络或换 Gitee 镜像；重下仍不一致就不要运行，把文件名和两串哈希贴到对应仓库的 Issues。": "No match? Delete the file and download it again — preferably over another network or from the Gitee mirror. If it still doesn't match, don't run it; post the filename and both hashes to the Issues page of the matching repository.",
+  "本页只展示安装包与附加资产的 SHA-256；SHA256SUMS.txt 是同一批文件的机器可读清单，两者应当一致。": "This page lists SHA-256 for installers and extra assets only. SHA256SUMS.txt is the machine-readable manifest for the same set, and the two should agree."
 };
   var ATTR_EN = {
   "WINTOOLS 三维模型检视器": "WINTOOLS 3D model inspector"
