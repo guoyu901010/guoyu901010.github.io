@@ -657,4 +657,88 @@
     text-decoration: underline;
     text-decoration-thickness: 0.5pt;
   }
+
+  /* ---------- 16. 07 / FAQ + SHA-256 校验教程 ---------- */
+  #faq h2 {
+    font-size: 14.5pt !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.01em !important;
+    max-width: none !important;
+  }
+  .faq-list {
+    border: 0.75pt solid #101214 !important;
+    break-inside: auto;
+  }
+  .faq-item {
+    border-bottom: 0.5pt solid rgba(16, 18, 20, 0.35) !important;
+    break-inside: avoid;
+  }
+  .faq-item:last-child {
+    border-bottom: 0 !important;
+  }
+  .faq-q {
+    display: block !important;
+    padding: 3mm 3.5mm !important;
+    break-after: avoid;
+  }
+  .faq-num {
+    display: inline;
+    margin-right: 2.5mm;
+    font-size: 8pt !important;
+  }
+  .faq-text {
+    font-family: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+    font-size: 10pt !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+  }
+  .faq-caret {
+    display: none !important;
+  }
+  .faq-a {
+    padding: 0 3.5mm 3.5mm !important;
+    max-width: none !important;
+  }
+  .faq-a p {
+    font-size: 8.8pt !important;
+    line-height: 1.55 !important;
+    margin-top: 1.5mm !important;
+  }
+  .sha-guide {
+    border-top: 0.75pt solid #101214 !important;
+    break-inside: avoid;
+  }
+  .sha-guide-sum {
+    padding: 2mm 3mm !important;
+    font-size: 7.8pt !important;
+  }
+  .sha-body {
+    padding: 0 3mm 3mm !important;
+  }
+  .sha-lead,
+  .sha-p {
+    font-size: 8.6pt !important;
+    line-height: 1.55 !important;
+  }
+  .sha-step {
+    display: block !important;
+    padding: 2.5mm 0 !important;
+  }
+  .sha-step-tag {
+    font-size: 7.2pt !important;
+    margin-bottom: 1mm !important;
+  }
+  .sha-code {
+    border: 0.5pt solid #101214 !important;
+    padding: 2mm 2.5mm !important;
+    break-inside: avoid;
+  }
+  .sha-code code {
+    font-size: 7.2pt !important;
+    line-height: 1.5 !important;
+  }
+  .sha-note {
+    font-size: 7.4pt !important;
+    line-height: 1.5 !important;
+  }
 }

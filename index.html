@@ -533,6 +533,51 @@ html.lib-pending #play-btn{opacity:.45;pointer-events:none;}
 @media(min-width:1024px){header nav{gap:1.5rem;}header nav a{white-space:nowrap;}header a{white-space:nowrap;}}
 html.lang-en header nav{gap:1.1rem;}
 
+/* ============================================================
+   R6 · 07 / FAQ + SHA-256 verification guide
+   ============================================================ */
+.faq-list{border:1px solid var(--ink);background:var(--paper-hi);}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item:last-child{border-bottom:0;}
+.faq-q{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:baseline;gap:14px;padding:18px 22px;cursor:pointer;list-style:none;transition:background-color .25s var(--ease);}
+.faq-q::-webkit-details-marker{display:none;}
+.faq-q:hover,.faq-item[open] .faq-q{background:rgba(217,72,15,.05);}
+.faq-num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--orange);}
+.faq-text{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.4vw,21px);line-height:1.24;letter-spacing:-.008em;color:var(--ink);}
+.faq-caret{justify-self:end;font-family:var(--mono);font-size:15px;line-height:1;color:var(--orange);transition:transform .2s var(--ease);}
+.faq-item[open] .faq-caret{transform:rotate(45deg);}
+.faq-a{padding:0 22px 20px 80px;max-width:72em;}
+.faq-a p{margin:0;font-size:13.5px;line-height:1.8;color:rgba(16,18,20,.78);}
+.faq-a p + p{margin-top:9px;}
+@media(max-width:767px){
+  .faq-q{grid-template-columns:32px minmax(0,1fr) 18px;gap:10px;padding:15px 16px;}
+  .faq-a{padding:0 16px 16px 58px;}
+}
+html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:clamp(16px,1.1vw,18.5px);line-height:1.35;letter-spacing:0;}
+
+/* SHA-256 verification block inside #downloads */
+.sha-guide{border-top:1px solid var(--line);}
+.sha-guide-sum{display:flex;align-items:center;gap:10px;padding:16px 20px;cursor:pointer;list-style:none;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:background-color .25s var(--ease);}
+.sha-guide-sum::-webkit-details-marker{display:none;}
+.sha-guide-sum:hover,.sha-guide[open] .sha-guide-sum{background:rgba(217,72,15,.05);}
+.sha-body{padding:4px 20px 22px;border-top:1px solid var(--line-soft);}
+.sha-lead{margin:14px 0 2px;font-size:13px;line-height:1.75;color:rgba(16,18,20,.72);}
+.sha-step{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line-soft);}
+.sha-step:last-of-type{border-bottom:0;}
+.sha-step-tag{padding-top:3px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--orange);}
+.sha-step-body{min-width:0;}
+.sha-p{margin:0 0 8px;font-size:13px;line-height:1.75;color:rgba(16,18,20,.76);}
+.sha-p:last-child{margin-bottom:0;}
+.sha-code{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);background:var(--paper);}
+.sha-code code{flex:1 1 260px;min-width:0;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;}
+.sha-code .copy-btn{margin-left:auto;border-color:var(--line);color:rgba(16,18,20,.6);font-size:9px;}
+.sha-code .copy-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+.sha-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:10.5px;line-height:1.7;color:rgba(16,18,20,.5);}
+@media(max-width:640px){
+  .sha-step{grid-template-columns:1fr;gap:6px;padding:12px 0;}
+  .sha-step-tag{padding-top:0;}
+}
+
 </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white rounded-none shadow-none">
@@ -580,8 +625,9 @@ html.lang-en header nav{gap:1.1rem;}
 <a href="#specs"><span class="im-num">04</span><span class="im-label">规格</span><span class="im-arrow">↘</span></a>
 <a href="#downloads"><span class="im-num">05</span><span class="im-label">下载</span><span class="im-arrow">↘</span></a>
 <a href="#paper"><span class="im-num">06</span><span class="im-label">论文</span><span class="im-arrow">↘</span></a>
-<a href="#footer"><span class="im-num">07</span><span class="im-label">联系</span><span class="im-arrow">↘</span></a>
-<a href="/changelog/"><span class="im-num">08</span><span class="im-label">变更日志</span><span class="im-arrow">↗</span></a>
+<a href="#faq"><span class="im-num">07</span><span class="im-label">常见问题</span><span class="im-arrow">↘</span></a>
+<a href="#footer"><span class="im-num">08</span><span class="im-label">联系</span><span class="im-arrow">↘</span></a>
+<a href="/changelog/"><span class="im-num">09</span><span class="im-label">变更日志</span><span class="im-arrow">↗</span></a>
 </nav>
 <div class="index-menu-foot"><span>WINTOOLS · SYS-SUITE</span><span>ZERO CLOUD · ZERO TELEMETRY</span></div>
 </div>
@@ -1008,6 +1054,46 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 <p class="font-mono text-[10px] leading-relaxed text-manual-ink/45 mt-3">全部资产均来自同一发布 tag 的 GitHub Release；有 SHA256SUMS.txt 的产品以该文件为准。</p>
 </div>
 </div>
+<details class="sha-guide" id="sha-verify">
+<summary class="sha-guide-sum"><span class="sha-caret">+</span>如何验证 SHA-256 / HOW TO VERIFY</summary>
+<div class="sha-body">
+<p class="sha-lead">安装包下载完成后先算一遍校验值，再双击。传输中损坏、镜像被替换，哈希都会对不上。</p>
+<div class="sha-step">
+<div class="sha-step-tag">01 / POWERSHELL</div>
+<div class="sha-step-body">
+<p class="sha-p">Windows 自带 Get-FileHash，不需要装任何东西。在下载文件夹里按住 Shift 右键「在此处打开 PowerShell 窗口」，然后：</p>
+<div class="sha-code">
+<code id="sha-cmd-ps">Get-FileHash .\CDriveCleaner-Setup-3.0.31.exe -Algorithm SHA256</code>
+<button class="copy-btn sha-copy" type="button" data-copy-target="sha-cmd-ps">COPY</button>
+</div>
+<p class="sha-p">输出里的 Hash 一行就是 64 位十六进制。不想用眼睛比对，可以直接让它判真假：</p>
+<div class="sha-code">
+<code id="sha-cmd-ps-eq">(Get-FileHash .\CDriveCleaner-Setup-3.0.31.exe -Algorithm SHA256).Hash -eq "02D754CE53B46686F633405CF6D611F769D60610C28EC34284E0384624743273"</code>
+<button class="copy-btn sha-copy" type="button" data-copy-target="sha-cmd-ps-eq">COPY</button>
+</div>
+</div>
+</div>
+<div class="sha-step">
+<div class="sha-step-tag">02 / CMD</div>
+<div class="sha-step-body">
+<p class="sha-p">习惯 cmd 的话，certutil 一样能算：</p>
+<div class="sha-code">
+<code id="sha-cmd-cer">certutil -hashfile CDriveCleaner-Setup-3.0.31.exe SHA256</code>
+<button class="copy-btn sha-copy" type="button" data-copy-target="sha-cmd-cer">COPY</button>
+</div>
+<p class="sha-p">旧版 Windows 的 certutil 会把哈希按字节拆开、用空格分隔；比对前先把空格去掉。Get-FileHash 没有这个问题。</p>
+</div>
+</div>
+<div class="sha-step">
+<div class="sha-step-tag">03 / COMPARE</div>
+<div class="sha-step-body">
+<p class="sha-p">把结果与本页每个安装包的 SHA-256 折叠行逐字符比对，或对照发布页里的 SHA256SUMS.txt。大小写不影响结果，错一个字符就说明文件不一样。</p>
+<p class="sha-p">对不上时：删掉重下一遍，优先换网络或换 Gitee 镜像；重下仍不一致就不要运行，把文件名和两串哈希贴到对应仓库的 Issues。</p>
+</div>
+</div>
+<p class="sha-note">本页只展示安装包与附加资产的 SHA-256；SHA256SUMS.txt 是同一批文件的机器可读清单，两者应当一致。</p>
+</div>
+</details>
 </div>
 </section>
 <!-- 5. 03 / 基准测试 (Benchmarks) -->
@@ -1390,8 +1476,78 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
 </div>
 </div>
 </section>
+<!-- 9. 07 / 常见问题 (FAQ) -->
+<section class="py-16 md:py-24 hairline-b" id="faq">
+<div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
+<div class="lg:col-span-3 sec-rail">
+<div class="font-mono text-sm font-semibold text-primary tracking-wider">07 / 常见问题</div>
+<div class="font-mono text-[11px] text-manual-ink/50 mt-1">FIELD NOTES / TROUBLESHOOTING</div>
+</div>
+<div class="lg:col-span-9">
+<h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.1] tracking-tight text-manual-ink max-w-4xl">
+            装之前想知道的事，和装之后会遇到的事。
+          </h2>
+<p class="font-sans text-sm leading-relaxed text-manual-ink/60 mt-4 max-w-2xl">
+            以下答案按实际出现频率排序。大部分安装问题都有确定解，不需要提交工单。
+          </p>
+</div>
+</div>
+<div class="faq-list hairline-box">
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">01</span><span class="faq-text">双击安装包，Windows 弹出「已保护你的电脑」，是不是有毒？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>这是 SmartScreen 在判断文件来源，不是杀毒扫描的结论。我们没有购买 EV 代码签名证书：一张证书的价格可以买很多杯咖啡，而咖啡是本研究唯一承认的资助来源。</p>
+<p>处理方式：点「更多信息」→「仍要运行」。运行之前，请先按下载区底部的 SHA-256 教程核对一遍文件。企业环境里更稳妥的做法是让 IT 把安装包加入白名单，而不是教同事点「仍要运行」。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">02</span><span class="faq-text">安装需要管理员权限吗？能不能装到 D 盘？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>安装器会请求 UAC：它要写 Program Files、注册卸载项、创建开始菜单快捷方式。这和清理 C 盘是两件事——你可以把程序装到 D 盘，但卸载信息仍然记在系统盘。</p>
+<p>不想碰注册表就下载便携版：CDriveCleaner.exe 和 net-diagnostic.exe 解压即用，不需要管理员权限。Windows Health Manager 的 MSIX 包由 Windows 管理安装位置，不会额外询问路径。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">03</span><span class="faq-text">三款软件的系统要求一样吗？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>共同底线是 Windows 10（建议 1809 及以上）与 Windows 11，x64 架构。三款都不要求你先装 Python、Node 或 VC++ 运行库；Windows Health Manager 的安装包已经内含运行时。</p>
+<p>差异在权限和联网：CDriveCleaner 扫描普通用户即可启动，清理系统目录时会请求提升权限；Net Diagnostic 需要访问局域网，首次运行会弹防火墙提示；Windows Health Manager 读取性能计数器与启动项，部分指标需要管理员权限。</p>
+<p>ARM64 目前没有原生构建。Windows 11 on ARM 可以靠 x64 模拟运行，但我们没做过完整测试，不写进承诺里。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">04</span><span class="faq-text">怎么卸载？会不会留一堆东西？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>安装版：设置 → 应用 → 已安装的应用 → 找到对应条目 → 卸载。MSIX 版在开始菜单里右键卸载。便携版没有卸载器，删掉文件夹就结束了。</p>
+<p>卸载器只处理安装目录和注册表项；程序在 %LOCALAPPDATA% 下留下的日志或缓存需要手动删除。我们觉得这不值得再写一个 40 页的清理脚本。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">05</span><span class="faq-text">为什么叫「模型家族」？它们真的是模型吗？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>不是。三个程序里没有神经网络，也没有权重文件——规格表里「权重体积」那一列写的就是安装包大小。</p>
+<p>这是一次发布策略实验：把系统工具的文档、基准与版本号，按前沿模型的规格来组织，看操作者的心理确定性会不会跟着提高。初步结果是会。</p>
+<p>论文里我们把这条批评原样引用了，审稿人 #3 至今没有回信。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">06</span><span class="faq-text">真的零遥测吗？程序会联网吗？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>站点没有统计脚本、没有 cookie、没有字体 CDN；程序本身不带遥测 SDK，不上报使用数据。</p>
+<p>联网只发生在两种情况：你主动点开 GitHub 或 Gitee 链接，以及 Net Diagnostic 探测你指定的本地网络目标。检查更新是手动的，没有后台轮询。</p>
+</div>
+</details>
+<details class="faq-item">
+<summary class="faq-q"><span class="faq-num">07</span><span class="faq-text">版本怎么更新？有自动更新吗？</span><span class="faq-caret">+</span></summary>
+<div class="faq-a">
+<p>没有自动更新，也不会在后台检查更新。新版本发布在 GitHub Releases，下载页上的版本号就是当前稳定版；想升级就重新下载安装包覆盖安装。</p>
+<p>不放心覆盖安装，就先卸载再装。之所以不做自动更新，是因为一个需要常驻联网的更新器，会和「零遥测」的承诺直接打架。</p>
+</div>
+</details>
+</div>
+</section>
 </main>
-<!-- 9. 页脚 (Footer) -->
+<!-- 10. 页脚 (Footer) -->
 <footer class="site-footer" id="footer">
 <div class="site-footer-inner max-w-[1440px] mx-auto px-6 md:px-10 py-14">
 <div class="footer-colophon"><span><b>END OF DOCUMENT</b> // WINTOOLS REFERENCE MANUAL</span><span>REV. 2025.04 · SYS-SUITE</span></div>
@@ -1413,6 +1569,7 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
         </div>
 </div>
 <div class="flex flex-wrap items-center gap-5">
+<a class="font-mono text-xs" href="#faq">常见问题 / FAQ</a>
 <a class="font-mono text-xs" href="/changelog/">变更日志 / CHANGELOG ↗</a>
 <a class="footer-top" href="#top"><span>回到顶部 ↑</span></a>
 </div>
@@ -1783,7 +1940,44 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   "WindowsHealthManager-Portable-0.27.1.zip · 便携 ZIP": "WindowsHealthManager-Portable-0.27.1.zip · portable ZIP",
   "WindowsHealthManager-0.27.1-x64.msix · MSIX 应用包": "WindowsHealthManager-0.27.1-x64.msix · MSIX package",
   "全部资产均来自同一发布 tag 的 GitHub Release；有 SHA256SUMS.txt 的产品以该文件为准。": "All assets come from the GitHub Release for a single tag; where a SHA256SUMS.txt is provided, that file is authoritative.",
-  "变更日志 / CHANGELOG ↗": "CHANGELOG ↗"
+  "变更日志 / CHANGELOG ↗": "CHANGELOG ↗",
+  "07 / 常见问题": "07 / FAQ",
+  "装之前想知道的事，和装之后会遇到的事。": "What you want to know before installing, and what you'll run into after.",
+  "以下答案按实际出现频率排序。大部分安装问题都有确定解，不需要提交工单。": "Ordered by how often they actually come up. Most install problems have a definite answer; no ticket required.",
+  "常见问题": "FAQ",
+  "常见问题 / FAQ": "FAQ",
+  "双击安装包，Windows 弹出「已保护你的电脑」，是不是有毒？": "Windows says “Windows protected your PC” when I double-click the installer. Is it malware?",
+  "这是 SmartScreen 在判断文件来源，不是杀毒扫描的结论。我们没有购买 EV 代码签名证书：一张证书的价格可以买很多杯咖啡，而咖啡是本研究唯一承认的资助来源。": "That's SmartScreen judging where the file came from, not an antivirus verdict. We didn't buy an EV code-signing certificate: one certificate costs about as much as a lot of coffee, and coffee is the only funding source this study acknowledges.",
+  "处理方式：点「更多信息」→「仍要运行」。运行之前，请先按下载区底部的 SHA-256 教程核对一遍文件。企业环境里更稳妥的做法是让 IT 把安装包加入白名单，而不是教同事点「仍要运行」。": "What to do: click “More info” → “Run anyway”. Before running, check the file against the SHA-256 guide at the bottom of the downloads section. Inside a company, the safer move is to have IT allowlist the installer rather than teach colleagues to click “Run anyway”.",
+  "安装需要管理员权限吗？能不能装到 D 盘？": "Does installing need admin rights? Can I install it to D:?",
+  "安装器会请求 UAC：它要写 Program Files、注册卸载项、创建开始菜单快捷方式。这和清理 C 盘是两件事——你可以把程序装到 D 盘，但卸载信息仍然记在系统盘。": "The installer asks for UAC because it writes to Program Files, registers an uninstall entry, and creates Start-menu shortcuts. That's separate from cleaning the C: drive: you can install the app on D:, but the uninstall record still lives on the system drive.",
+  "不想碰注册表就下载便携版：CDriveCleaner.exe 和 net-diagnostic.exe 解压即用，不需要管理员权限。Windows Health Manager 的 MSIX 包由 Windows 管理安装位置，不会额外询问路径。": "If you'd rather not touch the registry, grab a portable build: CDriveCleaner.exe and net-diagnostic.exe run from the extracted folder and need no admin rights. Windows Health Manager's MSIX package lets Windows manage the install location, so it never asks for a path.",
+  "三款软件的系统要求一样吗？": "Do all three have the same system requirements?",
+  "共同底线是 Windows 10（建议 1809 及以上）与 Windows 11，x64 架构。三款都不要求你先装 Python、Node 或 VC++ 运行库；Windows Health Manager 的安装包已经内含运行时。": "The shared floor is Windows 10 (1809 or later recommended) and Windows 11, x64. None of them require Python, Node, or the VC++ runtime up front; Windows Health Manager's installer already bundles its runtime.",
+  "差异在权限和联网：CDriveCleaner 扫描普通用户即可启动，清理系统目录时会请求提升权限；Net Diagnostic 需要访问局域网，首次运行会弹防火墙提示；Windows Health Manager 读取性能计数器与启动项，部分指标需要管理员权限。": "They differ on permissions and network access: CDriveCleaner scans as a normal user and requests elevation when cleaning system folders; Net Diagnostic needs LAN access and shows a firewall prompt on first run; Windows Health Manager reads performance counters and startup items, and some metrics need admin rights.",
+  "ARM64 目前没有原生构建。Windows 11 on ARM 可以靠 x64 模拟运行，但我们没做过完整测试，不写进承诺里。": "There are no native ARM64 builds yet. Windows 11 on ARM can run them through x64 emulation, but we haven't tested that thoroughly, so we won't promise it.",
+  "怎么卸载？会不会留一堆东西？": "How do I uninstall it? Will it leave a pile of stuff behind?",
+  "安装版：设置 → 应用 → 已安装的应用 → 找到对应条目 → 卸载。MSIX 版在开始菜单里右键卸载。便携版没有卸载器，删掉文件夹就结束了。": "Installed builds: Settings → Apps → Installed apps → find the entry → Uninstall. For the MSIX package, right-click it in the Start menu. Portable builds have no uninstaller; delete the folder and you're done.",
+  "卸载器只处理安装目录和注册表项；程序在 %LOCALAPPDATA% 下留下的日志或缓存需要手动删除。我们觉得这不值得再写一个 40 页的清理脚本。": "The uninstaller only covers the install directory and registry entries; logs or caches left under %LOCALAPPDATA% are yours to delete by hand. We didn't think that justified writing another 40-page cleanup script.",
+  "为什么叫「模型家族」？它们真的是模型吗？": "Why “model family”? Are these actually models?",
+  "不是。三个程序里没有神经网络，也没有权重文件——规格表里「权重体积」那一列写的就是安装包大小。": "No. There's no neural network and no weights file in any of the three — the “weights” row in the spec table is just the installer size.",
+  "这是一次发布策略实验：把系统工具的文档、基准与版本号，按前沿模型的规格来组织，看操作者的心理确定性会不会跟着提高。初步结果是会。": "It's a release-strategy experiment: document and benchmark ordinary system utilities to frontier-model specifications and see whether the operator's sense of certainty rises with it. Early results say yes.",
+  "论文里我们把这条批评原样引用了，审稿人 #3 至今没有回信。": "We quoted that objection verbatim in the paper. Reviewer #3 still hasn't written back.",
+  "真的零遥测吗？程序会联网吗？": "Is it really zero telemetry? Do the apps go online?",
+  "站点没有统计脚本、没有 cookie、没有字体 CDN；程序本身不带遥测 SDK，不上报使用数据。": "The site has no analytics scripts, no cookies, no font CDN; the apps ship no telemetry SDK and report no usage data.",
+  "联网只发生在两种情况：你主动点开 GitHub 或 Gitee 链接，以及 Net Diagnostic 探测你指定的本地网络目标。检查更新是手动的，没有后台轮询。": "Network access happens in exactly two cases: you open a GitHub or Gitee link, or Net Diagnostic probes a local target you specify. Update checks are manual; nothing polls in the background.",
+  "版本怎么更新？有自动更新吗？": "How do updates work? Is there an auto-updater?",
+  "没有自动更新，也不会在后台检查更新。新版本发布在 GitHub Releases，下载页上的版本号就是当前稳定版；想升级就重新下载安装包覆盖安装。": "No auto-updater, and no background update checks. New versions land in GitHub Releases; the version number on this page is the current stable one. To upgrade, download the new installer and install over the old one.",
+  "不放心覆盖安装，就先卸载再装。之所以不做自动更新，是因为一个需要常驻联网的更新器，会和「零遥测」的承诺直接打架。": "If an over-install makes you nervous, uninstall first, then install. The reason there's no auto-updater is simple: an updater that has to stay online would directly contradict the zero-telemetry promise.",
+  "如何验证 SHA-256 / HOW TO VERIFY": "HOW TO VERIFY SHA-256",
+  "安装包下载完成后先算一遍校验值，再双击。传输中损坏、镜像被替换，哈希都会对不上。": "Hash the installer before you double-click it. A corrupted download or a swapped mirror shows up as a mismatch.",
+  "Windows 自带 Get-FileHash，不需要装任何东西。在下载文件夹里按住 Shift 右键「在此处打开 PowerShell 窗口」，然后：": "Windows ships Get-FileHash, so there's nothing to install. In the download folder, Shift-right-click “Open PowerShell window here”, then run:",
+  "输出里的 Hash 一行就是 64 位十六进制。不想用眼睛比对，可以直接让它判真假：": "The Hash line holds 64 hex characters. To skip the eyeballing, let PowerShell return true or false:",
+  "习惯 cmd 的话，certutil 一样能算：": "If you live in cmd, certutil computes the same digest:",
+  "旧版 Windows 的 certutil 会把哈希按字节拆开、用空格分隔；比对前先把空格去掉。Get-FileHash 没有这个问题。": "On older Windows builds certutil prints the hash as space-separated bytes; strip the spaces before comparing. Get-FileHash doesn't do that.",
+  "把结果与本页每个安装包的 SHA-256 折叠行逐字符比对，或对照发布页里的 SHA256SUMS.txt。大小写不影响结果，错一个字符就说明文件不一样。": "Compare the result character by character against the SHA-256 line under each installer, or against SHA256SUMS.txt on the release page. Case doesn't matter; one wrong character means a different file.",
+  "对不上时：删掉重下一遍，优先换网络或换 Gitee 镜像；重下仍不一致就不要运行，把文件名和两串哈希贴到对应仓库的 Issues。": "No match: delete the file and download again — preferably over another network or from the Gitee mirror. If it still doesn't match, don't run it; post the filename and both hashes to the Issues page of the matching repository.",
+  "本页只展示安装包与附加资产的 SHA-256；SHA256SUMS.txt 是同一批文件的机器可读清单，两者应当一致。": "This page lists SHA-256 for installers and extra assets only; SHA256SUMS.txt is the machine-readable manifest for the same set, and the two should agree."
 };
   var ATTR_EN = {
   "WINTOOLS 三维模型检视器": "WINTOOLS 3D model inspector"
@@ -2011,4 +2205,51 @@ WindowsHealthManager-0.27.1-x64.msix a420c58557cba73c61e5ccc0012132c64b2288b5529
   window.addEventListener('scroll', () => { if (menu.classList.contains('is-open')) markActive(); }, { passive: true });
 })();
 </script>
+<script>
+/* SHA-256 tutorial copy buttons */
+(() => {
+  const toast = document.getElementById('toast');
+  let timer = 0;
+  function say(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  const T = (zh, en) => (window.WINTOOLS_I18N ? window.WINTOOLS_I18N.t(zh, en) : zh);
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const node = document.getElementById(btn.dataset.copyTarget || '');
+      if (!node) return;
+      const text = node.innerText.trim();
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (err) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          ta.remove();
+        } catch (err2) {
+          ok = false;
+        }
+      }
+      const original = btn.textContent;
+      btn.textContent = ok ? 'COPIED ✓' : 'SELECT & COPY';
+      say(ok
+        ? T('命令已复制。粘贴到终端后回车。', 'Command copied. Paste it into the terminal and hit Enter.')
+        : T('浏览器拒绝了剪贴板访问，请手动选择命令。', 'The browser denied clipboard access. Please select the command manually.'));
+      setTimeout(() => { btn.textContent = original; }, 2200);
+    });
+  });
+})();
+</script>
+<script src="assets/share-copy.js" defer></script>
 </body></html>
