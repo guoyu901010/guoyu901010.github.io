@@ -50,5 +50,6 @@ jobs:
           path: |
             verify/preflight-print.pdf
             verify/preflight-print-*.png
+            verify/preflight-report.json
           if-no-files-found: ignore
           retention-days: 7

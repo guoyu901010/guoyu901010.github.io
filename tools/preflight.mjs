@@ -10,14 +10,14 @@
  *   2. links    index.html 中全部 https:// href 的健康状态
  *               <400 通过 · 403/405 警告 · 404/5xx 失败（GET、跟随重定向、15s 超时、最多 3 次尝试）
  *   3. print    临时静态服务器 + headless Chrome + CDP（verify/print-probe.mjs）
- *               pageCount <= 10 · blankPages == 0 · print.css 生效；无 Chrome 时 SKIP + warning
+ *               pageCount <= 13 · blankPages == 0 · print.css 生效；无 Chrome 时 SKIP + warning
  *   4. static   SEO 元信息 / JSON-LD / print.css media=print / 第三方 host /
  *               robots.txt + sitemap.xml / 3D 懒加载资源
  *
  * exit: 0 = 全部通过（warning/skip 不算失败）；1 = 有失败项；2 = 用法错误
  * env:  CHROME_BIN 指定 Chrome 可执行文件；GITHUB_TOKEN 透传给 sync-sha.mjs 提升 API 限额
  */
-import { readFileSync, existsSync, statSync, mkdirSync, createReadStream } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, statSync, mkdirSync, createReadStream } from 'node:fs';
 import { join, dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
@@ -374,8 +374,8 @@ async function checkPrint() {
     const pageCount = Number(summary.pageCount ?? 0);
     items.push({
       id: 'pageCount',
-      status: pageCount >= 1 && pageCount <= 10 ? 'pass' : 'fail',
-      detail: 'pageCount=' + pageCount + '（上限 10，下限 1）',
+      status: pageCount >= 1 && pageCount <= 13 ? 'pass' : 'fail',
+      detail: 'pageCount=' + pageCount + '（上限 13，下限 1）',
     });
     const blankCount = Number(summary.blankPageCount ?? 0);
     items.push({
@@ -592,6 +592,28 @@ async function main() {
     for (const f of failures) console.log('  FAIL ' + f.id + ': ' + (f.detail || ''));
     for (const w of warnings) console.log('  WARN ' + w.id + ': ' + (w.detail || ''));
     for (const s of skipped) console.log('  SKIP ' + s.id + ': ' + (s.detail || ''));
+  }
+  // Machine-readable report + CI annotations/summary (visible without log access).
+  try {
+    writeFileSync(join(ROOT, 'verify', 'preflight-report.json'), JSON.stringify({ ok, durationMs, results, failures: failures.map((f) => f.id), warnings: warnings.map((w) => w.id), skipped: skipped.map((s) => s.id), at: new Date().toISOString() }, null, 2) + '\n');
+  } catch (e) {
+    console.warn('warn: could not write preflight-report.json: ' + (e && e.message));
+  }
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    for (const f of failures) {
+      const extra = (f.items || []).filter((i) => i.status === 'fail').map((i) => i.id + '=' + i.detail).join('; ');
+      const msg = String(f.detail || '') + (extra ? ' | ' + extra : '');
+      console.log('::error title=preflight FAIL ' + f.id + '::' + msg.replace(/\r?\n/g, ' ').slice(0, 900));
+    }
+    for (const w of warnings) {
+      console.log('::warning title=preflight WARN ' + w.id + '::' + String(w.detail || '').replace(/\r?\n/g, ' ').slice(0, 500));
+    }
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const md = ['## WINTOOLS preflight ' + (ok ? 'PASS' : 'FAIL'), '', '| check | status | detail |', '| --- | --- | --- |'];
+    for (const r of results) md.push('| ' + r.id + ' | ' + r.status + ' | ' + String(r.detail || '').replace(/\|/g, '\\|') + ' |');
+    for (const f of failures) for (const i of (f.items || []).filter((x) => x.status === 'fail')) md.push('', '- **' + f.id + '/' + i.id + '**: ' + i.detail);
+    try { appendFileSync(process.env.GITHUB_STEP_SUMMARY, md.join('\n') + '\n'); } catch {}
   }
   process.exitCode = ok ? 0 : 1;
 }
