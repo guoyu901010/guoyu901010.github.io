@@ -3,7 +3,7 @@
  * tools/preflight.mjs — WINTOOLS 部署前质量门禁（零依赖，Windows / ubuntu-latest 通用）
  *
  * usage:
- *   node tools/preflight.mjs [--skip-links] [--skip-print] [--json] [--help]
+ *   node tools/preflight.mjs [--skip-links] [--skip-print] [--skip-layout] [--json] [--help]
  *
  * checks (each independent, all run, non-zero exit if any fails):
  *   1. sha      node tools/sync-sha.mjs --check     校验值是否与 GitHub Releases 一致
@@ -13,6 +13,10 @@
  *               pageCount <= 13 · blankPages == 0 · print.css 生效；无 Chrome 时 SKIP + warning
  *   4. static   SEO 元信息 / JSON-LD / print.css media=print / 第三方 host /
  *               robots.txt + sitemap.xml / 3D 懒加载资源
+ *   5. layout   临时静态服务器 + headless Chrome + CDP（verify/layout-probe.mjs）
+ *               1440x900 + 390x844：无横向溢出 / section 顺序 / nav 8 / 分享按钮 11 /
+ *               FAQ 7 / 统计 3 / 规格表 16 行 / 页脚标记 / 容器右边界；
+ *               只断言结构·计数·溢出（不做像素 diff 与中文字体度量）；无 Chrome 时 SKIP + warning
  *
  * exit: 0 = 全部通过（warning/skip 不算失败）；1 = 有失败项；2 = 用法错误
  * env:  CHROME_BIN 指定 Chrome 可执行文件；GITHUB_TOKEN 透传给 sync-sha.mjs 提升 API 限额
@@ -37,19 +41,21 @@ const help = has('--help') || has('-h');
 const opts = {
   skipLinks: has('--skip-links'),
   skipPrint: has('--skip-print'),
+  skipLayout: has('--skip-layout'),
   json: has('--json'),
 };
-const knownArgs = new Set(['--skip-links', '--skip-print', '--json', '--help', '-h']);
+const knownArgs = new Set(['--skip-links', '--skip-print', '--skip-layout', '--json', '--help', '-h']);
 const unknown = argv.filter((a) => !knownArgs.has(a));
 
 if (help) {
   const lines = [
     'WINTOOLS preflight — 部署前质量门禁',
     '',
-    'usage: node tools/preflight.mjs [--skip-links] [--skip-print] [--json]',
+    'usage: node tools/preflight.mjs [--skip-links] [--skip-print] [--skip-layout] [--json]',
     '',
     '  --skip-links   跳外链健康检查（离线/网络受限时用）',
     '  --skip-print   跳打印预算检查（无 Chrome 或 CI 调试时用）',
+    '  --skip-layout  跳布局回归检查（无 Chrome 或 CI 调试时用）',
     '  --json         只输出机器可读 JSON（不打印人类日志）',
     '  --help, -h     显示帮助',
     '',
@@ -532,6 +538,77 @@ function checkStatic() {
   };
 }
 
+/* ---------------- 5) layout regression ---------------- */
+async function checkLayout() {
+  const started = Date.now();
+  const probeScript = join(ROOT, 'verify', 'layout-probe.mjs');
+  if (!existsSync(probeScript)) return { status: 'fail', durationMs: Date.now() - started, detail: 'verify/layout-probe.mjs 不存在' };
+
+  const chrome = findChrome();
+  if (!chrome) {
+    return {
+      status: 'skip',
+      durationMs: Date.now() - started,
+      detail: '未找到 Chrome/Chromium — 布局回归检查已跳过（设置 CHROME_BIN 可启用）',
+      items: [{ id: 'chrome', status: 'warn', detail: 'Chrome not found (CHROME_BIN unset)' }],
+    };
+  }
+
+  const report = join(ROOT, 'verify', 'layout-report.json');
+  mkdirSync(dirname(report), { recursive: true });
+
+  let server;
+  try {
+    server = await startStaticServer(ROOT);
+  } catch (e) {
+    return { status: 'fail', durationMs: Date.now() - started, detail: '无法启动临时静态服务器：' + (e.message || e) };
+  }
+
+  try {
+    const r = await runProcess(process.execPath, [probeScript, server.url], {
+      timeoutMs: 180000,
+      env: { ...process.env, CHROME_BIN: chrome.bin },
+    });
+    const summary = parseLastJsonLine(r.stdout);
+    const stderrTail = lastLines(r.stderr, 3);
+    const base = { durationMs: Date.now() - started, chrome: chrome.bin, report };
+
+    if (r.timedOut) return { ...base, status: 'fail', detail: '布局探针超时（180s）' + (stderrTail ? '；' + stderrTail : '') };
+    if (r.code === 3 || (summary && summary.skipped)) {
+      const reason = (summary && summary.reason) || 'chrome-not-found';
+      return { ...base, status: 'skip', detail: '布局探针跳过：' + reason, items: [{ id: 'chrome', status: 'warn', detail: reason }] };
+    }
+
+    const probeChecks = summary && Array.isArray(summary.checks) ? summary.checks : [];
+    const items = probeChecks.map((c) => ({
+      id: String(c.id),
+      status: c.status === 'fail' ? 'fail' : c.status === 'warn' ? 'warn' : 'pass',
+      detail: String(c.detail || ''),
+    }));
+    if (r.code !== 0 || !summary || summary.ok === false) {
+      const failedIds = items.filter((i) => i.status === 'fail').map((i) => i.id);
+      const why = failedIds.length ? failedIds.join(', ') : (summary && summary.error ? summary.error : stderrTail || 'no JSON summary');
+      return { ...base, status: 'fail', detail: '布局探针失败（exit ' + r.code + '）：' + why, items };
+    }
+
+    const fails = items.filter((i) => i.status === 'fail');
+    const warns = items.filter((i) => i.status === 'warn');
+    const status = fails.length ? 'fail' : warns.length ? 'warn' : 'pass';
+    const vp = (summary && summary.viewports) || {};
+    const d = vp.desktop || {};
+    const m = vp.mobile || {};
+    return {
+      ...base,
+      status,
+      detail: items.length + ' 项布局断言 · 桌面 ' + (d.width || '?') + 'x' + (d.height || '?') + ' + 移动 ' + (m.width || '?') + 'x' + (m.height || '?') +
+        ' · ' + (items.length - fails.length - warns.length) + ' 通过 · ' + warns.length + ' 警告 · ' + fails.length + ' 失败 · chrome=' + chrome.source,
+      items,
+    };
+  } finally {
+    await server.close();
+  }
+}
+
 /* ---------------- report ---------------- */
 function printCheck(index, total, id, title, result) {
   console.log('[' + index + '/' + total + '] ' + id.padEnd(7) + result.status.toUpperCase().padEnd(5) + ' ' + fmtMs(result.durationMs) + '  ' + title);
@@ -556,6 +633,8 @@ async function main() {
   if (opts.skipPrint) checks.push({ id: 'print', title: '打印预算（已跳过）', skip: true });
   else checks.push({ id: 'print', title: '打印预算（headless Chrome + CDP）', run: checkPrint });
   checks.push({ id: 'static', title: '静态体检（SEO / JSON-LD / 资源 / robots）', run: checkStatic });
+  if (opts.skipLayout) checks.push({ id: 'layout', title: '布局回归（已跳过）', skip: true });
+  else checks.push({ id: 'layout', title: '布局回归（headless Chrome + CDP，1440×900 / 390×844）', run: checkLayout });
 
   const results = [];
   for (let i = 0; i < checks.length; i++) {

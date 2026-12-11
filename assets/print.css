@@ -115,6 +115,11 @@
     display: none !important;
   }
 
+  /* 站内「下载手册」入口只服务屏幕；打印稿本身不需要它 */
+  .manual-pdf-link {
+    display: none !important;
+  }
+
   /* 滚动进场动画的元素在打印时必须完整显示 */
   .js-reveal,
   .js-reveal.is-in {

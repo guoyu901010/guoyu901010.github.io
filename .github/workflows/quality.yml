@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   preflight:
-    name: preflight (checksums / links / print / static)
+    name: preflight (checksums / links / print / static / layout)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -35,14 +35,14 @@ jobs:
           if command -v google-chrome >/dev/null 2>&1; then google-chrome --version;
           elif command -v google-chrome-stable >/dev/null 2>&1; then google-chrome-stable --version;
           elif command -v chromium >/dev/null 2>&1; then chromium --version;
-          else echo "WARNING: Chrome not found on this runner - the print gate will be skipped"; fi
+          else echo "WARNING: Chrome not found on this runner - the print and layout gates will be skipped"; fi
 
       - name: Preflight
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/preflight.mjs
 
-      - name: Upload print artifacts (failure only)
+      - name: Upload preflight artifacts (failure only)
         if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -51,5 +51,6 @@ jobs:
             verify/preflight-print.pdf
             verify/preflight-print-*.png
             verify/preflight-report.json
+            verify/layout-report.json
           if-no-files-found: ignore
           retention-days: 7
