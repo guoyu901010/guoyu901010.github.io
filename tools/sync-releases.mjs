@@ -81,6 +81,8 @@ const PRODUCTS = [
 ];
 
 class SyncError extends Error {}
+/* GitHub API unreachable / rate limited: skip instead of blocking a deploy. */
+class UpstreamUnavailable extends Error {}
 function fail(message) {
   throw new SyncError(message);
 }
@@ -180,10 +182,12 @@ async function loadReleases(opts) {
       try {
         res = await fetch(url, { headers });
       } catch (e) {
-        fail(p.repo + ': network error (' + e.message + '); retry or use --offline');
+        throw new UpstreamUnavailable(p.repo + ': network error (' + e.message + ')');
       }
       if (!res.ok) {
-        fail(p.repo + ': GitHub API ' + res.status + ' ' + res.statusText + ' (set GITHUB_TOKEN or use --offline)');
+        const message = p.repo + ': GitHub API ' + res.status + ' ' + res.statusText + ' (set GITHUB_TOKEN or use --offline)';
+        if (res.status === 403 || res.status === 429 || res.status >= 500) throw new UpstreamUnavailable(message);
+        fail(message);
       }
       const body = await res.json();
       if (!Array.isArray(body)) fail(p.repo + ': unexpected GitHub API payload');
@@ -852,7 +856,17 @@ async function main() {
   if (!pageIn.length) fail('page is empty: ' + opts.page);
 
   const oldFacts = readPageFacts(pageIn, PRODUCTS);
-  const loaded = await loadReleases(opts);
+  let loaded;
+  try {
+    loaded = await loadReleases(opts);
+  } catch (e) {
+    if (e instanceof UpstreamUnavailable) {
+      console.warn('skip: ' + e.message);
+      console.warn('release sync skipped (GitHub API unavailable or rate limited); page left unchanged — set GITHUB_TOKEN to raise limits, or use --offline <bundle>');
+      return;
+    }
+    throw e;
+  }
   const facts = buildFacts(PRODUCTS, loaded.repos);
 
   let html = pageIn;
