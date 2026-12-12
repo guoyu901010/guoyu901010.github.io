@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "generator": "tools/build-manual.mjs",
+  "builtAt": "2026-12-12T05:46:11.748Z",
+  "sourceSha": "6d905f2f0aa73fedb23e993f763bf5ba2a3ce4d60ce57924e0ea1eab43bf799f",
+  "sources": {
+    "index.html": "ad21216b69f6b09a73d0b8634f64c2b51d6480c0906f447a4872341a85764bad",
+    "assets/print.css": "57a770730dda944f338026a0a09978f406e26156d25256a074a5f58266ce4723"
+  },
+  "pdf": "assets/manual.pdf",
+  "bytes": 703784,
+  "pdfSha": "c4183eff0e123f1fcaf791c1acf268c847d18e18a38a9484cc63716a421a1833",
+  "pages": 11
+}

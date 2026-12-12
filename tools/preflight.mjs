@@ -13,7 +13,9 @@
  *               pageCount <= 13 · blankPages == 0 · print.css 生效；无 Chrome 时 SKIP + warning
  *   4. static   SEO 元信息 / JSON-LD / print.css media=print / 第三方 host /
  *               robots.txt + sitemap.xml / 3D 懒加载资源
- *   5. layout   临时静态服务器 + headless Chrome + CDP（verify/layout-probe.mjs）
+ *   5. manual   assets/manual.pdf 必须与 index.html + assets/print.css 的源指纹一致
+ *               （tools/manual-source.mjs；过期/被替换/无清单都 FAIL，提示 build-manual）
+ *   6. layout   临时静态服务器 + headless Chrome + CDP（verify/layout-probe.mjs）
  *               1440x900 + 390x844：无横向溢出 / section 顺序 / nav 8 / 分享按钮 11 /
  *               FAQ 7 / 统计 3 / 规格表 16 行 / 页脚标记 / 容器右边界；
  *               只断言结构·计数·溢出（不做像素 diff 与中文字体度量）；无 Chrome 时 SKIP + warning
@@ -27,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { manualStatus } from './manual-source.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = join(ROOT, 'index.html');
@@ -609,6 +612,33 @@ async function checkLayout() {
   }
 }
 
+/* ---------------- 5) manual pdf consistency ---------------- */
+const MANUAL_REASONS = {
+  'pdf-missing': 'assets/manual.pdf 不存在',
+  'manifest-missing': '缺 assets/manual.manifest.json（手册还没用带指纹的流程构建过）',
+  'manifest-invalid': 'assets/manual.manifest.json 内容无法识别',
+  'manifest-schema': 'assets/manual.manifest.json 的 schema 版本不匹配',
+  'stale-source': '页面源文件已改动，手册是旧的',
+  'pdf-drift': 'assets/manual.pdf 与清单记录的哈希不符（被手工替换或截断？）',
+};
+
+async function checkManual() {
+  const started = Date.now();
+  const st = manualStatus(ROOT);
+  const dur = Date.now() - started;
+  const fix = '（修复：node tools/build-manual.mjs）';
+  if (st.fresh) {
+    const m = st.manifest;
+    return {
+      status: 'pass',
+      durationMs: dur,
+      detail: 'assets/manual.pdf ' + Number(m.bytes || 0).toLocaleString('en-US') + ' B · ' + m.pages + ' 页 · 源指纹 ' + st.digest.slice(0, 12) + '… 一致（构建于 ' + m.builtAt + '）',
+    };
+  }
+  const why = (MANUAL_REASONS[st.reason] || ('未知原因：' + st.reason)) + (st.changed && st.changed.length ? '：' + st.changed.join(' / ') : '');
+  return { status: 'fail', durationMs: dur, detail: why + fix };
+}
+
 /* ---------------- report ---------------- */
 function printCheck(index, total, id, title, result) {
   console.log('[' + index + '/' + total + '] ' + id.padEnd(7) + result.status.toUpperCase().padEnd(5) + ' ' + fmtMs(result.durationMs) + '  ' + title);
@@ -633,6 +663,7 @@ async function main() {
   if (opts.skipPrint) checks.push({ id: 'print', title: '打印预算（已跳过）', skip: true });
   else checks.push({ id: 'print', title: '打印预算（headless Chrome + CDP）', run: checkPrint });
   checks.push({ id: 'static', title: '静态体检（SEO / JSON-LD / 资源 / robots）', run: checkStatic });
+  checks.push({ id: 'manual', title: '手册一致性（assets/manual.pdf 与源指纹）', run: checkManual });
   if (opts.skipLayout) checks.push({ id: 'layout', title: '布局回归（已跳过）', skip: true });
   else checks.push({ id: 'layout', title: '布局回归（headless Chrome + CDP，1440×900 / 390×844）', run: checkLayout });
 

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   preflight:
-    name: preflight (checksums / links / print / static / layout)
+    name: preflight (checksums / links / print / static / manual / layout)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
