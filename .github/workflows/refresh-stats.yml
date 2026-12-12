@@ -64,19 +64,22 @@ jobs:
             git checkout -- index.html
           fi
 
+      - name: Record today's download snapshot
+        run: node tools/snapshot-downloads.mjs --write
+
       - name: Commit and push when the page changed
         run: |
           set -euo pipefail
-          if git diff --quiet -- index.html; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- index.html extras/data/downloads-history.json; then
             echo "no download-count change; nothing to commit"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets/manual.pdf assets/manual.manifest.json
-          git commit -m "chore: refresh download counts (+ manual rebuild)"
+          git add index.html assets/manual.pdf assets/manual.manifest.json extras/data/downloads-history.json
+          git commit -m "chore: refresh download counts (+ manual rebuild + daily snapshot)"
           git push origin HEAD:main
-          echo "committed refreshed download counts and a matching manual"
+          echo "committed refreshed download counts, daily snapshot and a matching manual"
 
       - name: Upload report on failure
         if: failure()

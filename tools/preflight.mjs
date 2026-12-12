@@ -8,7 +8,10 @@
  * checks (each independent, all run, non-zero exit if any fails):
  *   1. sha      node tools/sync-sha.mjs --check     校验值是否与 GitHub Releases 一致
  *   2. links    index.html 中全部 https:// href 的健康状态
- *               <400 通过 · 403/405 警告 · 404/5xx 失败（GET、跟随重定向、15s 超时、最多 3 次尝试）
+ *               <400 通过 · 403/405 警告 · 404/5xx 失败（GET、跟随重定向、8s 超时、最多 3 次尝试）
+ *               先做「主机可达性」预探：本机连不上某主机（如离线/被墙的 github.com）时，
+ *               该主机的链接标记为「未校验」而不是逐条等超时 —— 本机降级为 WARN，
+ *               CI（GITHUB_ACTIONS=true 或 --links-strict）则视为 FAIL，避免门禁形同虚设。
  *   3. print    临时静态服务器 + headless Chrome + CDP（verify/print-probe.mjs）
  *               pageCount <= 13 · blankPages == 0 · print.css 生效；无 Chrome 时 SKIP + warning
  *   4. static   SEO 元信息 / JSON-LD / print.css media=print / 第三方 host /
@@ -23,7 +26,7 @@
  * exit: 0 = 全部通过（warning/skip 不算失败）；1 = 有失败项；2 = 用法错误
  * env:  CHROME_BIN 指定 Chrome 可执行文件；GITHUB_TOKEN 透传给 sync-sha.mjs 提升 API 限额
  */
-import { readFileSync, writeFileSync, appendFileSync, existsSync, statSync, mkdirSync, createReadStream } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, statSync, mkdirSync, readdirSync, createReadStream } from 'node:fs';
 import { join, dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
@@ -45,9 +48,10 @@ const opts = {
   skipLinks: has('--skip-links'),
   skipPrint: has('--skip-print'),
   skipLayout: has('--skip-layout'),
+  linksStrict: has('--links-strict'),
   json: has('--json'),
 };
-const knownArgs = new Set(['--skip-links', '--skip-print', '--skip-layout', '--json', '--help', '-h']);
+const knownArgs = new Set(['--skip-links', '--skip-print', '--skip-layout', '--links-strict', '--json', '--help', '-h']);
 const unknown = argv.filter((a) => !knownArgs.has(a));
 
 if (help) {
@@ -56,7 +60,8 @@ if (help) {
     '',
     'usage: node tools/preflight.mjs [--skip-links] [--skip-print] [--skip-layout] [--json]',
     '',
-    '  --skip-links   跳外链健康检查（离线/网络受限时用）',
+    '  --skip-links   整体跳过外链健康检查（现在一般不需要：连不上的主机会自动降级为 WARN）',
+    '  --links-strict 主机不可达也判定为失败（CI 默认开启；本机想模拟 CI 时用）',
     '  --skip-print   跳打印预算检查（无 Chrome 或 CI 调试时用）',
     '  --skip-layout  跳布局回归检查（无 Chrome 或 CI 调试时用）',
     '  --json         只输出机器可读 JSON（不打印人类日志）',
@@ -166,14 +171,47 @@ async function checkSha() {
   const dur = Date.now() - started;
   const tail = lastLines(r.stdout + '\n' + r.stderr, 3);
   if (r.timedOut) return { status: 'fail', durationMs: dur, detail: 'sync-sha.mjs --check 超时（120s）；' + tail };
-  if (r.code === 0) return { status: 'pass', durationMs: dur, detail: tail || 'checksums up to date' };
+  // sync-sha 在 API 不可达/限流时会 exit 0 并打印 skip/warn —— 那不是"校验通过"，
+  // 不能报 PASS，否则门禁会悄悄空转。
+  if (r.code === 0) {
+    const skipped = /(^|\s)(skip|warn):/.test(tail);
+    return { status: skipped ? 'warn' : 'pass', durationMs: dur, detail: tail || 'checksums up to date' };
+  }
   const hint = process.env.GITHUB_TOKEN ? '' : '（未设置 GITHUB_TOKEN，GitHub API 可能限流）';
   return { status: 'fail', durationMs: dur, detail: 'sync-sha.mjs --check 退出码 ' + r.code + '：' + (tail || 'no output') + hint };
 }
 
 /* ---------------- 2) external links ---------------- */
-const LINK_TIMEOUT_MS = 15000;
-const LINK_MAX_ATTEMPTS = 3;
+const LINK_TIMEOUT_MS = 8000;
+const LINK_MAX_ATTEMPTS = 3;         // 5xx 这类服务端抖动值得多试两次
+const LINK_NETWORK_ATTEMPTS = 2;     // 连不上/超时属于网络问题，多试只是白等
+const HOST_PROBE_TIMEOUT_MS = 4000;
+
+const hostOf = (url) => { try { return new URL(url).host; } catch { return ''; } };
+const isNetworkError = (e) => {
+  const name = e && e.name;
+  return name === 'TimeoutError' || name === 'AbortError' || !!(e && e.cause && e.cause.code);
+};
+
+// 主机级预探：本机连不上某主机时，不必为它名下的每条链接各等 8s x 3。
+async function probeHost(host) {
+  const started = Date.now();
+  try {
+    const res = await fetch('https://' + host + '/', {
+      method: 'HEAD',
+      redirect: 'follow',
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(HOST_PROBE_TIMEOUT_MS),
+    });
+    try { await res.body?.cancel(); } catch {}
+    return { host, reachable: true, ms: Date.now() - started };
+  } catch (e) {
+    const reason = isNetworkError(e)
+      ? (e && e.cause && e.cause.code ? e.cause.code : (e && e.name) || 'network error')
+      : (e && e.message ? e.message : String(e));
+    return { host, reachable: false, ms: Date.now() - started, error: reason };
+  }
+}
 
 function extractExternalHrefs(html) {
   const urls = [];
@@ -206,12 +244,13 @@ async function probeUrl(url) {
       }
       return { ...base, level: 'fail' };
     } catch (e) {
-      const name = e && e.name ? e.name : '';
-      const reason = name === 'TimeoutError' || name === 'AbortError'
-        ? 'timeout ' + LINK_TIMEOUT_MS + 'ms'
-        : (e && e.cause && e.cause.code ? e.cause.code : (e && e.message ? e.message : String(e)));
+      const network = isNetworkError(e);
+      const reason = network
+        ? (e && e.name === 'TimeoutError' || e && e.name === 'AbortError' ? 'timeout ' + LINK_TIMEOUT_MS + 'ms' : (e && e.cause && e.cause.code ? e.cause.code : 'network error'))
+        : (e && e.message ? e.message : String(e));
       last = { url, status: null, error: reason, attempts: attempt, level: 'fail', ms: Date.now() - started };
-      if (attempt < LINK_MAX_ATTEMPTS) await sleepMs(800 * attempt);
+      if (network && attempt >= LINK_NETWORK_ATTEMPTS) return last;
+      if (attempt < LINK_MAX_ATTEMPTS) await sleepMs(500 * attempt);
     }
   }
   return last || { url, status: null, error: 'unknown', attempts: LINK_MAX_ATTEMPTS, level: 'fail', ms: 0 };
@@ -246,22 +285,50 @@ async function checkLinks() {
   });
   if (!urls.length) return { status: 'fail', durationMs: Date.now() - started, detail: 'index.html 中未找到任何外部 https 链接（提取规则是否失效？）' };
 
-  const rows = await mapLimit(urls, 6, probeUrl);
+  // 先判断各主机在「本机」是否可达，再把连不上的主机的链接标记为「未校验」。
+  // 这样离线的机器不会把门禁拖成 15 条超时，也不会假装全部通过。
+  const hosts = dedupe(urls.map(hostOf).filter(Boolean));
+  const probeResults = await Promise.all(hosts.map(probeHost));
+  const unreachable = new Map(probeResults.filter((p) => !p.reachable).map((p) => [p.host, p]));
+  const strict = opts.linksStrict || process.env.GITHUB_ACTIONS === 'true';
+
+  const rows = await mapLimit(urls, 6, async (url) => {
+    const host = hostOf(url);
+    if (unreachable.has(host)) {
+      return { url, level: 'unverified', host, error: unreachable.get(host).error, attempts: 0, ms: 0 };
+    }
+    return probeUrl(url);
+  });
   const shortUrl = (u) => { try { const p = new URL(u); return p.origin + p.pathname; } catch { return u; } };
   const items = rows.map((r) => {
+    if (r.level === 'unverified') {
+      return { id: r.url, status: 'unverified', detail: '主机 ' + r.host + ' 在本机不可达（' + r.error + '），未校验' };
+    }
     const where = r.finalUrl && r.finalUrl !== r.url ? ' -> ' + shortUrl(r.finalUrl) : '';
     const note = r.error ? r.error : String(r.status ?? '?');
     return { id: r.url, status: r.level, detail: note + where + ' (' + fmtMs(r.ms) + (r.attempts > 1 ? ', ' + r.attempts + ' attempts' : '') + ')' };
   });
   const failed = items.filter((i) => i.status === 'fail');
   const warned = items.filter((i) => i.status === 'warn');
-  const status = failed.length ? 'fail' : warned.length ? 'warn' : 'pass';
-  return {
-    status,
-    durationMs: Date.now() - started,
-    detail: urls.length + ' 个外链：' + (urls.length - failed.length - warned.length) + ' 通过 · ' + warned.length + ' 警告 · ' + failed.length + ' 失败',
-    items,
-  };
+  const unverified = items.filter((i) => i.status === 'unverified');
+  const passed = items.length - failed.length - warned.length - unverified.length;
+
+  const counts = urls.length + ' 个外链：' + passed + ' 通过' + (warned.length ? ' · ' + warned.length + ' 警告' : '') +
+    (unverified.length ? ' · ' + unverified.length + ' 未校验' : '') + ' · ' + failed.length + ' 失败';
+
+  let status = 'pass';
+  if (failed.length) status = 'fail';
+  else if (unverified.length && strict) status = 'fail';
+  else if (warned.length || unverified.length) status = 'warn';
+
+  let detail = counts;
+  if (unverified.length) {
+    const which = dedupe([...unreachable.keys()]).join('、');
+    detail += strict
+      ? '；严格模式：主机不可达视为失败（' + which + '）'
+      : '；本机连不上 ' + which + '，这些链接跳过校验（CI runner 会完整校验；想在这里也严格：--links-strict）';
+  }
+  return { status, durationMs: Date.now() - started, detail, items };
 }
 
 /* ---------------- 3) print budget ---------------- */
@@ -517,6 +584,20 @@ function checkStatic() {
   const sitemap = findFirstExisting(['sitemap.xml', 'extras/sitemap.xml', 'deploy-pages-https/sitemap.xml']);
   if (robots && sitemap) add('robotsSitemap', 'pass', robots + ' + ' + sitemap);
   else add('robotsSitemap', 'fail', '缺少：' + [!robots ? 'robots.txt' : null, !sitemap ? 'sitemap.xml' : null].filter(Boolean).join(', '));
+
+  // IndexNow 密钥：extras/<hex>.txt，内容必须等于文件名去掉 .txt。
+  // 不一致时 API 会回 403 而不会被谁发现，所以在这里钉住。
+  const keyDir = [join(ROOT, 'extras'), join(ROOT, 'deploy-pages-https', 'extras')].find((d) => existsSync(d)) || null;
+  const keyFiles = keyDir
+    ? readdirSync(keyDir).filter((n) => /^[a-f0-9]{8,128}\.txt$/i.test(n))
+    : [];
+  if (!keyFiles.length) {
+    add('indexnowKey', 'warn', '未配置 IndexNow 密钥（extras/<hex>.txt）：主动提交不可用，只能等爬虫');
+  } else {
+    const broken = keyFiles.filter((n) => readFileSync(join(keyDir, n), 'utf8').trim() !== n.replace(/\.txt$/i, ''));
+    if (broken.length) add('indexnowKey', 'fail', '密钥文件内容与文件名不一致（提交会 403）：' + broken.join(', '));
+    else add('indexnowKey', 'pass', keyFiles.length + ' 个密钥文件，内容与文件名一致：' + keyFiles[0]);
+  }
 
   // 3D lazy-load wiring
   const heroRef = /(?:import\s*\(\s*['"]|src=["']|\s)\.?\/?assets\/hero3d\.js/.test(html);
