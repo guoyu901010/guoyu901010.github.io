@@ -1,0 +1,70 @@
+name: refresh-stats
+
+# Build-time download-count refresh: sums real GitHub Releases asset downloads
+# (no client telemetry) and commits the updated placeholders in index.html.
+# Mirrors the quality.yml / health.yml conventions: ubuntu-latest, Node 24,
+# explicit least-privilege permissions, concurrency guard, clear logs.
+#
+# Every step is fail-closed: if the sync or the push fails, nothing is
+# committed and the site is not touched. No data (API down / rate limited)
+# makes tools/sync-downloads.mjs exit 0 with the page unchanged, so the job
+# stays green and simply skips the commit.
+
+on:
+  schedule:
+    - cron: '43 2 * * *' # daily 02:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-stats-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: refresh download counts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Show tool versions
+        run: node --version
+
+      - name: Refresh download counts (GitHub Releases -> index.html)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p verify
+          node tools/sync-downloads.mjs --write --json verify/refresh-stats-report.json
+
+      - name: Commit and push when the page changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html; then
+            echo "no download-count change; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: refresh download counts"
+          git push origin HEAD:main
+          echo "committed refreshed download counts"
+
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-stats-report
+          path: verify/refresh-stats-report.json
+          if-no-files-found: ignore
+          retention-days: 7

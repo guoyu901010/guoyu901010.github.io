@@ -94,7 +94,7 @@ for (const entry of REPOS) {
   const hex = byName.get(installer);
   if (!hex) { warnings.push('no digest for ' + installer); continue; }
   const filename = installer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp('(<span class="text-manual-ink/80">' + filename + '</span>[\\s\\S]{0,320}?<code[^>]*>)([a-f0-9]{64})(</code>)');
+  const re = new RegExp('(<span class="text-manual-ink/80">' + filename + '</span>[\\s\\S]{0,900}?<code[^>]*>)([a-f0-9]{64})(</code>)');
   if (!re.test(html)) { warnings.push('main installer block not found: ' + installer); continue; }
   html = html.replace(re, (all, head, oldHex, tail) => {
     if (oldHex === hex) return all;
