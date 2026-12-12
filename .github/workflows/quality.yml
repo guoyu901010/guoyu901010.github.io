@@ -37,6 +37,9 @@ jobs:
           elif command -v chromium >/dev/null 2>&1; then chromium --version;
           else echo "WARNING: Chrome not found on this runner - the print and layout gates will be skipped"; fi
 
+      - name: Manual sync regression (unit, no network)
+        run: node verify/manual-sync-test.mjs
+
       - name: Preflight
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
