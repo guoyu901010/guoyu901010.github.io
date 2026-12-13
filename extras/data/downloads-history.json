@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-13T16:39:24.438Z",
+  "days": [
+    {
+      "date": "2026-12-13",
+      "total": 742,
+      "products": {
+        "cdrivecleaner": 325,
+        "net-diagnostic": 228,
+        "windows-health-manager": 189
+      }
+    }
+  ]
+}
