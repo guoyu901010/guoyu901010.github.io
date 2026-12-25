@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "generator": "tools/build-manual.mjs",
-  "builtAt": "2026-12-24T09:18:22.105Z",
-  "sourceSha": "374f09d577634418cfede8e3ee4e6db6a543a50dcdf92998c0efcea38a22c5ae",
+  "builtAt": "2026-12-25T09:29:12.204Z",
+  "sourceSha": "dbd403bfeb8ca16eb244458fc6a96047c7c4018bb8d6db87510b882f7cbd2043",
   "sources": {
-    "index.html": "f877d57c652515356f077239913cd10fb384844984cb520399dae8fa0527a72b",
+    "index.html": "d04adc55c571ccee6e7360b92711e83c9cb2201790f1dea235cf642584029bbc",
     "assets/print.css": "57a770730dda944f338026a0a09978f406e26156d25256a074a5f58266ce4723"
   },
   "pdf": "assets/manual.pdf",
-  "bytes": 232526,
-  "pdfSha": "cbe8c5481c0dfbfa267bff827c5410e3e773e903615c4719307029c9e5a555d0",
+  "bytes": 232529,
+  "pdfSha": "70884fe2400ddd6e2aa85632e9cc880ec768d0017f6d0498a452e20afac7d92e",
   "pages": 11
 }
