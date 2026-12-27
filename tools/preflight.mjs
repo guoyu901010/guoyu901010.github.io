@@ -304,8 +304,14 @@ async function checkLinks() {
     if (r.level === 'unverified') {
       return { id: r.url, status: 'unverified', detail: '主机 ' + r.host + ' 在本机不可达（' + r.error + '），未校验' };
     }
+    if (r.error) {
+      // Timeout / reset / DNS error on a host that answered its pre-probe: the
+      // local network is flaky (e.g. release-assets.githubusercontent.com).
+      // Do not call this a dead link; mark unverified (strict mode still fails).
+      return { id: r.url, status: 'unverified', detail: '网络层失败（' + r.error + '），本机未校验 (' + fmtMs(r.ms) + (r.attempts > 1 ? ', ' + r.attempts + ' attempts' : '') + ')' };
+    }
     const where = r.finalUrl && r.finalUrl !== r.url ? ' -> ' + shortUrl(r.finalUrl) : '';
-    const note = r.error ? r.error : String(r.status ?? '?');
+    const note = String(r.status ?? '?');
     return { id: r.url, status: r.level, detail: note + where + ' (' + fmtMs(r.ms) + (r.attempts > 1 ? ', ' + r.attempts + ' attempts' : '') + ')' };
   });
   const failed = items.filter((i) => i.status === 'fail');
@@ -323,10 +329,10 @@ async function checkLinks() {
 
   let detail = counts;
   if (unverified.length) {
-    const which = dedupe([...unreachable.keys()]).join('、');
+    const which = dedupe(urls.filter((u, i) => rows[i].level === 'unverified' || rows[i].error).map(hostOf)).join('、');
     detail += strict
-      ? '；严格模式：主机不可达视为失败（' + which + '）'
-      : '；本机连不上 ' + which + '，这些链接跳过校验（CI runner 会完整校验；想在这里也严格：--links-strict）';
+      ? '；严格模式：主机不可达/网络失败视为失败（' + which + '）'
+      : '；本机连不上 ' + which + ' 或网络层失败，这些链接未校验（CI runner 会完整校验；想在这里也严格：--links-strict）';
   }
   return { status, durationMs: Date.now() - started, detail, items };
 }

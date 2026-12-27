@@ -20,7 +20,21 @@ export const MANUAL_SOURCES = ['index.html', 'assets/print.css'];
 /** 产物与清单的站点相对路径。 */
 export const MANUAL_PDF = 'assets/manual.pdf';
 export const MANUAL_MANIFEST = 'assets/manual.manifest.json';
-export const MANIFEST_SCHEMA = 1;
+export const MANIFEST_SCHEMA = 2;
+
+/**
+ * The daily refresh-stats workflow rewrites the download-count spans in
+ * index.html from GitHub's API. Those counters are a daily snapshot, not
+ * manual content — and restoring them in CI (ubuntu runner, no CJK fonts)
+ * produced a manual with tofu instead of Chinese. So the fingerprint masks
+ * the numbers inside <span data-dl-count=...> / <span data-dl-total> and a
+ * counts-only change no longer invalidates the locally built manual.
+ */
+export function normalizeIndexText(text) {
+  return text
+    .replace(/(<span\b[^>]*\bdata-dl-count="[^"]*"[^>]*>)\s*[0-9,]+\s*(<\/span>)/g, '$1#count#$2')
+    .replace(/(<span\b[^>]*\bdata-dl-total\b[^>]*>)\s*[0-9,]+\s*(<\/span>)/g, '$1#total#$2');
+}
 
 export function sha256File(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex');
@@ -31,7 +45,13 @@ export function sourceDigest(root) {
   const sources = {};
   for (const rel of MANUAL_SOURCES) {
     const file = join(root, rel);
-    sources[rel] = existsSync(file) ? sha256File(file) : 'missing';
+    if (!existsSync(file)) {
+      sources[rel] = 'missing';
+      continue;
+    }
+    let data = readFileSync(file);
+    if (rel === 'index.html') data = Buffer.from(normalizeIndexText(data.toString('utf8')), 'utf8');
+    sources[rel] = createHash('sha256').update(data).digest('hex');
   }
   const digest = createHash('sha256')
     .update(MANUAL_SOURCES.map((rel) => rel + ':' + sources[rel]).join('\n'))

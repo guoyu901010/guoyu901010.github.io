@@ -117,6 +117,13 @@ scenario('重建后重新封存 → 恢复通过（可自动修复）', (dir) =>
   seal(dir);
   check('重建后重新封存 → 恢复通过（可自动修复）', dir, 'ok');
 });
+scenario('只改下载量数字 → 仍视为一致（下载量不是手册源内容）', (dir) => {
+  writeFileSync(join(dir, 'index.html'), '<html><body>page <span data-dl-count="demo">10</span> <span data-dl-total>10</span></body></html>');
+  writeFileSync(join(dir, 'assets', 'manual.pdf'), '%PDF-1.7 fake pdf body v1');
+  seal(dir);
+  writeFileSync(join(dir, 'index.html'), '<html><body>page <span data-dl-count="demo">987</span> <span data-dl-total>987</span></body></html>');
+  check('只改下载量数字 → 仍视为一致（下载量不是手册源内容）', dir, 'ok');
+});
 
 for (const c of cases) rmSync(c.dir, { recursive: true, force: true });
 

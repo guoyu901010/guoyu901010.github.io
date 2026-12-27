@@ -46,24 +46,6 @@ jobs:
           mkdir -p verify
           node tools/sync-downloads.mjs --write --json verify/refresh-stats-report.json
 
-      # The downloadable manual is rendered from index.html, so new counts would
-      # silently make assets/manual.pdf stale (and fail the manual gate). Rebuild it
-      # in the same commit; if that is impossible, drop the count change instead of
-      # shipping a page whose PDF no longer matches it.
-      - name: Rebuild the manual to match the refreshed page
-        run: |
-          set -euo pipefail
-          if git diff --quiet -- index.html; then
-            echo "page unchanged; the manual does not need a rebuild"
-            exit 0
-          fi
-          if node tools/build-manual.mjs; then
-            echo "manual rebuilt for the refreshed page"
-          else
-            echo "::warning title=manual rebuild failed::download counts were NOT committed: assets/manual.pdf could not be rebuilt, and the page must never disagree with its downloadable manual"
-            git checkout -- index.html
-          fi
-
       - name: Record today's download snapshot
         run: node tools/snapshot-downloads.mjs --write
 
@@ -76,10 +58,10 @@ jobs:
             echo "no download-count change; nothing to commit"
             exit 0
           fi
-          git add index.html assets/manual.pdf assets/manual.manifest.json extras/data/downloads-history.json
-          git commit -m "chore: refresh download counts (+ manual rebuild + daily snapshot)"
+          git add index.html extras/data/downloads-history.json
+          git commit -m "chore: refresh download counts (+ daily snapshot)"
           git push origin HEAD:main
-          echo "committed refreshed download counts, daily snapshot and a matching manual"
+          echo "committed refreshed download counts and daily snapshot"
 
       - name: Upload report on failure
         if: failure()

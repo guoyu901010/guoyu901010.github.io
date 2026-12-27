@@ -3,13 +3,15 @@
  * WINTOOLS download-count sync - GitHub Releases -> index.html
  * ===========================================================
  *
- * Sums the REAL download counts of every release asset of the three product
+ * Sums the REAL download counts of every release asset of the five product
  * release repos and writes the totals into the page placeholders:
  *
  *   <span data-dl-count="cdrivecleaner">...</span>
  *   <span data-dl-count="net-diagnostic">...</span>
  *   <span data-dl-count="windows-health-manager">...</span>
- *   <span data-dl-total>...</span>            (the three products combined)
+ *   <span data-dl-count="netops">...</span>
+ *   <span data-dl-count="file-recovery">...</span>
+ *   <span data-dl-total>...</span>            (all products combined)
  *
  * Every matching span is rewritten (the anchors may appear more than once).
  * Counts are formatted as plain integers with en-US thousands separators
@@ -59,6 +61,8 @@ const PRODUCTS = [
   { id: 'cdrivecleaner', name: 'CDriveCleaner', repo: 'CDriveCleaner-releases' },
   { id: 'net-diagnostic', name: 'Net Diagnostic', repo: 'net-diagnostic-releases' },
   { id: 'windows-health-manager', name: 'Windows Health Manager', repo: 'windows-health-manager-releases' },
+  { id: 'netops', name: 'NetOps', repo: 'NetOps' },
+  { id: 'file-recovery', name: 'FileRecoveryTool', repo: 'FileRecoveryTool-releases' },
 ];
 
 class SyncError extends Error {}

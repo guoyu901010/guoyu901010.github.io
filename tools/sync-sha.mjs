@@ -29,6 +29,8 @@ const REPOS = [
   { repo: 'CDriveCleaner-releases', label: 'CDriveCleaner', installerRe: /^CDriveCleaner-Setup-.*\.exe$/ },
   { repo: 'net-diagnostic-releases', label: 'Net Diagnostic', installerRe: /^NetDiagnostic-.*-x64\.msi$/ },
   { repo: 'windows-health-manager-releases', label: 'Windows Health Manager', installerRe: /^WindowsHealthManager-Setup-.*\.exe$/ },
+  { repo: 'NetOps', label: 'NetOps', allowPrerelease: true, installerRe: /^NetOps-Setup\.exe$/ },
+  { repo: 'FileRecoveryTool-releases', label: 'FileRecoveryTool', installerRe: /^FileRecoveryTool-.*-win-x64\.msi$/ },
 ];
 
 async function api(url) {
@@ -61,7 +63,7 @@ for (const entry of REPOS) {
     warnings.push('release lookup failed for ' + entry.repo + ': ' + (e && e.message ? e.message : String(e)));
     continue;
   }
-  const published = releases.filter((r) => !r.draft && !r.prerelease);
+  const published = releases.filter((r) => !r.draft && (!r.prerelease || entry.allowPrerelease));
   const rel = published[0];
   if (!rel) { warnings.push('no published release for ' + entry.repo); continue; }
   const installer = (rel.assets || []).find((a) => entry.installerRe.test(a.name));

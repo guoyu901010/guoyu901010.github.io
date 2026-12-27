@@ -75,7 +75,31 @@ const PRODUCTS = [
     headline: null,
     extras: [
       { key: 'portableZip', pattern: /^WindowsHealthManager-Portable-.+\.zip$/i },
-      { key: 'msix', pattern: /^WindowsHealthManager-.+-x64\.msix$/i },
+    ],
+  },
+  {
+    id: 'netops',
+    name: 'NetOps',
+    repo: 'NetOps',
+    // NetOps publishes its installers as pre-releases (self-signed dev build);
+    // publish the newest non-draft release even though it is flagged pre-release.
+    acceptPrerelease: true,
+    installer: /^NetOps-Setup\.exe$/i,
+    headline: /^NetOps-v.+-win64\.zip$/i,
+    extras: [
+      { key: 'portableZip', pattern: /^NetOps-v.+-win64\.zip$/i },
+      { key: 'sums', pattern: /^SHA256SUMS\.txt$/i, bytes: true },
+    ],
+  },
+  {
+    id: 'file-recovery',
+    name: 'FileRecoveryTool',
+    repo: 'FileRecoveryTool-releases',
+    installer: /^FileRecoveryTool-.+-win-x64\.msi$/i,
+    headline: /^FileRecoveryTool-.+-win-x64-portable\.zip$/i,
+    extras: [
+      { key: 'portableZip', pattern: /^FileRecoveryTool-.+-win-x64-portable\.zip$/i },
+      { key: 'sums', pattern: /^SHA256SUMS\.txt$/i, bytes: true },
     ],
   },
 ];
@@ -203,7 +227,7 @@ function buildFacts(products, repos) {
     const all = repos[p.repo];
     if (!Array.isArray(all)) fail('no release data for ' + p.repo);
     const published = all.filter(
-      (r) => r && !r.draft && !r.prerelease && typeof r.tag_name === 'string' && r.tag_name.length > 0,
+      (r) => r && !r.draft && (!r.prerelease || p.acceptPrerelease) && typeof r.tag_name === 'string' && r.tag_name.length > 0,
     );
     if (!published.length) fail(p.repo + ': no published (non-draft, non-prerelease) release');
     const rel = published[0];
@@ -639,85 +663,66 @@ function specRow(html, key) {
 }
 
 function syncSpecTable(html, facts) {
-  const byId = new Map(facts.map((f) => [f.product.id, f]));
+  // One product cell per entry in PRODUCTS (page order must match). Rows are
+  // regenerated from the release facts instead of being regex-patched per
+  // product, so adding a product only needs its column cells in the page.
+  const rewriteRow = (input, key, field, buildCell) => {
+    const { start, end } = specRow(input, key);
+    const row = input.slice(start, end);
+    const cells = [...row.matchAll(/<td class="p-4 hairline-l">([\s\S]*?)<\/td>/g)];
+    if (cells.length !== facts.length) {
+      fail('anchor: spec table row "' + key + '" has ' + cells.length + ' product cell(s), expected ' + facts.length);
+    }
+    state.checks.push({ product: 'shared', field });
+    let out = '';
+    let cursor = 0;
+    cells.forEach((m, i) => {
+      out += row.slice(cursor, m.index) + '<td class="p-4 hairline-l">' + buildCell(facts[i], m[1]) + '</td>';
+      cursor = m.index + m[0].length;
+    });
+    out += row.slice(cursor);
+    if (out !== row) state.changes.push({ product: 'shared', field, before: row, after: out });
+    return input.slice(0, start) + out + input.slice(end);
+  };
 
-  html = rewriteInBlock(
+  html = rewriteRow(html, '版本', 'spec.version', (f) => 'v' + f.version);
+  html = rewriteRow(html, '占用', 'spec.occupancy', (f) => fmtMiB(f.headline.size) + ' MB');
+  html = rewriteRow(
     html,
-    (h) => specRow(h, '版本'),
-    'spec table version row',
-    'spec.version',
-    'shared',
-    /(<td class="p-4 hairline-l">)v[0-9][^<]*(<\/td>\s*<td class="p-4 hairline-l">)v[0-9][^<]*(<\/td>\s*<td class="p-4 hairline-l">)v[0-9][^<]*(<\/td>)/g,
-    (g) =>
-      g[1] +
-      'v' +
-      byId.get('cdrivecleaner').version +
-      g[2] +
-      'v' +
-      byId.get('net-diagnostic').version +
-      g[3] +
-      'v' +
-      byId.get('windows-health-manager').version +
-      g[4],
-  );
-
-  html = rewriteInBlock(
-    html,
-    (h) => specRow(h, '占用'),
-    'spec table occupancy row',
-    'spec.occupancy',
-    'shared',
-    /(<td class="p-4 hairline-l">)[0-9.]+( MB<\/td>\s*<td class="p-4 hairline-l">)[0-9.]+( MB<\/td>\s*<td class="p-4 hairline-l">)[0-9.]+( MB<\/td>)/g,
-    (g) =>
-      g[1] +
-      fmtMiB(byId.get('cdrivecleaner').headline.size) +
-      g[2] +
-      fmtMiB(byId.get('net-diagnostic').headline.size) +
-      g[3] +
-      fmtMiB(byId.get('windows-health-manager').headline.size) +
-      g[4],
-  );
-
-  html = rewriteInBlock(
-    html,
-    (h) => specRow(h, '安装包'),
-    'spec table installer row',
+    '安装包',
     'spec.installer',
-    'shared',
-    /(<td class="p-4 hairline-l">)[^<]*(<br><span class="text-manual-ink\/50">)[0-9.]+( MiB<\/span><\/td>\s*<td class="p-4 hairline-l">)[^<]*(<br><span class="text-manual-ink\/50">)[0-9.]+( MiB<\/span><\/td>\s*<td class="p-4 hairline-l">)[^<]*(<br><span class="text-manual-ink\/50">)[0-9.]+( MiB<\/span><\/td>)/g,
-    (g) => {
-      const order = ['cdrivecleaner', 'net-diagnostic', 'windows-health-manager'];
-      let out = '';
-      out += g[1] + byId.get(order[0]).installer.name + g[2] + fmtMiB(byId.get(order[0]).installer.size) + g[3];
-      out += byId.get(order[1]).installer.name + g[4] + fmtMiB(byId.get(order[1]).installer.size) + g[5];
-      out += byId.get(order[2]).installer.name + g[6] + fmtMiB(byId.get(order[2]).installer.size) + g[7];
-      return out;
-    },
+    (f) => f.installer.name + '<br><span class="text-manual-ink/50">' + fmtMiB(f.installer.size) + ' MiB</span>',
   );
-
-  html = rewriteInBlock(
+  html = rewriteRow(
     html,
-    (h) => specRow(h, '下载'),
-    'spec table download row',
+    '下载',
     'spec.downloadHref',
-    'shared',
-    /(<td class="p-4 hairline-l"><a class="text-primary hover:underline" href=")([^"]*)("[^>]*>[^<]*<\/a><\/td>\s*<td class="p-4 hairline-l"><a class="text-primary hover:underline" href=")([^"]*)("[^>]*>[^<]*<\/a><\/td>\s*<td class="p-4 hairline-l"><a class="text-primary hover:underline" href=")([^"]*)("[^>]*>[^<]*<\/a><\/td>)/g,
-    (g) => {
-      const urls = [g[2], g[4], g[6]];
-      const used = new Set();
-      const next = urls.map((oldUrl) => {
-        const repo = repoFromUrl(oldUrl);
-        if (!repo) fail('spec download row: cannot identify repo in URL ' + oldUrl);
-        const p = productByRepo(PRODUCTS, repo);
-        if (used.has(p.id)) fail('spec download row: product ' + p.id + ' appears twice');
-        used.add(p.id);
-        return byId.get(p.id).installerUrl;
-      });
-      if (used.size !== 3) fail('spec download row: expected 3 distinct product links, found ' + used.size);
-      return g[1] + next[0] + g[3] + next[1] + g[5] + next[2] + g[7];
-    },
+    (f) =>
+      '<a class="text-primary hover:underline" href="' + f.installerUrl + '" target="_blank" rel="noopener noreferrer">下载安装包 ↗</a>',
   );
+  return html;
+}
 
+/* ----------------------- SHA-256 guide code samples ------------------- */
+// The "how to verify" section shows three copy-paste commands that embed the
+// CDriveCleaner installer filename. Without rewriting them here they would go
+// stale on the next release (the sync-test leftover guard catches exactly this).
+function syncShaGuide(html, facts) {
+  const cd = facts.find((f) => f.product.id === 'cdrivecleaner');
+  if (!cd) return html;
+  for (const id of ['sha-cmd-ps', 'sha-cmd-ps-eq', 'sha-cmd-cer']) {
+    const re = new RegExp('(<code id="' + id + '">)([\\s\\S]*?)(</code>)');
+    const m = re.exec(html);
+    if (!m) fail('anchor: sha guide code #' + id + ' not found');
+    const field = 'sha-guide.' + id;
+    state.checks.push({ product: 'shared', field });
+    const next = m[2].replace(/CDriveCleaner-Setup-[^\s\\"]+\.exe/g, () => cd.installer.name);
+    if (next !== m[2]) {
+      const after = m[1] + next + m[3];
+      state.changes.push({ product: 'shared', field, before: m[0], after });
+      html = html.slice(0, m.index) + after + html.slice(m.index + m[0].length);
+    }
+  }
   return html;
 }
 
@@ -885,6 +890,7 @@ async function main() {
     html = syncProduct(html, fact);
     html = syncExtras(html, fact);
   }
+  html = syncShaGuide(html, facts);
   html = syncShaLabels(html);
   html = syncSpecTable(html, facts);
   const enStale = scanLeftovers(html, facts, oldFacts);

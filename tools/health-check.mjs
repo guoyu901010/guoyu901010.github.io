@@ -209,6 +209,8 @@ const CHECKS = [
   productCheck('cdrivecleaner', '/cdrivecleaner/'),
   productCheck('net-diagnostic', '/net-diagnostic/'),
   productCheck('windows-health-manager', '/windows-health-manager/'),
+  productCheck('netops', '/netops/'),
+  productCheck('file-recovery', '/file-recovery/'),
   {
     id: 'og-card',
     title: '/assets/og/og-card.png 200 + image/*',

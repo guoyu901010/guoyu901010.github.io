@@ -167,7 +167,7 @@
   /* ---------- 5. 章节节奏（保留 hairline 分隔，压缩 py-16/py-24 留白） ---------- */
   main > section {
     padding: 0 !important;
-    margin: 0 0 6.5mm !important;
+    margin: 0 0 5mm !important;
     break-inside: auto;
   }
 
@@ -304,7 +304,7 @@
 
   /* ---------- 8. 02 / 产品家族：卡片单列 ---------- */
   .tool-card {
-    padding: 4mm !important;
+    padding: 3mm !important;
     border: 0.75pt solid #101214 !important;
     break-inside: avoid;
   }
@@ -313,8 +313,8 @@
     line-height: 1.15 !important;
   }
   .tool-card dl > div {
-    padding: 1.5mm 0 !important;
-    font-size: 8.5pt !important;
+    padding: 0.9mm 0 !important;
+    font-size: 8.2pt !important;
   }
   .tool-card .solid-box {
     padding: 2mm 3mm !important;
@@ -485,26 +485,26 @@
     min-width: 0 !important;
     table-layout: fixed !important;
     border-collapse: collapse !important;
-    font-size: 7.8pt !important;
+    font-size: 7.1pt !important;
   }
   .spec-table thead {
     display: table-header-group !important;
   }
   .spec-table th,
   .spec-table td {
-    padding: 1.4mm 1.8mm !important;
+    padding: 0.9mm 1.2mm !important;
     vertical-align: top !important;
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
     white-space: normal !important;
   }
   .spec-table thead th {
-    font-size: 7.4pt !important;
+    font-size: 6.9pt !important;
     border-bottom: 0.75pt solid #101214 !important;
   }
   .spec-table tbody td {
-    font-size: 7.8pt !important;
-    line-height: 1.45 !important;
+    font-size: 7.1pt !important;
+    line-height: 1.4 !important;
     border-bottom: 0.35pt solid rgba(16, 18, 20, 0.3) !important;
   }
   .spec-table tbody tr:last-child td {

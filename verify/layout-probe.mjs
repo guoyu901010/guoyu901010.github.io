@@ -53,7 +53,7 @@ const mark = (label) => { if (DEBUG) console.error('[layout-probe +' + String(Da
 const EXPECTED = {
   sectionOrder: ['intro', 'family', 'benchmarks', 'specs', 'feedback', 'paper', 'faq'],
   navLinks: 8,
-  shareButtons: 11,
+  shareButtons: 13,
   faqDetails: 7,
   stageFramesMin: 1,
   /* NOTE: the page currently ships THREE .stat-value cells (3 / 0 / 1,409).
