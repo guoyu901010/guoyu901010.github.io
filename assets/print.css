@@ -4,7 +4,7 @@
    自包含：无 @import、无新增 HTML、无 JS 依赖；只覆盖现有 index.html 的 DOM。
    用法：<link rel="stylesheet" href="assets/print.css" media="print">
         （本文件整体包在 @media print 内，误用为 screen 样式也不会污染网页）
-   目标：白纸黑字、单列 A4 手册；保留 24px 网格的工业说明书气质；
+  目标：白纸黑字、A4 手册；保留 24px 网格的工业说明书气质；
         去掉纸色底纹 / 3D 展台 / 浮层 / 导航 / 深色页脚；分页处不切断卡片、
         图表与表格行；表格 thead 每页重复；外链不展开长 URL。
    ========================================================================== */
@@ -321,8 +321,14 @@
     line-height: 1.5 !important;
   }
 
-  /* ---------- 8. 02 / 产品家族：卡片单列 ---------- */
+  /* ---------- 8. 02 / 产品家族：卡片两列（六款工具 = 3 行） ---------- */
+  .tool-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3mm !important;
+  }
   .tool-card {
+    grid-column: auto !important;
     padding: 3mm !important;
     border: 0.75pt solid #101214 !important;
     break-inside: avoid;
@@ -394,12 +400,13 @@
     font-size: 8.5pt !important;
   }
   /* 屏幕上的实心黑按钮 → 打印用的描边链接 */
-  .dl-row > div:last-child > a:first-child {
+  #downloads .dl-row > div:last-child > a:first-child {
     background: transparent !important;
     color: #101214 !important;
     border: 0.75pt solid #101214 !important;
     padding: 1.2mm 2.5mm !important;
     font-size: 8.5pt !important;
+    text-decoration: none !important;
   }
   .dl-row > div:last-child > a:not(:first-child) {
     font-size: 8pt !important;
@@ -689,13 +696,13 @@
     letter-spacing: -0.01em !important;
     max-width: none !important;
   }
-  .faq-list {
+  #faq .faq-list {
     border: 0.75pt solid #101214 !important;
-    break-inside: auto;
+    break-inside: auto !important;
   }
-  .faq-item {
+  #faq .faq-item {
     border-bottom: 0.5pt solid rgba(16, 18, 20, 0.35) !important;
-    break-inside: avoid;
+    break-inside: auto !important;
   }
   .faq-item:last-child {
     border-bottom: 0 !important;

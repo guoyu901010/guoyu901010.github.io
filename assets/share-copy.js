@@ -28,7 +28,7 @@
   var COPIED = 'COPIED \u2713';
   var RESET_MS = 1600;
   var SECTIONS = ['intro', 'family', 'benchmarks', 'specs', 'feedback', 'paper', 'faq'];
-  var CARDS = ['product-cdrivecleaner', 'product-net-diagnostic', 'product-windows-health-manager', 'product-netops', 'product-file-recovery'];
+var CARDS = ['product-cdrivecleaner', 'product-net-diagnostic', 'product-windows-health-manager', 'product-netops', 'product-file-recovery', 'product-appdata-analyzer'];
   var DOWNLOADS = 'downloads';
   var timers = {};
   var toastTimer = 0;

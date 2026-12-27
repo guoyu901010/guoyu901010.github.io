@@ -211,6 +211,7 @@ const CHECKS = [
   productCheck('windows-health-manager', '/windows-health-manager/'),
   productCheck('netops', '/netops/'),
   productCheck('file-recovery', '/file-recovery/'),
+  productCheck('appdata-analyzer', '/appdata-analyzer/'),
   {
     id: 'og-card',
     title: '/assets/og/og-card.png 200 + image/*',

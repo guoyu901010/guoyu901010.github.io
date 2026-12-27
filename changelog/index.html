@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>变更日志 — WINTOOLS</title>
-<meta name="description" content="WINTOOLS 五条 Windows 工具产品线的完整发布历史，数据直接来自 GitHub Releases。">
+<meta name="description" content="WINTOOLS 6 条 Windows 工具产品线的完整发布历史，数据直接来自 GitHub Releases。">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{--paper:#F1EFE9;--ink:#101214;--dim:#5c646d;--faint:#8b929a;--orange:#D9480F;--hair:rgba(16,18,20,.18);--hair-soft:rgba(16,18,20,.09)}
@@ -176,9 +176,9 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <section class="hero">
 <div class="kicker"><span class="dot"></span>04.5 / 变更日志 · CHANGELOG</div>
 <h1>每一次发布，<br>都有据可查。</h1>
-<p class="lede">五条产品线、31 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
-<div class="stats"><span>5 条产品线</span><span>31 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.33.1 / v0.4.1 / v1.0.12</span><span>自动生成</span></div>
-<div class="jump"><a href="#cdrivecleaner">CDriveCleaner ↓</a><a href="#net-diagnostic">Net Diagnostic ↓</a><a href="#windows-health-manager">Windows Health Manager ↓</a><a href="#netops">NetOps ↓</a><a href="#file-recovery">FileRecoveryTool ↓</a></div>
+<p class="lede">6 条产品线、32 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
+<div class="stats"><span>6 条产品线</span><span>32 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.33.1 / v0.4.1 / v1.0.12 / v1.0.0</span><span>自动生成</span></div>
+<div class="jump"><a href="#cdrivecleaner">CDriveCleaner ↓</a><a href="#net-diagnostic">Net Diagnostic ↓</a><a href="#windows-health-manager">Windows Health Manager ↓</a><a href="#netops">NetOps ↓</a><a href="#file-recovery">FileRecoveryTool ↓</a><a href="#appdata-analyzer">AppData Analyzer ↓</a></div>
 </section>
 <section class="product" id="cdrivecleaner">
 <header class="prod-head">
@@ -442,7 +442,7 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.1.1</h3>
 <h5>修复</h5>
 <ul>
-<li>CI 上 UDP 回环测试偶发失败：Windows runner 的 Hyper-V 保留端口段会让 `port=0` 分配的 5 个临时端口全部绑不上 UDP（os error 10013）。临时端口重试上限提到 20 次。</li>
+<li>CI 上 UDP 回环测试偶发失败：Windows runner 的 Hyper-V 保留端口段会让 <code>port=0</code> 分配的 5 个临时端口全部绑不上 UDP（os error 10013）。临时端口重试上限提到 20 次。</li>
 </ul></div></details>
 <div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.1" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
 </article>
@@ -457,7 +457,7 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.1.0</h3>
 <h5>工程</h5>
 <ul>
-<li>hickory-resolver / hickory-proto 0.24.4 -&gt; 0.25.2：错误分类迁移到新的 `ProtoErrorKind::NoRecordsFound` 形状（NXDOMAIN/SERVFAIL 语义不变），hosts 文件关闭方式改用 `ResolveHosts::Never`。实测解析 17ms 正常。</li>
+<li>hickory-resolver / hickory-proto 0.24.4 -&gt; 0.25.2：错误分类迁移到新的 <code>ProtoErrorKind::NoRecordsFound</code> 形状（NXDOMAIN/SERVFAIL 语义不变），hosts 文件关闭方式改用 <code>ResolveHosts::Never</code>。实测解析 17ms 正常。</li>
 </ul></div></details>
 <div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
 </article>
@@ -487,7 +487,7 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v1.0.0</h3>
 <h5>文档</h5>
 <ul>
-<li>新增 \`docs/USER-GUIDE.md\`（使用手册）与 \`docs/INDEX.md\`（文档索引）。</li>
+<li>新增 \<code>docs/USER-GUIDE.md\</code>（使用手册）与 \<code>docs/INDEX.md\</code>（文档索引）。</li>
 <li>README 增加文档入口。</li>
 </ul>
 <h5>说明</h5>
@@ -509,7 +509,7 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <h5>新增</h5>
 <ul>
 <li>「巡检」页：图形界面启动/停止巡检，实时显示后台输出；异常轮次自动保存报告与诊断包。</li>
-<li>文档 \`docs/PATROL.md\`：界面与命令行用法、判读方式。</li>
+<li>文档 \<code>docs/PATROL.md\</code>：界面与命令行用法、判读方式。</li>
 </ul></div></details>
 <div class="rel-links"><a href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v0.14.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
 </article>
@@ -524,7 +524,7 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>Net Diagnostic v0.13.0</h3>
 <h5>新增</h5>
 <ul>
-<li>巡检模式：`net-diagnostic.exe --watch --interval 5m --cycles 48 --out D:\\diag`，定时跑完整诊断，只保存异常轮次的报告与诊断包，结束输出汇总。</li>
+<li>巡检模式：<code>net-diagnostic.exe --watch --interval 5m --cycles 48 --out D:\\diag</code>，定时跑完整诊断，只保存异常轮次的报告与诊断包，结束输出汇总。</li>
 <li>测速端点支持清华 TUNA / 中科大 USTC 一键预设。</li>
 <li>测速首段遇到 403/429/5xx 时自动等待 800ms 重试一次。</li>
 </ul></div></details>
@@ -653,13 +653,13 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 </div>
 <div class="assets"><a class="chip" href="https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-Setup.exe" rel="noopener noreferrer">NetOps-Setup.exe <span>29.1 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-v0.4.1-win64.zip" rel="noopener noreferrer">NetOps-v0.4.1-win64.zip <span>32.7 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>175 B</span></a></div>
 <details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>NetOps v0.4.1 — first real-device integration release (RGOS 11.4)</h3>
-<p>Windows binaries are signed with the project's self-signed development certificate (`CN=NetOps Local Code Signing`, internal evaluation — <strong>not publicly trusted</strong>). This is a pre-release.</p>
+<p>Windows binaries are signed with the project's self-signed development certificate (<code>CN=NetOps Local Code Signing</code>, internal evaluation — <strong>not publicly trusted</strong>). This is a pre-release.</p>
 <h4>Downloads</h4>
 <ul>
-<li>`NetOps-v0.4.1-win64.zip` — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), <strong>34,249,239 bytes</strong></li>
-<li>`NetOps-Setup.exe` — per-user Inno Setup installer (Windows 10/11 x64), <strong>30,548,040 bytes</strong></li>
-<li>`SHA256SUMS.txt` — SHA-256 checksums</li>
-<li>`LICENSE` — MIT (© 2026 NetOps)</li>
+<li><code>NetOps-v0.4.1-win64.zip</code> — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), <strong>34,249,239 bytes</strong></li>
+<li><code>NetOps-Setup.exe</code> — per-user Inno Setup installer (Windows 10/11 x64), <strong>30,548,040 bytes</strong></li>
+<li><code>SHA256SUMS.txt</code> — SHA-256 checksums</li>
+<li><code>LICENSE</code> — MIT (© 2026 NetOps)</li>
 </ul>
 <h5>SHA-256</h5>
 <pre><code>9d7cb4c8265a63208e79037e1e6d96777b81641865593d7ac434b8ced6400c6a  NetOps-v0.4.1-win64.zip
@@ -668,34 +668,34 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <h5>Real-device RGOS 11.4 validation</h5>
 <ul>
 <li>First real-device round completed against a Ruijie <strong>S5750V2-48GT4XS-L</strong> running <strong>S5700V2L_RGOS 11.4(1)B73</strong> (read-only capture; test environment only).</li>
-<li>A real `show running-config` plus operational `show` output exposed six parser gaps, all fixed and covered by a sanitized synthetic fixture:</li>
-<li>compact `vlan range ...` VLAN database (now 20/20 VLANs match `show vlan`);</li>
-<li>implicit access ports (`switchport access vlan N` without `switchport mode access`; now 47 access + 5 trunk, 0 role mismatches);</li>
-<li>bare `switchport mode trunk` defaulting to allow-all (`allow_pass = [&quot;all&quot;]`), eliminating false trunk-mismatch alerts;</li>
-<li>full `version S5700V2L_RGOS 11.4(1)B73` string;</li>
-<li>RGOS two-value `show ip interface brief` format (0 → 16 rows);</li>
-<li>global `no spanning-tree` → `stp.mode=&quot;disabled&quot;` with overview/problem/diagnosis reporting.</li>
-<li>Live <strong>SNMP v2c</strong> collection, `probe_device`, `collect --device --snmp`, and `online-batch` all succeeded against the real switch. 52/52 physical-port up/down state and speed matched `show interfaces status`; interface error counters matched `show interfaces`. `dot1qPvid` is absent on this firmware, so `link_type`/`pvid` remain `None` with an explicit warning (never guessed).</li>
+<li>A real <code>show running-config</code> plus operational <code>show</code> output exposed six parser gaps, all fixed and covered by a sanitized synthetic fixture:</li>
+<li>compact <code>vlan range ...</code> VLAN database (now 20/20 VLANs match <code>show vlan</code>);</li>
+<li>implicit access ports (<code>switchport access vlan N</code> without <code>switchport mode access</code>; now 47 access + 5 trunk, 0 role mismatches);</li>
+<li>bare <code>switchport mode trunk</code> defaulting to allow-all (<code>allow_pass = [&quot;all&quot;]</code>), eliminating false trunk-mismatch alerts;</li>
+<li>full <code>version S5700V2L_RGOS 11.4(1)B73</code> string;</li>
+<li>RGOS two-value <code>show ip interface brief</code> format (0 → 16 rows);</li>
+<li>global <code>no spanning-tree</code> → <code>stp.mode=&quot;disabled&quot;</code> with overview/problem/diagnosis reporting.</li>
+<li>Live <strong>SNMP v2c</strong> collection, <code>probe_device</code>, <code>collect --device --snmp</code>, and <code>online-batch</code> all succeeded against the real switch. 52/52 physical-port up/down state and speed matched <code>show interfaces status</code>; interface error counters matched <code>show interfaces</code>. <code>dot1qPvid</code> is absent on this firmware, so <code>link_type</code>/<code>pvid</code> remain <code>None</code> with an explicit warning (never guessed).</li>
 </ul>
 <h5>Less noisy down-port diagnosis</h5>
 <ul>
-<li>New `split_down_ports`: PHY/Protocol-down <strong>Trunk or aggregate</strong> ports remain a high-confidence `设备端口 Down` / `ACT_PORT_RECOVER`; access/unknown-role down ports and the firmware-unclassified RGOS SNMP ports are reported as a `note` (`非关键端口无链路`, likely idle access ports) instead of a high-confidence fault. Admin-down logical interfaces stay excluded.</li>
-<li>On the test switch this changed `online-batch` from `设备端口 Down` (high, 25 ports incl. Mgmt0) to `接口错包/丢包` (medium, `Gi0/29` in_errors=17 / out_discards=12654 — both verified against the device) plus the 25-port informational note.</li>
+<li>New <code>split_down_ports</code>: PHY/Protocol-down <strong>Trunk or aggregate</strong> ports remain a high-confidence <code>设备端口 Down</code> / <code>ACT_PORT_RECOVER</code>; access/unknown-role down ports and the firmware-unclassified RGOS SNMP ports are reported as a <code>note</code> (<code>非关键端口无链路</code>, likely idle access ports) instead of a high-confidence fault. Admin-down logical interfaces stay excluded.</li>
+<li>On the test switch this changed <code>online-batch</code> from <code>设备端口 Down</code> (high, 25 ports incl. Mgmt0) to <code>接口错包/丢包</code> (medium, <code>Gi0/29</code> in_errors=17 / out_discards=12654 — both verified against the device) plus the 25-port informational note.</li>
 </ul>
 <h5>Verification</h5>
 <ul>
-<li><strong>1257 tests / 48 files</strong> pass; local CI (`scripts/ci.ps1`) passes: compile, ruff, mypy, JSON assets, line+branch coverage <strong>83.72% / 78.78%</strong> (combined 82.40%), CLI help, doctor, SBOM.</li>
-<li>Hosted main CI run <strong>51236935097</strong> — success; tag `v0.4.1` CI run <strong>51237897460</strong> — see Actions.</li>
-<li>Extracted-zip selftest <strong>8/8</strong>; `NetOpsCLI.exe --version` → `netops 0.4.1`; FileVersion <strong>0.4.1.0</strong>; all three exes Authenticode status <strong>Valid</strong> (local dev cert).</li>
+<li><strong>1257 tests / 48 files</strong> pass; local CI (<code>scripts/ci.ps1</code>) passes: compile, ruff, mypy, JSON assets, line+branch coverage <strong>83.72% / 78.78%</strong> (combined 82.40%), CLI help, doctor, SBOM.</li>
+<li>Hosted main CI run <strong>51236935097</strong> — success; tag <code>v0.4.1</code> CI run <strong>51237897460</strong> — see Actions.</li>
+<li>Extracted-zip selftest <strong>8/8</strong>; <code>NetOpsCLI.exe --version</code> → <code>netops 0.4.1</code>; FileVersion <strong>0.4.1.0</strong>; all three exes Authenticode status <strong>Valid</strong> (local dev cert).</li>
 <li>Silent installer smoke passed: install → installed selftest 8/8 → uninstall rc=0 (only the test's own selftest JSON was left, then removed).</li>
-<li>Source GUI acceptance against the real SNMP inventory: &quot;设备清单…&quot; → &quot;测试连通性&quot; → SNMP success (11 ms) → &quot;在线采集全部设备&quot; → `在线采集：共 1 台，成功 1，失败 0，正常 0，异常 1`, diagnosis `接口错包/丢包` medium with the informational note. (GUI driven via real Tk widgets from source; CUA app-approval prompt timed out so no physical mouse-level input.)</li>
+<li>Source GUI acceptance against the real SNMP inventory: &quot;设备清单…&quot; → &quot;测试连通性&quot; → SNMP success (11 ms) → &quot;在线采集全部设备&quot; → <code>在线采集：共 1 台，成功 1，失败 0，正常 0，异常 1</code>, diagnosis <code>接口错包/丢包</code> medium with the informational note. (GUI driven via real Tk widgets from source; CUA app-approval prompt timed out so no physical mouse-level input.)</li>
 </ul>
 <h4>Known limitations (unchanged or new)</h4>
 <ul>
-<li>The legacy RGOS SSH server (old KEX, 768-bit RSA host key, password/enable login, interactive shell) is <strong>not compatible</strong> with NetOps' system-OpenSSH `BatchMode` + key transport. No SSH transport rewrite was attempted; use SNMP online collection plus offline config analysis for this device (or upgrade/harden the device separately).</li>
-<li>SNMP `dot1qPvid` is unavailable on this firmware: link roles remain unknown there (warning is emitted). SNMP also cannot see global `no spanning-tree`, and the collector's abbreviated `Gi/Te/Vl/Nu` names are not yet fully canonicalized.</li>
+<li>The legacy RGOS SSH server (old KEX, 768-bit RSA host key, password/enable login, interactive shell) is <strong>not compatible</strong> with NetOps' system-OpenSSH <code>BatchMode</code> + key transport. No SSH transport rewrite was attempted; use SNMP online collection plus offline config analysis for this device (or upgrade/harden the device separately).</li>
+<li>SNMP <code>dot1qPvid</code> is unavailable on this firmware: link roles remain unknown there (warning is emitted). SNMP also cannot see global <code>no spanning-tree</code>, and the collector's abbreviated <code>Gi/Te/Vl/Nu</code> names are not yet fully canonicalized.</li>
 <li>Down ports with no role metadata are now a note rather than a high-confidence fault; a disabled non-Trunk uplink that should be up can still be missed by the high-severity rule.</li>
-<li>SignPath / publicly trusted signing remains deferred; the build is self-signed. The old v0.4.0 dist was moved to `%TEMP%\netops-dist-0.4.0-backup` and old releases are preserved.</li>
+<li>SignPath / publicly trusted signing remains deferred; the build is self-signed. The old v0.4.0 dist was moved to <code>%TEMP%\netops-dist-0.4.0-backup</code> and old releases are preserved.</li>
 </ul></div></details>
 <div class="rel-links"><a href="https://github.com/guoyu901010/NetOps/releases/tag/v0.4.1" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
 </article>
@@ -710,10 +710,10 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>NetOps v0.4.0 — the final polish round before real-device integration. Windows binaries are signed with the project's self-signed development certificate (internal evaluation, not publicly trusted).</p>
 <h4>Downloads</h4>
 <ul>
-<li>`NetOps-v0.4.0-win64.zip` — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,246,198 bytes</li>
-<li>`NetOps-Setup.exe` — per-user Inno Setup installer (Windows 10/11 x64), 30,546,264 bytes</li>
-<li>`SHA256SUMS.txt` — SHA-256 checksums</li>
-<li>`LICENSE` — MIT (© 2026 NetOps)</li>
+<li><code>NetOps-v0.4.0-win64.zip</code> — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,246,198 bytes</li>
+<li><code>NetOps-Setup.exe</code> — per-user Inno Setup installer (Windows 10/11 x64), 30,546,264 bytes</li>
+<li><code>SHA256SUMS.txt</code> — SHA-256 checksums</li>
+<li><code>LICENSE</code> — MIT (© 2026 NetOps)</li>
 </ul>
 <h5>SHA-256</h5>
 <pre><code>017174c7b37de67577ff25d5e25b84faaa99c43ef4447c70d1eb405565d0ee42  NetOps-v0.4.0-win64.zip
@@ -721,46 +721,46 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <h4>Highlights since v0.3.0</h4>
 <h5>SNMP</h5>
 <ul>
-<li><strong>SNMPv3 DES-CBC privacy</strong> (RFC 3414): `snmp_v3_priv_protocol: des` / `des-cbc` (aliases normalised; 3DES is not a standard USM protocol and is rejected). DES pre-IV/salt/IV rules, boots||counter salt, 0..7-byte padding; DES key = first 16 bytes of the localized key. AuthPriv+DES is covered end-to-end for all auth protocols (MD5, SHA-1, SHA-2 family).</li>
-<li><strong>Q-BRIDGE link_type hints</strong>: new `dot1qVlanStaticUntaggedPorts` walk; conservative `interfaces[].link_type` — `access` only when egress == {PVID} and PVID is untagged, `trunk` only for multiple egress VLANs with tagged membership and untagged ⊆ {PVID}, else `null` with a warning when data is missing. (Access + voice VLAN may look like trunk in static tables — documented limitation.)</li>
+<li><strong>SNMPv3 DES-CBC privacy</strong> (RFC 3414): <code>snmp_v3_priv_protocol: des</code> / <code>des-cbc</code> (aliases normalised; 3DES is not a standard USM protocol and is rejected). DES pre-IV/salt/IV rules, boots||counter salt, 0..7-byte padding; DES key = first 16 bytes of the localized key. AuthPriv+DES is covered end-to-end for all auth protocols (MD5, SHA-1, SHA-2 family).</li>
+<li><strong>Q-BRIDGE link_type hints</strong>: new <code>dot1qVlanStaticUntaggedPorts</code> walk; conservative <code>interfaces[].link_type</code> — <code>access</code> only when egress == {PVID} and PVID is untagged, <code>trunk</code> only for multiple egress VLANs with tagged membership and untagged ⊆ {PVID}, else <code>null</code> with a warning when data is missing. (Access + voice VLAN may look like trunk in static tables — documented limitation.)</li>
 </ul>
 <h5>TLS / pcap</h5>
 <ul>
-<li><strong>Certificate metadata</strong> (always extracted when readable): `tls.certificates` (≤8, leaf first): `subject`, `issuer`, `not_before`, `not_after`, `serial`, `sha256`, `san`, `is_expired` (evaluated at capture time); `tls.certificate_count`, `tls.certificate_expired`. TLS 1.2 and 1.3 Certificate layouts, flow-level reassembly (coalesced records / split handshakes); malformed certs or missing `cryptography` degrade gracefully.</li>
-<li><strong>Optional TLS 1.2 decryption with a user-supplied SSLKEYLOGFILE</strong>: `analyze_pcap(..., tls_keylog=path)` and `analyze-pcap --tls-keylog PATH` / `run --tls-keylog PATH`. Adds `tls.decrypted_flows` (≤8), `tls.http_requests` (≤20: method/path/host), `tls.keylog_used`, `tls.keylog_note`. Only TLS 1.2 AES-GCM (SHA-256/384 PRF); TLS 1.3, ChaCha20-Poly1305, CBC, renegotiation are not supported. Without a keylog nothing is decrypted and no keylog fields appear.</li>
+<li><strong>Certificate metadata</strong> (always extracted when readable): <code>tls.certificates</code> (≤8, leaf first): <code>subject</code>, <code>issuer</code>, <code>not_before</code>, <code>not_after</code>, <code>serial</code>, <code>sha256</code>, <code>san</code>, <code>is_expired</code> (evaluated at capture time); <code>tls.certificate_count</code>, <code>tls.certificate_expired</code>. TLS 1.2 and 1.3 Certificate layouts, flow-level reassembly (coalesced records / split handshakes); malformed certs or missing <code>cryptography</code> degrade gracefully.</li>
+<li><strong>Optional TLS 1.2 decryption with a user-supplied SSLKEYLOGFILE</strong>: <code>analyze_pcap(..., tls_keylog=path)</code> and <code>analyze-pcap --tls-keylog PATH</code> / <code>run --tls-keylog PATH</code>. Adds <code>tls.decrypted_flows</code> (≤8), <code>tls.http_requests</code> (≤20: method/path/host), <code>tls.keylog_used</code>, <code>tls.keylog_note</code>. Only TLS 1.2 AES-GCM (SHA-256/384 PRF); TLS 1.3, ChaCha20-Poly1305, CBC, renegotiation are not supported. Without a keylog nothing is decrypted and no keylog fields appear.</li>
 </ul>
 <h5>Per-process connections / throughput</h5>
 <ul>
-<li>New `netops/netusage.py` (Windows IP Helper ctypes, no new dependencies): IPv4+IPv6 TCP connections via GetExtendedTcpTable, process names, system-wide in/out bytes via GetIfTable2 (filtering-driver interfaces excluded), and best-effort per-connection byte counters with a strict plausibility gate (unsupported/garbage values are discarded, never reported).</li>
-<li>New CLI: `netops netstat [--top N] [--watch SECONDS] [--count N] [--connections] [--json] [--out FILE]` — one-shot snapshot or sampled rates; `--watch` shows system-level throughput, plus per-process rates when eStats is supported. On this machine eStats is unavailable → connection counts + system throughput with an explicit notice. New read-only Web endpoint: `GET /api/netstat?top=10`.</li>
+<li>New <code>netops/netusage.py</code> (Windows IP Helper ctypes, no new dependencies): IPv4+IPv6 TCP connections via GetExtendedTcpTable, process names, system-wide in/out bytes via GetIfTable2 (filtering-driver interfaces excluded), and best-effort per-connection byte counters with a strict plausibility gate (unsupported/garbage values are discarded, never reported).</li>
+<li>New CLI: <code>netops netstat [--top N] [--watch SECONDS] [--count N] [--connections] [--json] [--out FILE]</code> — one-shot snapshot or sampled rates; <code>--watch</code> shows system-level throughput, plus per-process rates when eStats is supported. On this machine eStats is unavailable → connection counts + system throughput with an explicit notice. New read-only Web endpoint: <code>GET /api/netstat?top=10</code>.</li>
 </ul>
 <h5>Update / GUI</h5>
 <ul>
-<li><strong>`netops update --install [--silent]`</strong>: checks releases, downloads the `NetOps-Setup.exe` asset, verifies SHA-256 (asset digest or SHA256SUMS.txt), then launches the installer (`--silent` adds `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`). Never runs without `--install`; helpers `prepare_installer` / `launch_installer` / `install_update`.</li>
+<li><strong><code>netops update --install [--silent]</code></strong>: checks releases, downloads the <code>NetOps-Setup.exe</code> asset, verifies SHA-256 (asset digest or SHA256SUMS.txt), then launches the installer (<code>--silent</code> adds <code>/VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code>). Never runs without <code>--install</code>; helpers <code>prepare_installer</code> / <code>launch_installer</code> / <code>install_update</code>.</li>
 <li><strong>GUI check-update flow</strong>: 「检查更新…」 now offers 是 = download + verify + run installer, 否 = open Release page, 取消 = do nothing.</li>
-<li><strong>GUI inventory editor — SNMP advanced fields</strong>: `snmp_version` (2c/1/3), `snmp_timeout`, `snmp_retries`, `snmp_bulk_size`, `snmp_v3_user`, `snmp_v3_auth_protocol`, `snmp_v3_auth_password`, `snmp_v3_priv_protocol` (incl. des), `snmp_v3_priv_password`, `snmp_v3_context`; SNMP section/v3 fields enable dynamically; empty values are not written; v3 fields are dropped on downgrade; aliases (v3, snmpv3 protocol, hmac-sha256, des-cbc) normalised; validation before save.</li>
+<li><strong>GUI inventory editor — SNMP advanced fields</strong>: <code>snmp_version</code> (2c/1/3), <code>snmp_timeout</code>, <code>snmp_retries</code>, <code>snmp_bulk_size</code>, <code>snmp_v3_user</code>, <code>snmp_v3_auth_protocol</code>, <code>snmp_v3_auth_password</code>, <code>snmp_v3_priv_protocol</code> (incl. des), <code>snmp_v3_priv_password</code>, <code>snmp_v3_context</code>; SNMP section/v3 fields enable dynamically; empty values are not written; v3 fields are dropped on downgrade; aliases (v3, snmpv3 protocol, hmac-sha256, des-cbc) normalised; validation before save.</li>
 </ul>
 <h5>Engineering</h5>
 <ul>
-<li>`release.yml` workflow_dispatch validated on tag `v0.3.0` with `publish=false`: https://github.com/guoyu901010/NetOps/actions/runs/51062344192 — build job success, publish job skipped, no Release created.</li>
+<li><code>release.yml</code> workflow_dispatch validated on tag <code>v0.3.0</code> with <code>publish=false</code>: https://github.com/guoyu901010/NetOps/actions/runs/51062344192 — build job success, publish job skipped, no Release created.</li>
 <li>Tests 1104 → <strong>1253</strong> (48 files, +149); branch coverage 83.69% line / 78.74% branch (combined 82.37%); ruff/mypy clean; CycloneDX SBOM uploaded by CI.</li>
 </ul>
 <h4>Verification</h4>
 <ul>
-<li><strong>1253 tests / 48 files</strong> — local `Ran 1253 tests — OK`; hosted `Ran 1253 tests — OK (skipped=4)`. Local coverage: <strong>83.69% line / 78.74% branch (combined 82.37%)</strong> (14,142/16,898 lines, 4,822/6,124 branches; threshold 75).</li>
-<li>Hosted CI on `420f37f`: main https://github.com/guoyu901010/NetOps/actions/runs/51070608457 and tag `v0.4.0` https://github.com/guoyu901010/NetOps/actions/runs/51073512787 — both success (test + build/installer jobs; 22 installer/asset tests OK; SBOM uploaded).</li>
-<li>Packaged `NetOps.exe --selftest`: 8/8 checks; `NetOpsCLI.exe --version` → `netops 0.4.0`; CLI help includes `netstat`, `update --install`, `analyze-pcap --tls-keylog`; FileVersion 0.4.0.0; three exe Authenticode Valid on the build machine; zip 1411 entries.</li>
-<li>Installer silent smoke: `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS /DIR=&lt;temp&gt;` rc=0; installed selftest 8/8; `unins000.exe /VERYSILENT` rc=0, directory removed.</li>
+<li><strong>1253 tests / 48 files</strong> — local <code>Ran 1253 tests — OK</code>; hosted <code>Ran 1253 tests — OK (skipped=4)</code>. Local coverage: <strong>83.69% line / 78.74% branch (combined 82.37%)</strong> (14,142/16,898 lines, 4,822/6,124 branches; threshold 75).</li>
+<li>Hosted CI on <code>420f37f</code>: main https://github.com/guoyu901010/NetOps/actions/runs/51070608457 and tag <code>v0.4.0</code> https://github.com/guoyu901010/NetOps/actions/runs/51073512787 — both success (test + build/installer jobs; 22 installer/asset tests OK; SBOM uploaded).</li>
+<li>Packaged <code>NetOps.exe --selftest</code>: 8/8 checks; <code>NetOpsCLI.exe --version</code> → <code>netops 0.4.0</code>; CLI help includes <code>netstat</code>, <code>update --install</code>, <code>analyze-pcap --tls-keylog</code>; FileVersion 0.4.0.0; three exe Authenticode Valid on the build machine; zip 1411 entries.</li>
+<li>Installer silent smoke: <code>/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS /DIR=&lt;temp&gt;</code> rc=0; installed selftest 8/8; <code>unins000.exe /VERYSILENT</code> rc=0, directory removed.</li>
 </ul>
 <h4>Code signing (read before download)</h4>
-<p>These binaries are signed with the project's self-signed development certificate `CN=NetOps Local Code Signing` (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. README contains the &quot;Code signing policy&quot; section; for internal use run `dev-signing\install-dev-cert.ps1` from the zip.</p>
+<p>These binaries are signed with the project's self-signed development certificate <code>CN=NetOps Local Code Signing</code> (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. README contains the &quot;Code signing policy&quot; section; for internal use run <code>dev-signing\install-dev-cert.ps1</code> from the zip.</p>
 <h4>Notes / known limits</h4>
 <ul>
 <li>Real-device integration (live SSH/SNMP/SNMPv3/DES/Q-BRIDGE hardware) has NOT been done — all network paths are covered by mock / synthetic-agent tests.</li>
 <li>TLS decryption is opt-in and limited to TLS 1.2 AES-GCM with a user-supplied SSLKEYLOGFILE; no TLS 1.3 / ChaCha20 / CBC; certificate metadata is not validated (no chain signature / revocation / hostname checks).</li>
-<li>Per-process byte throughput depends on Windows `GetPerTcpConnectionEStats`; on this machine it returns implausible data, so it is rejected and only connection counts + system-level throughput are shown. On machines where it works, per-process rates appear automatically.</li>
+<li>Per-process byte throughput depends on Windows <code>GetPerTcpConnectionEStats</code>; on this machine it returns implausible data, so it is rejected and only connection counts + system-level throughput are shown. On machines where it works, per-process rates appear automatically.</li>
 <li>SNMPv3 DES is now supported; 3DES is not standard USM and is rejected. Q-BRIDGE link_type is a conservative static-table hint only (access + tagged voice VLAN may look like trunk).</li>
-<li>Updates are never automatic: `--install` (or clicking 是 in the GUI) downloads, verifies and launches the Setup; the installer result/UAC is up to the user. No silent self-update or self-replacement.</li>
+<li>Updates are never automatic: <code>--install</code> (or clicking 是 in the GUI) downloads, verifies and launches the Setup; the installer result/UAC is up to the user. No silent self-update or self-replacement.</li>
 <li>SignPath on hold (README Code signing policy ready); old v0.1.0–v0.3.0 releases kept; 1 Pillow advisory (build-time, no fix).</li>
 <li>Full changelog: https://github.com/guoyu901010/NetOps/blob/v0.4.0/CHANGELOG.md — diff: https://github.com/guoyu901010/NetOps/compare/v0.3.0...v0.4.0</li>
 </ul></div></details>
@@ -777,10 +777,10 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>NetOps v0.3.0 — the &quot;everything except real-device integration&quot; round, delivered in one batch. Windows binaries are signed with the project's self-signed development certificate (internal evaluation, not publicly trusted).</p>
 <h4>Downloads</h4>
 <ul>
-<li>`NetOps-v0.3.0-win64.zip` — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,108,422 bytes</li>
-<li>`NetOps-Setup.exe` — per-user Inno Setup installer (Windows 10/11 x64), 30,406,416 bytes</li>
-<li>`SHA256SUMS.txt` — SHA-256 checksums</li>
-<li>`LICENSE` — MIT (© 2026 NetOps)</li>
+<li><code>NetOps-v0.3.0-win64.zip</code> — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,108,422 bytes</li>
+<li><code>NetOps-Setup.exe</code> — per-user Inno Setup installer (Windows 10/11 x64), 30,406,416 bytes</li>
+<li><code>SHA256SUMS.txt</code> — SHA-256 checksums</li>
+<li><code>LICENSE</code> — MIT (© 2026 NetOps)</li>
 </ul>
 <h5>SHA-256</h5>
 <pre><code>b4297a8d9a1b67db5627cfc2677f963e37873f5e6282aade761d147b9080be1d  NetOps-v0.3.0-win64.zip
@@ -788,52 +788,52 @@ bff71593e856621e4b595253bd995aaafe83a63ddb999cab71e85e89e5d6cab0  NetOps-Setup.e
 <h4>Highlights since v0.2.1</h4>
 <h5>SNMP</h5>
 <ul>
-<li><strong>SNMPv3 / USM</strong>: noAuthNoPriv, authNoPriv and authPriv; HMAC-MD5 / SHA-1 / SHA-224/256/384/512; AES-CFB 128/192/256 (RFC 3826); engine discovery, time-window resync, msgID pairing, msgFlags checks, HMAC verification and REPORT / usmStats error mapping. Config keys: `snmp_v3_user` (falls back to `user`), `snmp_v3_auth_protocol`, `snmp_v3_auth_password`, `snmp_v3_priv_protocol`, `snmp_v3_priv_password`, `snmp_v3_context`. DES/3DES privacy is not implemented (clear error); MD5/SHA1/SHA224 + AES-192/256 use a documented non-standard key expansion — prefer SHA-256+ for interoperability.</li>
-<li><strong>11 SNMP override flags</strong> on `collect` and `online-batch`: `--snmp-version`, `--snmp-port`, `--snmp-timeout`, `--snmp-retries`, `--snmp-bulk-size`, `--snmp-v3-user`, `--snmp-v3-auth-protocol`, `--snmp-v3-auth-password`, `--snmp-v3-priv-protocol`, `--snmp-v3-priv-password`, `--snmp-v3-context`. Inventory entries with `snmp_version: &quot;3&quot;` or `protocol: &quot;snmpv3&quot;` route to SNMP without a community.</li>
+<li><strong>SNMPv3 / USM</strong>: noAuthNoPriv, authNoPriv and authPriv; HMAC-MD5 / SHA-1 / SHA-224/256/384/512; AES-CFB 128/192/256 (RFC 3826); engine discovery, time-window resync, msgID pairing, msgFlags checks, HMAC verification and REPORT / usmStats error mapping. Config keys: <code>snmp_v3_user</code> (falls back to <code>user</code>), <code>snmp_v3_auth_protocol</code>, <code>snmp_v3_auth_password</code>, <code>snmp_v3_priv_protocol</code>, <code>snmp_v3_priv_password</code>, <code>snmp_v3_context</code>. DES/3DES privacy is not implemented (clear error); MD5/SHA1/SHA224 + AES-192/256 use a documented non-standard key expansion — prefer SHA-256+ for interoperability.</li>
+<li><strong>11 SNMP override flags</strong> on <code>collect</code> and <code>online-batch</code>: <code>--snmp-version</code>, <code>--snmp-port</code>, <code>--snmp-timeout</code>, <code>--snmp-retries</code>, <code>--snmp-bulk-size</code>, <code>--snmp-v3-user</code>, <code>--snmp-v3-auth-protocol</code>, <code>--snmp-v3-auth-password</code>, <code>--snmp-v3-priv-protocol</code>, <code>--snmp-v3-priv-password</code>, <code>--snmp-v3-context</code>. Inventory entries with <code>snmp_version: &quot;3&quot;</code> or <code>protocol: &quot;snmpv3&quot;</code> route to SNMP without a community.</li>
 <li><strong>GETBULK resilience</strong>: on tooBig / other error-status / empty varbinds the walker halves max-repetitions, resumes from the last accepted row, then falls back to GETNEXT.</li>
-<li><strong>L2 semantics</strong>: BRIDGE-MIB / Q-BRIDGE-MIB enrichment (`interfaces[].pvid`, `allow_pass`, `stp`; top-level `vlans`, `vlan_details`, `stp.disabled_ports`), best-effort; L2 failures are warnings only.</li>
-<li><strong>Partial column failures</strong> are now warnings (`snmp[&quot;warnings&quot;]`, top-level `warnings`) instead of errors and no longer downgrade a healthy device; only a total lack of interface data produces errors.</li>
+<li><strong>L2 semantics</strong>: BRIDGE-MIB / Q-BRIDGE-MIB enrichment (<code>interfaces[].pvid</code>, <code>allow_pass</code>, <code>stp</code>; top-level <code>vlans</code>, <code>vlan_details</code>, <code>stp.disabled_ports</code>), best-effort; L2 failures are warnings only.</li>
+<li><strong>Partial column failures</strong> are now warnings (<code>snmp[&quot;warnings&quot;]</code>, top-level <code>warnings</code>) instead of errors and no longer downgrade a healthy device; only a total lack of interface data produces errors.</li>
 <li><strong>IPv6 host names</strong> resolve via getaddrinfo (AAAA preferred, A fallback).</li>
 </ul>
 <h5>GUI</h5>
 <ul>
 <li><strong>Inventory editor</strong> (&quot;设备清单…&quot; on the device page): add/edit/delete/select devices, vendor/protocol drop-downs, key file browser, masked community, port validation, unknown-field preservation, corrupt-JSON protection.</li>
-<li><strong>Connectivity probe</strong>: one lightweight SSH login check or one read-only SNMP sysDescr.0 GET (v1/v2c/v3) per device; nothing is written. Backed by `netops/collect/probe.py::probe_device()`.</li>
-<li><strong>Per-device timeout</strong>: new &quot;单设备超时（秒）&quot; input; CLI `online-batch --device-timeout SECONDS` (alias `--per-device-timeout`). Each device has its own wall-clock budget from submission, independent of whole-batch `--hard-timeout`; timeout items get `timed_out=true`, `timeout_scope=&quot;per_device&quot;` and `DeviceTimeoutError`; results add `per_device_timeout_s`, `per_device_timed_out`, `hard_timed_out`; GUI row label 单设备超时.</li>
-<li><strong>`collect --device-index N` / `--device-name NAME`</strong> select an inventory device (1-based index or exact name/host); works with `--snmp`.</li>
+<li><strong>Connectivity probe</strong>: one lightweight SSH login check or one read-only SNMP sysDescr.0 GET (v1/v2c/v3) per device; nothing is written. Backed by <code>netops/collect/probe.py::probe_device()</code>.</li>
+<li><strong>Per-device timeout</strong>: new &quot;单设备超时（秒）&quot; input; CLI <code>online-batch --device-timeout SECONDS</code> (alias <code>--per-device-timeout</code>). Each device has its own wall-clock budget from submission, independent of whole-batch <code>--hard-timeout</code>; timeout items get <code>timed_out=true</code>, <code>timeout_scope=&quot;per_device&quot;</code> and <code>DeviceTimeoutError</code>; results add <code>per_device_timeout_s</code>, <code>per_device_timed_out</code>, <code>hard_timed_out</code>; GUI row label 单设备超时.</li>
+<li><strong><code>collect --device-index N</code> / <code>--device-name NAME</code></strong> select an inventory device (1-based index or exact name/host); works with <code>--snmp</code>.</li>
 <li>Settings page: <strong>软件更新 → 检查更新…</strong> button (checks GitHub Releases; can open the release page; never installs).</li>
 <li>pcap conversation detail now shows the <strong>frame list</strong> (first 100 frames) and <strong>TCP stream summary</strong>; the capture-page hint was updated.</li>
 </ul>
 <h5>pcap analysis</h5>
 <ul>
-<li><strong>Frame list</strong>: `conversations[].frames` with `frame`, `ts`, `size`, `src`, `dst`, `sport`, `dport`, `flags`, `payload_len`, `summary`; `frames_total`, `frames_truncated`; both scapy and raw engine paths.</li>
-<li><strong>TCP reassembly</strong> (`netops/pcap/streams.py`): `tcp_streams` top 20 by bytes (`endpoints`, `packets`, `segments`, `bytes`, `retransmissions`, `out_of_order`, `gaps`, `first_payload`, `http_request`); sequence-wrap aware; transport layer only (no app-layer body).</li>
-<li><strong>TLS handshake metadata</strong>: `tls.client_versions`, `tls.server_versions`, `tls.cipher_suites` in addition to SNI. <strong>No TLS decryption</strong> is provided or claimed (it needs session keys).</li>
-<li>Schema `pcap-evidence.v1` extended with optional fields (backward compatible).</li>
+<li><strong>Frame list</strong>: <code>conversations[].frames</code> with <code>frame</code>, <code>ts</code>, <code>size</code>, <code>src</code>, <code>dst</code>, <code>sport</code>, <code>dport</code>, <code>flags</code>, <code>payload_len</code>, <code>summary</code>; <code>frames_total</code>, <code>frames_truncated</code>; both scapy and raw engine paths.</li>
+<li><strong>TCP reassembly</strong> (<code>netops/pcap/streams.py</code>): <code>tcp_streams</code> top 20 by bytes (<code>endpoints</code>, <code>packets</code>, <code>segments</code>, <code>bytes</code>, <code>retransmissions</code>, <code>out_of_order</code>, <code>gaps</code>, <code>first_payload</code>, <code>http_request</code>); sequence-wrap aware; transport layer only (no app-layer body).</li>
+<li><strong>TLS handshake metadata</strong>: <code>tls.client_versions</code>, <code>tls.server_versions</code>, <code>tls.cipher_suites</code> in addition to SNI. <strong>No TLS decryption</strong> is provided or claimed (it needs session keys).</li>
+<li>Schema <code>pcap-evidence.v1</code> extended with optional fields (backward compatible).</li>
 </ul>
 <h5>Update, Web console, engineering</h5>
 <ul>
-<li>`netops update [--check] [--download DIR] [--json] [--timeout S]`: GitHub Releases version check; optional zip download with SHA-256 verification (asset digest or SHA256SUMS.txt), atomic write, basename-safe. Never executes an installer.</li>
-<li>`netops web [--host 127.0.0.1] [--port 8765] [--days 7]`: read-only local Web console (`/`, `/api/trend`, `/api/incidents`, `/healthz`); GET/HEAD only, HTML-escaped, no file serving, loopback by default.</li>
-<li>`ruff` (E9/F) and `mypy` (config/names/trend) gates; branch coverage enabled (fail_under 75, combined); CycloneDX 1.5 SBOM (`artifacts/sbom.cdx.json`, uploaded by CI); `requirements-dev.txt` now pins `cryptography==50.0.2` (SNMPv3 AES tests), `ruff==0.17.5`, `mypy==1.20.2`.</li>
+<li><code>netops update [--check] [--download DIR] [--json] [--timeout S]</code>: GitHub Releases version check; optional zip download with SHA-256 verification (asset digest or SHA256SUMS.txt), atomic write, basename-safe. Never executes an installer.</li>
+<li><code>netops web [--host 127.0.0.1] [--port 8765] [--days 7]</code>: read-only local Web console (<code>/</code>, <code>/api/trend</code>, <code>/api/incidents</code>, <code>/healthz</code>); GET/HEAD only, HTML-escaped, no file serving, loopback by default.</li>
+<li><code>ruff</code> (E9/F) and <code>mypy</code> (config/names/trend) gates; branch coverage enabled (fail_under 75, combined); CycloneDX 1.5 SBOM (<code>artifacts/sbom.cdx.json</code>, uploaded by CI); <code>requirements-dev.txt</code> now pins <code>cryptography==50.0.2</code> (SNMPv3 AES tests), <code>ruff==0.17.5</code>, <code>mypy==1.20.2</code>.</li>
 <li>README: new <strong>Code signing policy</strong> section (SignPath Foundation wording, maintainers/approvers, signing scope, privacy statement) — prepared ahead of a future SignPath application.</li>
 </ul>
 <h4>Verification</h4>
 <ul>
-<li><strong>1104 tests / 46 files</strong> — local `Ran 1104 tests — OK`; hosted `Ran 1104 tests — OK (skipped=4)`. Coverage <strong>82.84% line / 77.75% branch (combined 81.51%)</strong> locally; hosted report `TOTAL 15058 2590 5354 773 81%` (threshold 75%).</li>
-<li>`ruff check .` → All checks passed; `mypy` → Success: no issues found in 3 source files; SBOM CycloneDX 1.5 (23 components locally / ~10 in the dev-only CI environment).</li>
-<li>Hosted CI on `fbaf801`: main run https://github.com/guoyu901010/NetOps/actions/runs/51054945522 and tag `v0.3.0` run https://github.com/guoyu901010/NetOps/actions/runs/51055724493 — both success (tests, build + 22 installer/asset tests). Note: the first release commit `0c9f5d9` failed the hosted test job because CI test installs only requirements-dev and `cryptography` (needed by SNMPv3 AES) was only a build dependency; fixed by pinning it in requirements-dev (`ca28747`, `fbaf801`).</li>
-<li>Packaged `NetOps.exe --selftest` from the extracted zip: 8/8 checks; `NetOpsCLI.exe --version` → `netops 0.3.0`; CLI help includes `update` / `web`; zip 1411 entries; FileVersion 0.3.0.0; all three exe Authenticode Valid on the build machine.</li>
-<li>Installer silent smoke: `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS /DIR=&lt;temp&gt;` rc=0; installed files include `scripts\` + `SCHEDULING.md`; installed selftest 8/8; `unins000.exe /VERYSILENT` rc=0 and the target directory is removed.</li>
+<li><strong>1104 tests / 46 files</strong> — local <code>Ran 1104 tests — OK</code>; hosted <code>Ran 1104 tests — OK (skipped=4)</code>. Coverage <strong>82.84% line / 77.75% branch (combined 81.51%)</strong> locally; hosted report <code>TOTAL 15058 2590 5354 773 81%</code> (threshold 75%).</li>
+<li><code>ruff check .</code> → All checks passed; <code>mypy</code> → Success: no issues found in 3 source files; SBOM CycloneDX 1.5 (23 components locally / ~10 in the dev-only CI environment).</li>
+<li>Hosted CI on <code>fbaf801</code>: main run https://github.com/guoyu901010/NetOps/actions/runs/51054945522 and tag <code>v0.3.0</code> run https://github.com/guoyu901010/NetOps/actions/runs/51055724493 — both success (tests, build + 22 installer/asset tests). Note: the first release commit <code>0c9f5d9</code> failed the hosted test job because CI test installs only requirements-dev and <code>cryptography</code> (needed by SNMPv3 AES) was only a build dependency; fixed by pinning it in requirements-dev (<code>ca28747</code>, <code>fbaf801</code>).</li>
+<li>Packaged <code>NetOps.exe --selftest</code> from the extracted zip: 8/8 checks; <code>NetOpsCLI.exe --version</code> → <code>netops 0.3.0</code>; CLI help includes <code>update</code> / <code>web</code>; zip 1411 entries; FileVersion 0.3.0.0; all three exe Authenticode Valid on the build machine.</li>
+<li>Installer silent smoke: <code>/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /NOICONS /DIR=&lt;temp&gt;</code> rc=0; installed files include <code>scripts\</code> + <code>SCHEDULING.md</code>; installed selftest 8/8; <code>unins000.exe /VERYSILENT</code> rc=0 and the target directory is removed.</li>
 </ul>
 <h4>Code signing (read before download)</h4>
-<p>These binaries are signed with the project's self-signed development certificate `CN=NetOps Local Code Signing` (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. The README now contains the &quot;Code signing policy&quot; section; for internal use run `dev-signing\install-dev-cert.ps1` from the zip.</p>
+<p>These binaries are signed with the project's self-signed development certificate <code>CN=NetOps Local Code Signing</code> (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. The README now contains the &quot;Code signing policy&quot; section; for internal use run <code>dev-signing\install-dev-cert.ps1</code> from the zip.</p>
 <h4>Notes / known limits</h4>
 <ul>
 <li>Real-device integration (live SSH/SNMP/SNMPv3/Q-BRIDGE hardware) has NOT been done — all paths are covered by mock / synthetic-agent tests only.</li>
 <li>No TLS decryption (needs session keys); only plaintext TLS handshake metadata. TCP reassembly is transport-layer only. SNMPv3 DES/3DES not implemented. No per-process network throughput view. Auto-update only checks/downloads/verifies — it never installs or replaces files.</li>
 <li>GUI inventory editor exposes name/vendor/host/port/protocol/user/key/community/snmp_port; SNMP version/bulk/retries/timeout and v3 auth/priv settings are set in inventory/config JSON or via the new CLI flags.</li>
-<li>Behaviour change: SNMP partial column failures no longer appear in `errors` (they are warnings) and no longer downgrade diagnoses; include `warnings` handling in any automation that parsed `errors` strictly.</li>
+<li>Behaviour change: SNMP partial column failures no longer appear in <code>errors</code> (they are warnings) and no longer downgrade diagnoses; include <code>warnings</code> handling in any automation that parsed <code>errors</code> strictly.</li>
 <li>Config drift still reports single-sided interfaces (from v0.2.1) — partial baselines should list all expected interfaces.</li>
 <li>License: MIT (© 2026 NetOps); third-party notices included in the package. Live capture still requires Npcap (not bundled).</li>
 <li>Full changelog: https://github.com/guoyu901010/NetOps/blob/v0.3.0/CHANGELOG.md — diff: https://github.com/guoyu901010/NetOps/compare/v0.2.1...v0.3.0</li>
@@ -851,34 +851,34 @@ bff71593e856621e4b595253bd995aaafe83a63ddb999cab71e85e89e5d6cab0  NetOps-Setup.e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>NetOps v0.2.1 — follow-up pre-release: usability and accuracy round after v0.2.0. Windows binaries are signed with the project's self-signed development certificate (internal evaluation, not publicly trusted).</p>
 <h4>Downloads</h4>
 <ul>
-<li>`NetOps-v0.2.1-win64.zip` — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 33,803,605 bytes</li>
-<li>`NetOps-Setup.exe` — per-user Inno Setup installer (Windows 10/11 x64), 29,823,776 bytes</li>
-<li>`SHA256SUMS.txt` — SHA-256 checksums</li>
-<li>`LICENSE` — MIT (© 2026 NetOps)</li>
+<li><code>NetOps-v0.2.1-win64.zip</code> — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 33,803,605 bytes</li>
+<li><code>NetOps-Setup.exe</code> — per-user Inno Setup installer (Windows 10/11 x64), 29,823,776 bytes</li>
+<li><code>SHA256SUMS.txt</code> — SHA-256 checksums</li>
+<li><code>LICENSE</code> — MIT (© 2026 NetOps)</li>
 </ul>
 <h5>SHA-256</h5>
 <pre><code>1611bfb904ce7f96e2bb733be8ff9700d3ae85a9db17b2d98cd665bae426bd49  NetOps-v0.2.1-win64.zip
 2be7e6442f6e7cd164882e5af9a7aee60a7f50ecf94892a2217f48a11e576fb8  NetOps-Setup.exe</code></pre>
 <h4>Highlights since v0.2.0</h4>
 <ul>
-<li><strong>GUI pcap thresholds</strong>: the capture page now exposes DNS slow-query threshold (ms), TCP slow-connect threshold (ms) and the raw fast-path minimum size; values default to `config.pcap`, are validated and passed to `analyze_pcap` for offline analysis and live capture (current run only; not persisted).</li>
-<li><strong>GUI online-batch hard timeout</strong>: new &quot;整批硬超时（秒）&quot; input (blank or 0 = unlimited, decimals allowed) forwarded to `analyze_inventory(hard_timeout_s=...)`; cancelled / timed-out rows now show `已取消` / `硬超时` (warn colour) with an explanatory decision card instead of &quot;分析失败&quot;.</li>
-<li><strong>Config drift: single-sided interfaces</strong>: interfaces only in the running config or only in the baseline are now reported (`基线中不存在（仅现网配置）` / `现网中不存在（仅基线有）`) and included in `action_params[&quot;interfaces&quot;]`; single-sided differences alone trigger 配置漂移.</li>
-<li><strong>Trend options</strong>: history page lets you pick the trend window (7 / 14 / 30 / 90 days) and toggle &quot;不含复测&quot;; CLI: `netops trend --days N --exclude-retests`; `build_trend(..., exclude_retests=True)` skips `trigger=retest` records.</li>
-<li><strong>Unattended scheduled checks ship with the package</strong>: `scripts\netops_scheduled_check.ps1`, `scripts\register_netops_scheduled_task.ps1`, `scripts\unregister_netops_scheduled_task.ps1` and `SCHEDULING.md` are now included in the portable zip and installer (app dir `scripts\` + `SCHEDULING.md`); the check script auto-discovers the bundled `NetOpsCLI.exe`.</li>
-<li><strong>Pillow 13</strong>: build-only Pillow pin bumped 12.3.0 → 13.0.0, closing 43 of 44 Dependabot alerts (Pillow is not bundled in `dist/NetOps`; one newer Pillow advisory has no fixed release yet).</li>
-<li><strong>Code of Conduct</strong>: added `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), linked from README and CONTRIBUTING.</li>
+<li><strong>GUI pcap thresholds</strong>: the capture page now exposes DNS slow-query threshold (ms), TCP slow-connect threshold (ms) and the raw fast-path minimum size; values default to <code>config.pcap</code>, are validated and passed to <code>analyze_pcap</code> for offline analysis and live capture (current run only; not persisted).</li>
+<li><strong>GUI online-batch hard timeout</strong>: new &quot;整批硬超时（秒）&quot; input (blank or 0 = unlimited, decimals allowed) forwarded to <code>analyze_inventory(hard_timeout_s=...)</code>; cancelled / timed-out rows now show <code>已取消</code> / <code>硬超时</code> (warn colour) with an explanatory decision card instead of &quot;分析失败&quot;.</li>
+<li><strong>Config drift: single-sided interfaces</strong>: interfaces only in the running config or only in the baseline are now reported (<code>基线中不存在（仅现网配置）</code> / <code>现网中不存在（仅基线有）</code>) and included in <code>action_params[&quot;interfaces&quot;]</code>; single-sided differences alone trigger 配置漂移.</li>
+<li><strong>Trend options</strong>: history page lets you pick the trend window (7 / 14 / 30 / 90 days) and toggle &quot;不含复测&quot;; CLI: <code>netops trend --days N --exclude-retests</code>; <code>build_trend(..., exclude_retests=True)</code> skips <code>trigger=retest</code> records.</li>
+<li><strong>Unattended scheduled checks ship with the package</strong>: <code>scripts\netops_scheduled_check.ps1</code>, <code>scripts\register_netops_scheduled_task.ps1</code>, <code>scripts\unregister_netops_scheduled_task.ps1</code> and <code>SCHEDULING.md</code> are now included in the portable zip and installer (app dir <code>scripts\</code> + <code>SCHEDULING.md</code>); the check script auto-discovers the bundled <code>NetOpsCLI.exe</code>.</li>
+<li><strong>Pillow 13</strong>: build-only Pillow pin bumped 12.3.0 → 13.0.0, closing 43 of 44 Dependabot alerts (Pillow is not bundled in <code>dist/NetOps</code>; one newer Pillow advisory has no fixed release yet).</li>
+<li><strong>Code of Conduct</strong>: added <code>CODE_OF_CONDUCT.md</code> (Contributor Covenant 2.1), linked from README and CONTRIBUTING.</li>
 </ul>
 <p>Full changelog: https://github.com/guoyu901010/NetOps/blob/v0.2.1/CHANGELOG.md</p>
 <p>Diff: https://github.com/guoyu901010/NetOps/compare/v0.2.0...v0.2.1</p>
 <h4>Verification</h4>
 <ul>
 <li>877 tests in 35 files: local OK (0 skipped); hosted OK (skipped=4 environment-dependent). Coverage 81.11% (11,871 stmts / 2,243 miss; threshold 75%).</li>
-<li>Hosted CI on the release commit `741e621`: main https://github.com/guoyu901010/NetOps/actions/runs/50960874628 and tag `v0.2.1` https://github.com/guoyu901010/NetOps/actions/runs/50961503554 — both jobs success on both runs (test job `Ran 877 tests — OK (skipped=4)`, `TOTAL 11871 2251 81%`).</li>
-<li>Packaged `NetOps.exe --selftest` from the extracted zip: 8/8 checks; `NetOpsCLI.exe --version`: `netops 0.2.1`; zip has 1411 entries including the 3 scheduled-check scripts and `SCHEDULING.md`; exe FileVersion 0.2.1.0; all three exe Authenticode Valid on the build machine.</li>
+<li>Hosted CI on the release commit <code>741e621</code>: main https://github.com/guoyu901010/NetOps/actions/runs/50960874628 and tag <code>v0.2.1</code> https://github.com/guoyu901010/NetOps/actions/runs/50961503554 — both jobs success on both runs (test job <code>Ran 877 tests — OK (skipped=4)</code>, <code>TOTAL 11871 2251 81%</code>).</li>
+<li>Packaged <code>NetOps.exe --selftest</code> from the extracted zip: 8/8 checks; <code>NetOpsCLI.exe --version</code>: <code>netops 0.2.1</code>; zip has 1411 entries including the 3 scheduled-check scripts and <code>SCHEDULING.md</code>; exe FileVersion 0.2.1.0; all three exe Authenticode Valid on the build machine.</li>
 </ul>
 <h4>Code signing (read before download)</h4>
-<p>These binaries are signed with the project's self-signed development certificate `CN=NetOps Local Code Signing` (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. For internal use run `dev-signing\install-dev-cert.ps1` from the zip; for public distribution build with a commercial/trusted certificate.</p>
+<p>These binaries are signed with the project's self-signed development certificate <code>CN=NetOps Local Code Signing</code> (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. For internal use run <code>dev-signing\install-dev-cert.ps1</code> from the zip; for public distribution build with a commercial/trusted certificate.</p>
 <h4>Requirements / notes</h4>
 <ul>
 <li>Windows 10/11 x64. Live packet capture needs Npcap installed separately (not bundled; https://npcap.com/#download). Offline pcap analysis, endpoint checks, config analysis and SSH/SNMP collection work without Npcap.</li>
@@ -899,35 +899,35 @@ bff71593e856621e4b595253bd995aaafe83a63ddb999cab71e85e89e5d6cab0  NetOps-Setup.e
 <details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>NetOps v0.2.0 — hardening, unattended runs, CI/release automation and open-source docs (MIT). Published as a pre-release; Windows binaries are signed with the project's self-signed development certificate (internal evaluation, not publicly trusted).</p>
 <h4>Downloads</h4>
 <ul>
-<li>`NetOps-v0.2.0-win64.zip` — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 33,766,844 bytes</li>
-<li>`NetOps-Setup.exe` — per-user Inno Setup installer (Windows 10/11 x64), 29,782,952 bytes</li>
-<li>`SHA256SUMS.txt` — SHA-256 checksums</li>
-<li>`LICENSE` — MIT (© 2026 NetOps)</li>
+<li><code>NetOps-v0.2.0-win64.zip</code> — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 33,766,844 bytes</li>
+<li><code>NetOps-Setup.exe</code> — per-user Inno Setup installer (Windows 10/11 x64), 29,782,952 bytes</li>
+<li><code>SHA256SUMS.txt</code> — SHA-256 checksums</li>
+<li><code>LICENSE</code> — MIT (© 2026 NetOps)</li>
 </ul>
 <h5>SHA-256</h5>
 <pre><code>569c4bd32020bee2c5d2018b4fe6aa9c7c0732297969c79c6db5e5ac24b4d155  NetOps-v0.2.0-win64.zip
 bc5ef2ebcd316e6104392bb4ec61c4cb28421fc5f71c8ce43b63d1f809ecd7b6  NetOps-Setup.exe</code></pre>
 <h4>Highlights (since v0.1.0)</h4>
 <ul>
-<li><strong>Security hardening</strong>: sample device config fully anonymized; diagnosis bundles / HTML reports / GUI exports / new evidence redact known secrets; SSH now uses a persistent `known_hosts` file with `accept-new` host-key checking (configurable).</li>
-<li><strong>SNMP</strong>: explicit community string (no default `public`), v2c GETBULK, IPv6 literal targets; SNMPv3 is not implemented and reports a clear unsupported-version error.</li>
-<li><strong>Online batch</strong>: whole-batch hard timeout (`--hard-timeout` / `--batch-timeout`), graceful Ctrl+C / GUI cancel, processed-item progress and concurrency 1..16.</li>
-<li><strong>Configurable pcap thresholds</strong>: `pcap.dns_slow_ms`, `pcap.tcp_slow_ms`, `pcap.raw_auto_min_bytes` via config, CLI or API.</li>
-<li><strong>Unattended scheduled checks</strong>: PowerShell check/register/unregister scripts plus `packaging/SCHEDULING.md` (not registered on the build machine).</li>
+<li><strong>Security hardening</strong>: sample device config fully anonymized; diagnosis bundles / HTML reports / GUI exports / new evidence redact known secrets; SSH now uses a persistent <code>known_hosts</code> file with <code>accept-new</code> host-key checking (configurable).</li>
+<li><strong>SNMP</strong>: explicit community string (no default <code>public</code>), v2c GETBULK, IPv6 literal targets; SNMPv3 is not implemented and reports a clear unsupported-version error.</li>
+<li><strong>Online batch</strong>: whole-batch hard timeout (<code>--hard-timeout</code> / <code>--batch-timeout</code>), graceful Ctrl+C / GUI cancel, processed-item progress and concurrency 1..16.</li>
+<li><strong>Configurable pcap thresholds</strong>: <code>pcap.dns_slow_ms</code>, <code>pcap.tcp_slow_ms</code>, <code>pcap.raw_auto_min_bytes</code> via config, CLI or API.</li>
+<li><strong>Unattended scheduled checks</strong>: PowerShell check/register/unregister scripts plus <code>packaging/SCHEDULING.md</code> (not registered on the build machine).</li>
 <li><strong>CI / release automation</strong>: test + build/installer jobs, manual release workflow, Node 24 actions; build scripts work on a clean runner.</li>
 <li><strong>Open-source docs / community</strong>: CHANGELOG, CONTRIBUTING, SECURITY, THIRD_PARTY_NOTICES, docs/ARCHITECTURE, issue/PR templates, Dependabot; packages ship LICENSE, notices and scapy's GPL-2.0 text.</li>
-<li><strong>License</strong>: MIT; copyright holder in `LICENSE` is now `NetOps` (GitHub repository owner unchanged).</li>
+<li><strong>License</strong>: MIT; copyright holder in <code>LICENSE</code> is now <code>NetOps</code> (GitHub repository owner unchanged).</li>
 </ul>
 <p>Full changelog: https://github.com/guoyu901010/NetOps/blob/v0.2.0/CHANGELOG.md</p>
 <p>Diff: https://github.com/guoyu901010/NetOps/compare/v0.1.0...v0.2.0</p>
 <h4>Verification</h4>
 <ul>
 <li>855 tests in 35 files: local OK (0 skipped); hosted OK (runner-dependent skips only). Coverage 80.49% (11,718 stmts / 2,286 miss; threshold 75%).</li>
-<li>Hosted CI on the release commit `fcc7979`: https://github.com/guoyu901010/NetOps/actions/runs/50940367195 (tag `v0.2.0`) and https://github.com/guoyu901010/NetOps/actions/runs/50939861762 (main) — both jobs success on both runs.</li>
-<li>Packaged `NetOps.exe --selftest` from the extracted zip: 8/8 checks; `NetOpsCLI.exe --version`: `netops 0.2.0`; zip has 1407 entries.</li>
+<li>Hosted CI on the release commit <code>fcc7979</code>: https://github.com/guoyu901010/NetOps/actions/runs/50940367195 (tag <code>v0.2.0</code>) and https://github.com/guoyu901010/NetOps/actions/runs/50939861762 (main) — both jobs success on both runs.</li>
+<li>Packaged <code>NetOps.exe --selftest</code> from the extracted zip: 8/8 checks; <code>NetOpsCLI.exe --version</code>: <code>netops 0.2.0</code>; zip has 1407 entries.</li>
 </ul>
 <h4>Code signing (read before download)</h4>
-<p>These v0.2.0 binaries are signed with the project's self-signed development certificate `CN=NetOps Local Code Signing` (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. For internal use, run `dev-signing\install-dev-cert.ps1` from the zip; for public distribution, build with a commercial/trusted certificate.</p>
+<p>These v0.2.0 binaries are signed with the project's self-signed development certificate <code>CN=NetOps Local Code Signing</code> (valid to 2028-12-21). On the build machine (where the certificate is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). It is <strong>not</strong> a publicly trusted signature. The SignPath Foundation application is on hold (not submitted) as of 2026-12-22. For internal use, run <code>dev-signing\install-dev-cert.ps1</code> from the zip; for public distribution, build with a commercial/trusted certificate.</p>
 <h4>Requirements / notes</h4>
 <ul>
 <li>Windows 10/11 x64. Live packet capture needs Npcap installed separately (not bundled; https://npcap.com/#download; redistribution requires Nmap OEM license). Offline pcap analysis, endpoint checks, config analysis and SSH/SNMP collection work without Npcap.</li>
@@ -948,19 +948,19 @@ bc5ef2ebcd316e6104392bb4ec61c4cb28421fc5f71c8ce43b63d1f809ecd7b6  NetOps-Setup.e
 <p>Windows desktop network diagnosis: endpoint checks, switch/router config analysis (Huawei VRP, H3C Comware, Cisco IOS/XE, Ruijie RGOS, ZTE, Juniper), online SSH/SNMP read-only collection, pcap deep analysis, compliance suggestions, retest/rollback closure and bundled diagnosis packages. Read-only by default; only 3 allow-listed local actions require explicit confirmation.</p>
 <h4>Downloads</h4>
 <ul>
-<li>`NetOps-v0.1.0-win64.zip` — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI)</li>
-<li>`NetOps-Setup.exe` — per-user Inno Setup installer (Windows 10/11 x64)</li>
-<li>`SHA256SUMS.txt` — checksums</li>
+<li><code>NetOps-v0.1.0-win64.zip</code> — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI)</li>
+<li><code>NetOps-Setup.exe</code> — per-user Inno Setup installer (Windows 10/11 x64)</li>
+<li><code>SHA256SUMS.txt</code> — checksums</li>
 </ul>
 <h4>Verification</h4>
 <ul>
 <li>714 tests in 33 files (CI: windows-latest + Python 3.13): Ran 714 tests — OK (skipped=4: no dist installer-artifact tests + no-Npcap hardware sniff)</li>
 <li>Coverage 79.70% (threshold 75%)</li>
 <li>Run: https://github.com/guoyu901010/NetOps/actions/runs/50766597047</li>
-<li>`NetOps.exe --selftest`: 8/8 checks; installer silent install/selftest/CLI/uninstall smoke passed</li>
+<li><code>NetOps.exe --selftest</code>: 8/8 checks; installer silent install/selftest/CLI/uninstall smoke passed</li>
 </ul>
 <h4>Code signing (read before download)</h4>
-<p>These v0.1.0 binaries were signed with the project's self-signed development certificate `CN=NetOps Local Code Signing`. On the build machine (where it is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). We are preparing a free open-source signing application with SignPath Foundation (see packaging/SIGNPATH.md); until then these builds are for internal evaluation. To trust locally, run dev-signing\install-dev-cert.ps1 from the zip (internal use only) or build from source and use your own trusted certificate.</p>
+<p>These v0.1.0 binaries were signed with the project's self-signed development certificate <code>CN=NetOps Local Code Signing</code>. On the build machine (where it is trusted) Authenticode status is Valid; on other machines Windows does not trust it by default (unknown publisher / SmartScreen may appear). We are preparing a free open-source signing application with SignPath Foundation (see packaging/SIGNPATH.md); until then these builds are for internal evaluation. To trust locally, run dev-signing\install-dev-cert.ps1 from the zip (internal use only) or build from source and use your own trusted certificate.</p>
 <h4>Requirements / notes</h4>
 <ul>
 <li>Windows 10/11 x64. Live packet capture needs Npcap installed separately (not bundled; https://npcap.com/#download; redistribution requires Nmap OEM license). Offline pcap analysis, endpoint checks, config analysis and SSH/SNMP collection work without Npcap.</li>
@@ -1000,6 +1000,65 @@ bc5ef2ebcd316e6104392bb4ec61c4cb28421fc5f71c8ce43b63d1f809ecd7b6  NetOps-Setup.e
 </ul>
 <p>安装包未做代码签名，SmartScreen 可能提示；可用 SHA256SUMS.txt 校验。</p></div></details>
 <div class="rel-links"><a href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.12" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article></div>
+</section>
+<section class="product" id="appdata-analyzer">
+<header class="prod-head">
+<div>
+<div class="role">空间分析 // APPDATA</div>
+<h2>AppData Analyzer <span class="zh">AppData 空间分析器</span></h2>
+</div>
+<div class="prod-meta">
+<span>1 次发布 / v1.0.0</span>
+<a href="https://github.com/guoyu901010/appdata-analyzer/releases" rel="noopener noreferrer">GitHub Releases ↗</a>
+</div>
+</header>
+<div class="releases"><article class="rel" id="appdata-analyzer-v1.0.0">
+<div class="rel-head">
+<span class="ver">v1.0.0</span>
+<span class="rel-name">AppData 空间分析器 1.0.0</span>
+<span class="latest">LATEST</span>
+<button type="button" class="copy-link" data-copy-id="appdata-analyzer-v1.0.0" data-copy-label="COPY LINK" aria-label="Copy link to appdata-analyzer-v1.0.0">COPY LINK</button>
+<time datetime="2026-12-07">2026-12-07</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe" rel="noopener noreferrer">AppDataAnalyzer.exe <span>35.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>86 B</span></a></div>
+<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h4>AppData 空间分析器 1.0.0</h4>
+<p>只读的 Windows 空间分析工具：扫描整个 <code>AppData</code>（或任意目录），按目录层级统计占用，快速找出&quot;空间大户&quot;。<strong>不删除、不修改任何被扫描的文件，不写注册表。</strong></p>
+<h5>主要功能</h5>
+<ul>
+<li>默认扫描整个 <code>AppData</code>（含 Local / Roaming / LocalLow），也可选任意目录，支持 <code>%LOCALAPPDATA%</code> 等环境变量</li>
+<li>后台线程扫描，界面不卡；已扫完的顶级目录逐步出现，随时可按 Esc 停止（保留部分结果）</li>
+<li>主树逐层下钻 + 右侧&quot;内部占用 Top N&quot;条形图；Top N 半数规则在主树 / 条形图 / &quot;文件类型&quot;页三处一致</li>
+<li>三个标签页：文件类型（按扩展名汇总）、大文件（可按类型筛选）、扫描日志（含无法访问清单）</li>
+<li>三种 CSV 导出：目录汇总 / 文件明细 / 文件类型统计（UTF-8 BOM，Excel 直接打开）</li>
+<li>跟随系统深色 / 浅色主题，运行中切换立即刷新</li>
+<li>可选：硬链接去重（阈值可调 1–1024 MB）、按磁盘占用统计（<code>GetCompressedFileSizeW</code>，实验性）</li>
+</ul>
+<h5>使用</h5>
+<p>1. 下载 <code>AppDataAnalyzer.exe</code>，放到任意<strong>可写</strong>目录（设置会写在 exe 同目录的 <code>settings.ini</code>）</p>
+<p>2. 双击运行 —— 启动后自动扫描整个 AppData</p>
+<p>3. 也可以走命令行（批处理模式，不弹对话框）：</p>
+<pre><code>AppDataAnalyzer.exe &quot;D:\some\dir&quot; --export dirs --export-path D:\out\结果.csv</code></pre>
+<h5>系统要求</h5>
+<p>Windows 10 或更高版本。<strong>无需安装 Python 或 PySide6</strong>（已打包）。</p>
+<h5>已知限制</h5>
+<ul>
+<li>统计的是<strong>逻辑大小</strong>（<code>st_size</code>）而不是磁盘实际占用；压缩 / 稀疏 / OneDrive 占位文件会显得偏大（可勾选&quot;按磁盘占用统计&quot;改善）</li>
+<li>目录链接（符号链接、联接点）一律不跟随、按 0 计，避免循环和重复统计</li>
+<li>硬链接去重默认只对 ≥ 1 MB 的文件生效</li>
+<li>无法访问的目录/文件会跳过并记录在&quot;扫描日志&quot;</li>
+<li>单文件版首次启动需要解包到 <code>%TEMP%</code>，冷启动约几秒</li>
+</ul>
+<h5>文件校验</h5>
+<pre><code>AppDataAnalyzer.exe
+SHA256 7ddc19f1f2557d5002bc21ce2fddff604810ee602487734bcf6d02a776f2d25d</code></pre>
+<h5>构建与验证</h5>
+<ul>
+<li>PyInstaller 6.22.3，<code>--onefile --windowed</code>，含图标与版本信息（1.0.0.0）</li>
+<li>仓库内五个离线验证脚本全部通过：扫描引擎 18 项、界面 59 项、入口 10 项、新功能 23 项、深浅色 10 项</li>
+<li>源码与构建脚本见仓库：<code>appdata_analyzer/build_exe.bat</code></li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/appdata-analyzer/releases/tag/v1.0.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
 </article></div>
 </section>
 <footer class="foot"><span>本页由 tools/build-changelog.mjs 从 GitHub Releases 自动生成；版本以各仓库 Release 为准。</span><span><a href="/">← 返回首页</a></span></footer>

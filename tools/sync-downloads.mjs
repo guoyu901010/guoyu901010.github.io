@@ -63,6 +63,7 @@ const PRODUCTS = [
   { id: 'windows-health-manager', name: 'Windows Health Manager', repo: 'windows-health-manager-releases' },
   { id: 'netops', name: 'NetOps', repo: 'NetOps' },
   { id: 'file-recovery', name: 'FileRecoveryTool', repo: 'FileRecoveryTool-releases' },
+  { id: 'appdata-analyzer', name: 'AppData Analyzer', repo: 'appdata-analyzer' },
 ];
 
 class SyncError extends Error {}

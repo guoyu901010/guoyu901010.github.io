@@ -31,6 +31,7 @@ const REPOS = [
   { repo: 'windows-health-manager-releases', label: 'Windows Health Manager', installerRe: /^WindowsHealthManager-Setup-.*\.exe$/ },
   { repo: 'NetOps', label: 'NetOps', allowPrerelease: true, installerRe: /^NetOps-Setup\.exe$/ },
   { repo: 'FileRecoveryTool-releases', label: 'FileRecoveryTool', installerRe: /^FileRecoveryTool-.*-win-x64\.msi$/ },
+  { repo: 'appdata-analyzer', label: 'AppData Analyzer', installerRe: /^AppDataAnalyzer\.exe$/ },
 ];
 
 async function api(url) {

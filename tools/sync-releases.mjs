@@ -102,6 +102,17 @@ const PRODUCTS = [
       { key: 'sums', pattern: /^SHA256SUMS\.txt$/i, bytes: true },
     ],
   },
+  {
+    id: 'appdata-analyzer',
+    name: 'AppData Analyzer',
+    repo: 'appdata-analyzer',
+    downloadLabel: '下载程序',
+    installer: /^AppDataAnalyzer\.exe$/i,
+    headline: /^AppDataAnalyzer\.exe$/i,
+    extras: [
+      { key: 'sums', pattern: /^SHA256SUMS\.txt$/i, bytes: true },
+    ],
+  },
 ];
 
 class SyncError extends Error {}
@@ -467,8 +478,8 @@ function syncProduct(html, fact) {
     p.name + ' card download button',
     'card.downloadHref',
     p.id,
-    /(<a class="[^"]*solid-box[^"]*" href=")[^"]*("[^>]*>\s*<span>下载安装包 →<\/span>\s*<span class="text-\[10px\] opacity-70">)([A-Z]+ · )[0-9.]+( MB<\/span>)/g,
-    (g) => g[1] + instUrl + g[2] + g[3] + fmtCardMb(inst.size) + g[4],
+    /(<a class="[^"]*solid-box[^"]*" href=")[^"]*("[^>]*>\s*<span>)([^<]*?)(<\/span>\s*<span class="text-\[10px\] opacity-70">)([A-Z]+ · )[0-9.]+( MB<\/span>)/g,
+    (g) => g[1] + instUrl + g[2] + g[3] + g[4] + g[5] + fmtCardMb(inst.size) + g[6],
   );
   html = rewriteInBlock(
     html,
@@ -698,7 +709,7 @@ function syncSpecTable(html, facts) {
     '下载',
     'spec.downloadHref',
     (f) =>
-      '<a class="text-primary hover:underline" href="' + f.installerUrl + '" target="_blank" rel="noopener noreferrer">下载安装包 ↗</a>',
+    '<a class="text-primary hover:underline" href="' + f.installerUrl + '" target="_blank" rel="noopener noreferrer">' + (f.product.downloadLabel || '下载安装包') + ' ↗</a>',
   );
   return html;
 }
