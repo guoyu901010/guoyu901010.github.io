@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F1EFE9'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23101214' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D9480F'/%3E%3C/svg%3E"/>
 <title>WINTOOLS — Windows 系统工具套件 | CDriveCleaner · Net Diagnostic · Windows Health Manager · NetOps · FileRecoveryTool</title>
 <meta name="description" content="WINTOOLS：五款真实 Windows 系统工具 —— CDriveCleaner（C 盘空间回收）、Net Diagnostic（网络与链路诊断）、Windows Health Manager（系统健康管理）、NetOps（网络设备配置分析与只读诊断采集）、FileRecoveryTool（误删文件恢复）。零遥测，附 SHA-256 校验与 GitHub Releases 直链下载。"/>
-<meta name="theme-color" content="#F1EFE9"/>
+<meta name="theme-color" content="#F7F4EE"/>
 <link rel="canonical" href="https://guoyu901010.github.io/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="WINTOOLS"/>
@@ -40,6 +40,8 @@ try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentEle
 </script>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="assets/fonts/noto-serif-sc-700-subset.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="assets/fonts/newsreader-500-subset.woff2" as="font" type="font/woff2" crossorigin/>
 <link href="assets/fonts/fonts.css" rel="stylesheet"/>
 <link href="assets/print.css" media="print" rel="stylesheet"/>
 <style>
@@ -582,6 +584,326 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 .dl-count{display:block;margin-top:2px;letter-spacing:.12em;color:rgba(16,18,20,.55);}
 .dl-count span[data-dl-count]{color:rgba(16,18,20,.82);font-weight:500;}
 
+/* ============================================================
+   R7 · EDITORIAL INSTRUMENT
+   Quiet paper, serif headlines, generous air, products as artifacts.
+   Screen-only: print.css keeps control of the A4 manual layout.
+   ============================================================ */
+@media screen{
+  :root{
+    --paper:#F7F4EE;
+    --paper-hi:#FDFBF7;
+    --paper-lo:#EBE5D9;
+    --ink:#171512;
+    --orange:#C9450E;
+    --bone:#EFE9DF;
+    --line:rgba(23,21,18,.19);
+    --line-soft:rgba(23,21,18,.1);
+    --mute:rgba(23,21,18,.68);
+    --mute-2:rgba(23,21,18,.6);
+    --serif:'Noto Serif SC','Noto Serif SC Extra','Songti SC','STSong','SimSun',serif;
+    --sans:'IBM Plex Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --num:'Newsreader','Noto Serif SC',Georgia,serif;
+    --display:var(--serif);
+    --ease:cubic-bezier(.16,.84,.32,1);
+  }
+  html{background:var(--paper);}
+  body{background-color:var(--paper);background-image:none;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;}
+  ::selection{background:var(--orange);color:#fff;}
+  .text-primary{color:var(--orange)!important;}
+  .skip-link{background:var(--ink);color:var(--paper-hi);}
+  #read-progress{background:var(--orange);}
+
+  /* ---- masthead ---- */
+  header > div,main,.site-footer-inner{max-width:1280px!important;}
+  header > div{height:72px!important;padding-left:clamp(22px,4vw,48px)!important;padding-right:clamp(22px,4vw,48px)!important;}
+  header{background:rgba(247,244,238,.9)!important;border-color:var(--line-soft)!important;backdrop-filter:saturate(1.15) blur(18px);-webkit-backdrop-filter:saturate(1.15) blur(18px);}
+  .brand-lockup{display:inline-flex;align-items:center;gap:11px;text-decoration:none;}
+  .brand-word{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1;letter-spacing:-.045em;color:var(--ink);}
+  .brand-dot{display:inline-block!important;width:6px!important;height:6px!important;margin-left:-3px;background:var(--orange);}
+  .brand-tag{font-family:var(--mono);font-size:9.5px;line-height:1.5;letter-spacing:.16em;color:var(--mute-2);margin-left:4px;white-space:nowrap;}
+  header nav{gap:clamp(16px,1.65vw,26px)!important;font-size:13px!important;}
+  header nav a.nav-link{font-family:var(--sans);font-size:13px;letter-spacing:.01em;color:var(--mute);padding:5px 0;transition:color .2s var(--ease);}
+  header nav a.nav-link:hover{color:var(--ink);}
+  header nav a.nav-link.is-active{color:var(--orange);}
+  #lang-toggle{background:var(--ink);color:var(--paper-hi);border:1px solid var(--ink);border-radius:999px;padding:8px 14px;min-height:36px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.04em;gap:7px;}
+  #lang-toggle:hover{background:var(--orange)!important;border-color:var(--orange)!important;color:#fff!important;}
+  .index-btn{border-radius:999px;padding:8px 12px!important;font-family:var(--mono);letter-spacing:.12em!important;}
+
+  /* ---- hero: editorial copy left, platter as gallery object right ---- */
+  .hero{padding-top:clamp(28px,3.4vw,50px)!important;padding-bottom:clamp(36px,4vw,58px)!important;border-color:var(--line-soft);}
+  .hero > .grid{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;column-gap:clamp(32px,4vw,64px)!important;row-gap:0!important;align-items:start!important;}
+  .hero > .grid > div:first-child{display:contents!important;}
+  .hero > .grid > div:first-child > div:first-child{grid-column:1;grid-row:1;min-width:0;}
+  .hero > .grid > div:nth-child(2){grid-column:2;grid-row:1;min-width:0;}
+  .hero-kicker{font-family:var(--mono)!important;font-size:10.5px!important;line-height:1.6!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--mute)!important;gap:10px!important;margin-bottom:26px!important;}
+  .hero-kicker > span:first-child{width:6px!important;height:6px!important;background:var(--orange)!important;}
+  .hero-title{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(54px,12vw,100px)!important;line-height:1.04!important;letter-spacing:-.035em!important;color:var(--ink)!important;margin:0;text-wrap:balance;}
+  .hero-deck{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.15vw,31px);line-height:1.45;letter-spacing:-.01em;color:var(--ink);margin:24px 0 0;max-width:19em;text-wrap:balance;}
+  .hero-lead{font-family:var(--sans);font-size:clamp(15.5px,1.25vw,18px);line-height:1.9;letter-spacing:0;color:rgba(23,21,18,.8);max-width:35em;margin-top:20px!important;}
+  .hero-actions{margin-top:32px!important;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:14px 21px;border:1px solid var(--ink);border-radius:2px;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1;letter-spacing:.02em;transition:background-color .24s var(--ease),color .24s var(--ease),border-color .24s var(--ease),transform .24s var(--ease);}
+  .btn-solid{background:var(--ink);color:var(--paper-hi);}
+  .btn-solid:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-1px);}
+  .btn-line{background:transparent;color:var(--ink);}
+  .btn-line:hover{background:var(--ink);color:var(--paper-hi);transform:translateY(-1px);}
+  .hero > .mt-10{display:none!important;}
+  .hero > .grid > div:first-child > .hero-index{grid-column:1/-1;grid-row:2;max-width:none!important;margin-top:clamp(42px,5vw,70px);}
+  .hero > .grid > div:first-child > div:last-child{grid-column:1/-1;grid-row:3;max-width:none!important;margin-top:18px;padding-top:0!important;border-top:0!important;}
+  .hero-footnote{font-family:var(--sans);font-size:12.5px;line-height:1.8;letter-spacing:0;color:var(--mute);margin:0;}
+  .stage-frame{border:0!important;background:transparent!important;}
+  .stage-cap{border-bottom:0!important;padding:0 4px 12px!important;font-family:var(--mono);font-size:9.5px!important;letter-spacing:.15em!important;color:var(--mute-2)!important;}
+  .hero .stage-frame .stage-wrap{height:clamp(330px,32vw,450px)!important;border:1px solid var(--line-soft)!important;border-radius:24px;background:radial-gradient(115% 95% at 50% 30%,#fffdf9 0%,#f1eadf 55%,#e3dacd 100%);box-shadow:0 36px 80px -56px rgba(23,21,18,.45);}
+  .stage-reticle,.stage-dim,.stage-hud-tr,.stage-hud-br{display:none!important;}
+  .stage-scan{opacity:.2!important;}
+  .stage-hud{font-size:9px!important;letter-spacing:.13em!important;color:var(--mute-2)!important;}
+  .stage-hud-tl{top:16px!important;left:18px!important;}
+  .stage-hud-bl{bottom:16px!important;left:18px!important;line-height:1.9!important;}
+  .stage-dot{background:var(--orange)!important;}
+  .stage-foot{border-top:0!important;padding:14px 4px 0!important;justify-content:flex-end!important;}
+  .stage-foot > div:first-child{display:none!important;}
+  #play-btn{font-family:var(--sans)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.03em!important;padding:10px 16px!important;border:1px solid var(--ink)!important;border-radius:999px!important;background:var(--ink)!important;color:var(--paper-hi)!important;}
+  #play-btn:hover{background:var(--orange)!important;border-color:var(--orange)!important;color:#fff!important;}
+
+  /* ---- hero tool directory: like a magazine table of contents ---- */
+  .hero-index{margin-top:clamp(42px,5vw,70px);border-top:0!important;}
+  .hero-index-head{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.13em;text-transform:uppercase;color:var(--mute-2);}
+  .hero-index-row{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line-soft);font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);text-decoration:none;transition:color .2s var(--ease);}
+  .hero-index-row:hover{color:var(--orange);padding-left:0;}
+  .hero-index-row .hi-meta{font-family:var(--mono);font-weight:400;font-size:10.5px;line-height:1.6;letter-spacing:.01em;color:var(--mute-2);white-space:nowrap;}
+  .hero-index-row .hi-arrow{font-family:var(--mono);font-size:12px;color:var(--orange);justify-self:end;}
+  @media(min-width:960px){
+    .hero-index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+    .hero-index-head{grid-column:1/-1;}
+    .hero-index-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;position:relative;padding:19px 20px 17px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:clamp(17px,1.5vw,21px);}
+    .hero-index-row:nth-child(2){padding-left:0;}
+    .hero-index-row:nth-child(6){padding-right:0;border-right:0;}
+    .hero-index-row:hover{padding-left:20px;}
+    .hero-index-row:nth-child(2):hover{padding-left:0;}
+    .hero-index-row .hi-arrow{position:absolute;right:20px;top:21px;}
+    .hero-index-row:nth-child(2) .hi-arrow{right:18px;}
+    .hero-index-row:nth-child(6) .hi-arrow{right:0;}
+    .hero-index-row .hi-meta{font-size:10px;}
+  }
+  @media(min-width:960px) and (max-width:1199px){
+    .hero-index-row .hi-arrow{display:none!important;}
+  }
+
+  /* ---- section heads: small index label above a serif statement ---- */
+  main{padding-left:clamp(22px,4vw,48px)!important;padding-right:clamp(22px,4vw,48px)!important;}
+  main > section{padding-top:clamp(64px,7.2vw,108px)!important;padding-bottom:clamp(64px,7.2vw,108px)!important;border-color:var(--line-soft)!important;}
+  .sec-head{display:flex!important;flex-direction:column;align-items:flex-start;gap:16px!important;margin-bottom:clamp(30px,3.6vw,48px)!important;}
+  .sec-head > div{width:100%!important;max-width:none!important;}
+  .sec-rail{position:static!important;display:flex!important;align-items:center;gap:12px;width:100%;}
+  .sec-rail > div:first-child{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono)!important;font-size:10.5px!important;font-weight:500!important;line-height:1.6!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--orange)!important;}
+  .sec-rail > div:first-child::before{content:"";display:inline-block;width:22px;height:1px;background:var(--orange);}
+  .sec-rail > div:nth-child(2){display:none!important;}
+  main > section h2{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(32px,4vw,52px)!important;line-height:1.24!important;letter-spacing:-.022em!important;color:var(--ink)!important;max-width:22em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+  .sec-lead{font-family:var(--sans);font-size:clamp(15px,1.2vw,17px);line-height:1.9;letter-spacing:0;color:rgba(23,21,18,.76);max-width:40em;margin:20px 0 0;}
+  html.lang-en main > section h2{font-size:clamp(29px,3.25vw,43px)!important;line-height:1.16!important;max-width:24em;}
+  html.lang-en .sec-lead{max-width:46em;}
+
+  /* ---- overview numerals ---- */
+  #intro .sec-head h2{max-width:19em;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0!important;border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--line)!important;background:transparent!important;margin-top:clamp(34px,4vw,52px);}
+  .stat-cell{position:relative;padding:28px clamp(18px,2.6vw,34px) 26px!important;border-right:1px solid var(--line)!important;background:transparent!important;}
+  .stat-cell:first-child{padding-left:0!important;}
+  .stat-cell:last-child{border-right:0!important;padding-right:0!important;}
+  .stat-cell::before{display:none!important;}
+  .stat-value{display:block;font-family:var(--num)!important;font-weight:500!important;font-size:clamp(64px,6.4vw,96px)!important;line-height:.86!important;letter-spacing:-.035em!important;color:var(--ink)!important;margin-bottom:4px;}
+  .stat-label{display:block;margin-top:20px!important;font-family:var(--sans)!important;font-size:13px!important;font-weight:500!important;line-height:1.6!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--ink)!important;}
+  .stat-note{margin-top:6px!important;font-family:var(--sans)!important;font-size:12px!important;line-height:1.75!important;letter-spacing:0!important;color:var(--mute)!important;max-width:29em;}
+  @media(max-width:767px){
+    .stat-grid{grid-template-columns:1fr!important;}
+    .stat-cell{border-right:0!important;border-bottom:1px solid var(--line)!important;padding:26px 0!important;}
+    .stat-cell:last-child{border-bottom:0!important;}
+    .stat-value{font-size:clamp(60px,18vw,84px)!important;}
+  }
+
+  /* ---- product family: warm, round specimen cards in a 3 + 2 rhythm ---- */
+  .tool-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;}
+  .tool-card{grid-column:span 2;position:relative;overflow:hidden;border:1px solid var(--line-soft)!important;border-radius:22px;background:rgba(253,251,247,.72)!important;padding:clamp(24px,2.2vw,32px)!important;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .45s var(--ease),border-color .45s var(--ease);}
+  .tool-card:nth-child(n+4){grid-column:span 3;}
+  .tool-card::before{height:2px;background:var(--orange);}
+  .tool-card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -48px rgba(23,21,18,.5);border-color:rgba(23,21,18,.24)!important;background:var(--paper-hi)!important;}
+  .tool-card h3{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(21px,1.55vw,22px)!important;line-height:1.22!important;letter-spacing:-.02em!important;color:var(--ink)!important;}
+  .tool-card h3 + div{font-family:var(--sans)!important;font-size:13px!important;line-height:1.7!important;letter-spacing:0!important;color:var(--mute)!important;margin-top:6px!important;}
+  .tool-card .flex.items-start.justify-between.pb-5{border-color:var(--line)!important;padding-bottom:18px!important;}
+  .tool-card .flex.items-start.justify-between.gap-4{gap:10px!important;}
+  .tool-card svg{width:44px!important;height:44px!important;stroke-width:1!important;color:var(--ink);opacity:.8;}
+  .tool-card:hover svg{transform:rotate(-4deg) scale(1.04);}
+  @media(min-width:768px){.tool-card .flex.items-start.justify-between.pb-5{min-height:149px;}}
+  .tool-card dl{margin-top:20px!important;margin-bottom:20px!important;border-color:var(--line-soft)!important;}
+  .tool-card dl > div{padding:10px 0!important;border-color:var(--line-soft)!important;}
+  .tool-card dl dt{font-family:var(--sans)!important;font-size:12.5px!important;letter-spacing:0!important;color:var(--mute)!important;}
+  .tool-card dl dd{font-family:var(--mono)!important;font-size:11.5px!important;letter-spacing:.01em!important;color:var(--ink)!important;font-weight:500!important;}
+  .tool-card > a.solid-box{margin-top:8px!important;padding:14px 16px!important;font-family:var(--sans)!important;font-size:13px!important;font-weight:500!important;letter-spacing:.02em!important;border-radius:2px;border-color:var(--ink)!important;text-decoration:none;}
+  .tool-card > a.solid-box span:last-child{font-family:var(--mono);font-size:10px;letter-spacing:.04em;}
+  .tool-card > a.solid-box:hover{background:var(--ink)!important;color:var(--paper-hi)!important;}
+  .tool-card > a:not(.solid-box){font-family:var(--sans)!important;font-size:12px!important;letter-spacing:0!important;color:var(--mute)!important;padding:4px 2px!important;}
+  .tool-card > a:not(.solid-box):hover{color:var(--orange)!important;}
+  @media(max-width:1279px){
+    .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .tool-card,.tool-card:nth-child(n+4){grid-column:span 1;}
+  }
+  @media(max-width:767px){
+    .tool-grid{grid-template-columns:1fr;gap:18px;}
+  }
+
+  /* ---- software downloads: borderless, roomy rows ---- */
+  .dl{margin-top:clamp(64px,8vw,112px)!important;border:0!important;background:transparent!important;scroll-margin-top:92px;}
+  .dl-head{border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--line)!important;padding:15px 0!important;background:transparent!important;align-items:center!important;}
+  .dl-head h3{font-family:var(--mono)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.14em!important;color:var(--ink)!important;}
+  .dl > .divide-y{border-color:var(--line-soft)!important;}
+  .dl-row{padding:26px 0!important;border-bottom:1px solid var(--line)!important;gap:22px!important;align-items:center!important;}
+  .dl-row::after{display:none!important;}
+  .dl-row:hover{background:rgba(201,69,14,.03)!important;}
+  .dl-idx{align-self:center!important;padding-top:0!important;font-family:var(--mono);font-size:10.5px!important;color:var(--mute-2)!important;}
+  .dl-row > div:nth-child(2) .font-display{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(22px,1.8vw,27px)!important;line-height:1.2!important;letter-spacing:-.02em!important;color:var(--ink)!important;}
+  .dl-row > div:nth-child(2) .font-display .font-mono{display:inline-block;margin-left:8px;padding:3px 7px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono)!important;font-size:9.5px!important;font-weight:500!important;letter-spacing:.03em!important;color:var(--mute)!important;vertical-align:2px;white-space:nowrap;}
+  .dl-row > div:nth-child(2) .font-sans{font-family:var(--sans)!important;font-size:13px!important;line-height:1.7!important;color:var(--mute)!important;margin-top:7px!important;}
+  .dl-row > div:nth-child(3){font-family:var(--mono)!important;font-size:10.5px!important;line-height:1.95!important;letter-spacing:.01em!important;color:var(--mute)!important;}
+  .dl-row > div:nth-child(3) code{color:var(--mute-2)!important;}
+  .dl-row > div:last-child{gap:10px 16px!important;justify-content:flex-end!important;}
+  .dl-row > div:last-child > a:first-child{font-family:var(--sans)!important;font-size:13px!important;font-weight:500!important;letter-spacing:.02em!important;padding:12px 16px!important;border-radius:2px;background:var(--ink)!important;color:var(--paper-hi)!important;text-decoration:none;}
+  .dl-row > div:last-child > a:first-child:hover{background:var(--orange)!important;color:#fff!important;}
+  .dl-row > div:last-child > a:not(:first-child){font-family:var(--sans)!important;font-size:12px!important;letter-spacing:0!important;color:var(--mute)!important;}
+  .dl-ext{border-top:1px solid var(--line)!important;padding:22px 0!important;}
+  .dl-ext h4{font-family:var(--mono)!important;font-weight:500!important;font-size:10.5px!important;letter-spacing:.14em!important;}
+  .dl-ext .ext-grid a{font-family:var(--mono)!important;font-size:10.5px!important;border-bottom-color:var(--line-soft)!important;color:var(--mute)!important;}
+  @media(max-width:900px){
+    .dl-row{padding:22px 0!important;}
+  }
+
+  /* ---- benchmarks: lighter instrument panels ---- */
+  #benchmarks .bench-panel{border:1px solid var(--line-soft)!important;border-radius:20px;background:var(--paper-hi)!important;padding:clamp(20px,2.2vw,28px)!important;}
+  #benchmarks .panel-head{border-bottom-color:var(--line)!important;}
+  #benchmarks .bench-panel .pb-4{border-bottom-color:var(--line)!important;}
+  #benchmarks .bench-note,#benchmarks > .mt-6{font-family:var(--sans)!important;font-size:12px!important;line-height:1.8!important;letter-spacing:0!important;color:var(--mute)!important;}
+
+  /* ---- specs: quiet rules, comfortable cells ---- */
+  #specs .spec-wrap{border:0!important;border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--ink)!important;background:transparent!important;border-radius:0!important;}
+  .spec-table{background:transparent!important;font-size:11px!important;}
+  .spec-table thead th{padding:14px!important;background:transparent!important;border-bottom:1px solid var(--ink)!important;font-family:var(--mono)!important;font-size:10px!important;letter-spacing:.12em!important;color:var(--mute)!important;}
+  .spec-table tbody td{padding:14px!important;border-bottom:1px solid var(--line-soft)!important;font-family:var(--mono)!important;font-size:11px!important;line-height:1.7!important;color:rgba(23,21,18,.85)!important;}
+  .spec-table tbody tr:nth-child(even){background:transparent!important;}
+  .spec-table tbody tr:hover{background:rgba(201,69,14,.035)!important;}
+  .spec-table tbody td:first-child{color:var(--mute)!important;letter-spacing:.04em!important;}
+  .spec-table tbody tr:last-child td{border-bottom:0!important;}
+  .spec-table th.hairline-l,.spec-table td.hairline-l{border-left-color:var(--line-soft)!important;}
+
+  /* ---- feedback: editorial pull-quotes, no boxes ---- */
+  #feedback .fb-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:clamp(24px,3vw,44px)!important;row-gap:0!important;border:0!important;background:transparent!important;}
+  #feedback .fb-grid > div{position:relative;padding:26px 0 28px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;transition:none!important;}
+  #feedback .fb-grid > div::before{display:none!important;}
+  #feedback .fb-grid > div:hover{background:transparent!important;}
+  #feedback .fb-grid p{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(16px,1.25vw,18px)!important;line-height:1.9!important;letter-spacing:0!important;color:var(--ink)!important;}
+  #feedback .fb-grid > div > div:last-child{font-family:var(--sans)!important;font-size:12.5px!important;line-height:1.7!important;border-color:var(--line)!important;color:var(--ink);}
+  #feedback .fb-grid > div > div:last-child > div:first-child{font-weight:600;}
+  #feedback .fb-grid > div > div:last-child > div:last-child{color:var(--mute)!important;}
+  @media(max-width:1023px){#feedback .fb-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+  @media(max-width:767px){#feedback .fb-grid{grid-template-columns:1fr!important;}}
+
+  /* ---- preprint: reading card + dark code specimen ---- */
+  #paper .sec-head h2{max-width:24em;}
+  #paper .paper-abstract{text-align:left!important;font-family:var(--sans)!important;font-size:14px!important;line-height:1.95!important;letter-spacing:0!important;background:var(--paper-hi)!important;border:1px solid var(--line-soft)!important;border-radius:20px;padding:clamp(24px,3vw,36px)!important;color:rgba(23,21,18,.86)!important;}
+  #paper .paper-abstract > div:first-child{font-family:var(--mono)!important;font-size:10px!important;letter-spacing:.15em!important;color:var(--mute)!important;}
+  #paper .paper-abstract + .grid > div{border:1px solid var(--line-soft)!important;border-radius:18px;background:rgba(253,251,247,.68)!important;padding:26px 28px!important;}
+  #paper .paper-abstract + .grid > div > p{font-family:var(--sans)!important;font-size:13.5px!important;line-height:1.9!important;color:rgba(23,21,18,.8)!important;}
+  #paper .bib-block{border:0!important;border-radius:20px;overflow:hidden;background:#161411!important;}
+
+  /* ---- FAQ: an open, readable field-notes list ---- */
+  #faq .sec-head p{font-family:var(--sans)!important;font-size:15px!important;line-height:1.85!important;color:var(--mute)!important;max-width:38em;margin-top:16px!important;}
+  #faq .faq-list{border:0!important;border-top:1px solid var(--ink)!important;background:transparent!important;}
+  #faq .faq-item{border-bottom:1px solid var(--line)!important;background:transparent!important;}
+  #faq .faq-item:last-child{border-bottom:0!important;}
+  #faq .faq-q{grid-template-columns:40px minmax(0,1fr) 22px!important;gap:14px!important;padding:22px 2px!important;background:transparent!important;}
+  #faq .faq-item[open] .faq-q,#faq .faq-q:hover{background:transparent!important;}
+  #faq .faq-text{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(18px,1.6vw,22px)!important;line-height:1.45!important;letter-spacing:-.01em!important;color:var(--ink)!important;}
+  #faq .faq-num{font-family:var(--mono)!important;font-size:10.5px!important;color:var(--orange)!important;padding-top:5px;}
+  #faq .faq-caret{font-family:var(--mono)!important;font-size:16px!important;color:var(--orange)!important;}
+  #faq .faq-a{padding:0 44px 26px 56px!important;max-width:75em!important;}
+  #faq .faq-a p{font-family:var(--sans)!important;font-size:14px!important;line-height:1.9!important;color:rgba(23,21,18,.76)!important;}
+  #faq .faq-a p + p{margin-top:10px!important;}
+  @media(max-width:767px){
+    #faq .faq-q{grid-template-columns:28px minmax(0,1fr) 18px!important;gap:10px!important;padding:18px 0!important;}
+    #faq .faq-a{padding:0 0 22px 38px!important;}
+  }
+
+  /* ---- closing statement + light editorial footer ---- */
+  .site-footer{background:var(--paper)!important;color:var(--ink)!important;border-top:1px solid var(--ink);}
+  .site-footer::before{display:none!important;}
+  .site-footer-inner{padding:0 clamp(22px,4vw,48px) 32px!important;}
+  .footer-cta{padding:clamp(64px,8vw,108px) 0 clamp(56px,7vw,88px);text-align:center;}
+  .footer-cta-title{font-family:var(--serif);font-weight:700;font-size:clamp(36px,4.8vw,68px);line-height:1.28;letter-spacing:-.03em;color:var(--ink);margin:0 auto;max-width:13em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+  .footer-cta-note{font-family:var(--sans);font-size:clamp(14px,1.15vw,16px);line-height:1.8;color:var(--mute);margin:20px auto 30px;max-width:34em;}
+  .footer-cta .btn{padding:15px 25px;}
+  .footer-colophon{border-bottom:1px solid var(--line)!important;color:var(--mute-2)!important;font-family:var(--mono);font-size:10px!important;letter-spacing:.14em!important;padding-bottom:18px!important;margin-bottom:28px!important;}
+  .footer-colophon b{color:var(--orange)!important;}
+  .site-footer .hairline-b{border-color:var(--line)!important;}
+  .site-footer .footer-fn{font-family:var(--sans);font-size:12.5px;line-height:1.9;color:var(--mute)!important;padding-bottom:34px!important;}
+  .site-footer .footer-fn > div::first-letter{color:var(--orange);}
+  .footer-mark{font-family:var(--serif)!important;font-weight:700!important;font-size:clamp(58px,8vw,108px)!important;line-height:.95!important;letter-spacing:-.04em!important;color:var(--ink)!important;}
+  .footer-note{font-family:var(--sans)!important;font-size:13px!important;line-height:1.7!important;letter-spacing:0!important;color:var(--mute)!important;margin-top:20px!important;}
+  .site-footer-inner a{color:var(--mute)!important;transition:color .2s var(--ease);}
+  .site-footer-inner a:hover{color:var(--orange)!important;}
+  .site-footer-inner a.btn-solid{color:var(--paper-hi)!important;}
+  .site-footer-inner a.btn-solid:hover{background:var(--orange)!important;border-color:var(--orange)!important;color:#fff!important;}
+  .site-footer-inner .flex.flex-wrap.items-center a.font-mono{font-family:var(--sans)!important;font-size:13px!important;letter-spacing:0!important;}
+  .footer-top{font-family:var(--sans)!important;font-size:12px!important;border-color:var(--line)!important;border-radius:999px;padding:10px 16px!important;}
+  .footer-top:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper-hi)!important;}
+  html.lang-en .footer-cta-title{font-size:clamp(34px,4vw,56px);line-height:1.18;max-width:15em;}
+
+  /* ---- mobile index overlay + reveal polish ---- */
+  .index-menu{background:var(--paper);}
+  .index-menu::before{display:none!important;}
+  .im-label{font-family:var(--serif)!important;font-weight:700!important;}
+  body .share-copy-btn{display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 2px;padding:2px 0;border:0!important;border-radius:0!important;background:transparent!important;color:var(--mute-2)!important;font-family:var(--mono)!important;font-size:8.5px!important;font-weight:500!important;letter-spacing:.14em!important;line-height:1.5!important;opacity:.85;}
+  body .share-copy-btn:hover{background:transparent!important;border:0!important;color:var(--orange)!important;opacity:1;transition-delay:0s!important;}
+  body .share-copy-btn[data-state="copied"],body .share-copy-btn[data-state="error"]{background:transparent!important;border:0!important;color:var(--orange)!important;}
+  body .sec-rail > .share-copy-btn{align-self:center;margin:0 0 0 2px;}
+  body .tool-card .share-copy-btn{display:block;margin:9px 0 0;padding:2px 0;text-align:left;}
+  body .dl-head > .share-copy-btn{margin:0 0 0 2px;}
+  .js-reveal{transform:translateY(12px);transition-duration:.65s;}
+  @media(prefers-reduced-motion:reduce){.js-reveal{opacity:1;transform:none;}}
+
+  /* ---- tablet / mobile reflow ---- */
+  @media(max-width:1279px){.brand-tag{display:none!important;}}
+  @media(max-width:1023px){
+    header > div{height:68px!important;}
+    .hero > .grid{grid-template-columns:minmax(0,1fr)!important;}
+    .hero > .grid > div:first-child > div:first-child{grid-column:1;grid-row:1;}
+    .hero > .grid > div:nth-child(2){grid-column:1;grid-row:2;margin-top:34px;}
+    .hero > .grid > div:first-child > .hero-index{grid-column:1;grid-row:3;margin-top:40px;}
+    .hero > .grid > div:first-child > div:last-child{grid-column:1;grid-row:4;}
+    .hero-title{font-size:clamp(54px,11.6vw,100px)!important;}
+    .hero .stage-frame .stage-wrap{height:clamp(330px,48vw,460px)!important;}
+    html.lang-en .hero-title{font-size:clamp(44px,9.2vw,88px)!important;}
+  }
+  @media(min-width:1024px){
+    .hero-title{font-size:clamp(64px,7.8vw,112px)!important;}
+    html.lang-en .hero-title{font-size:clamp(48px,6.1vw,88px)!important;letter-spacing:-.03em!important;}
+  }
+  @media(max-width:640px){
+    .brand-word{font-size:24px;}
+    .brand-lockup{gap:8px;}
+    .hero-title{font-size:clamp(50px,14.2vw,62px)!important;letter-spacing:-.03em!important;}
+    html.lang-en .hero-title{font-size:clamp(40px,11vw,52px)!important;}
+    .hero-deck{font-size:22px;}
+    .hero-lead{font-size:15.5px;line-height:1.85;}
+    .hero-actions{gap:10px!important;}
+    .hero-actions .btn{flex:1 1 auto;padding-left:16px;padding-right:16px;}
+    .hero-kicker{font-size:9.5px!important;margin-bottom:22px!important;}
+    .hero-index-row{font-size:20px;}
+    main > section h2{font-size:clamp(29px,8.2vw,36px)!important;}
+    html.lang-en main > section h2{font-size:clamp(27px,7.4vw,33px)!important;}
+    .stage-cap{font-size:8.5px!important;letter-spacing:.1em!important;}
+    .hero .stage-frame .stage-wrap{height:clamp(300px,80vw,360px)!important;border-radius:20px;}
+    .footer-cta-title{font-size:clamp(32px,9.6vw,42px);}
+  }
+}
+
 </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white rounded-none shadow-none">
@@ -589,10 +911,11 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <!-- 1. 顶部导航 (TopNavBar) -->
 <header class="sticky top-0 z-50 w-full bg-manual-bg/95 backdrop-blur-none hairline-b rounded-none shadow-none">
 <div class="max-w-[1440px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-<!-- Left: WINTOOLS wordmark + technical spec tag -->
-<a class="flex items-center gap-3 group" href="#top">
-<span class="font-display font-extrabold text-2xl tracking-tight text-manual-ink">WINTOOLS</span>
-<span class="font-mono text-[11px] px-1.5 py-0.5 hairline-box text-manual-ink/80 tracking-wider">REV. 2025.04 // SYS-SUITE</span>
+<!-- Left: WINTOOLS wordmark + suite descriptor -->
+<a class="brand-lockup" href="#top" aria-label="WINTOOLS">
+<span class="brand-word">WINTOOLS</span>
+<span class="brand-dot" aria-hidden="true"></span>
+<span class="brand-tag">WINDOWS UTILITY SUITE</span>
 </a>
 <!-- Center links -->
 <nav class="hidden lg:flex items-center gap-7 font-sans text-sm">
@@ -644,28 +967,25 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <!-- Left column -->
 <div class="lg:col-span-6 flex flex-col justify-between gap-10">
 <div>
-<div class="mono-label flex items-center gap-2.5 mb-7">
+<div class="mono-label hero-kicker flex items-center gap-2.5 mb-7">
 <span class="inline-block w-2 h-2 bg-primary"></span>
 <span>为磁盘而生。为系统而立。</span>
 </div>
 <h1 class="hero-title text-manual-ink">
                 由 AI 驱动*
               </h1>
-<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-<span class="chip-solid">WINTOOLS</span>
-<span class="mono-label">SYSTEM-LEVEL SOTA · OPEN-WEIGHT · ZERO CLOUD</span>
-</div>
+<p class="hero-deck">五款只做实事的 Windows 工具。</p>
 <p class="hero-lead mt-8">
-              一个 Windows 工具家族，以通常只留给「可能抢走我们饭碗的模型」的隆重规格发布。一个负责释放 C 盘空间。一个负责诊断你的网络。一个负责看清网络设备。一个负责把误删的文件找回来。第五个还办了发布会。
+              清理 C 盘、诊断网络、看护系统健康、排查网络设备，再把误删的文件找回来。没有云端账户，也没有遥测；每个安装包都附 SHA-256 校验与 GitHub Releases 直链。
             </p>
-<div class="mt-9 flex flex-wrap items-center gap-3">
+<div class="hero-actions mt-9 flex flex-wrap items-center gap-3">
 <a class="btn btn-solid" href="#downloads">下载安装包 →</a>
 <a class="btn btn-line" href="#family"><span>产品家族</span><span aria-hidden="true">↓</span></a>
 </div>
 </div>
 <!-- Release index -->
 <div class="hero-index max-w-lg">
-<div class="hero-index-head"><span>LATEST RELEASES</span><span>STABLE CHANNEL</span></div>
+<div class="hero-index-head"><span>五款工具</span><span>免费 · 零遥测</span></div>
 <a class="hero-index-row" href="#dl-cdrivecleaner"><span>CDriveCleaner</span><span class="hi-meta">v3.0.31 · 69.1 MB</span><span class="hi-arrow">↓</span></a>
 <a class="hero-index-row" href="#dl-net-diagnostic"><span>Net Diagnostic</span><span class="hi-meta">v1.1.3 · 9.97 MB</span><span class="hi-arrow">↓</span></a>
 <a class="hero-index-row" href="#dl-windows-health-manager"><span>Windows Health Manager</span><span class="hi-meta">v0.33.1 · 14.7 MB</span><span class="hi-arrow">↓</span></a>
@@ -683,8 +1003,8 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="lg:col-span-6 print:hidden">
 <figure class="stage-frame m-0">
 <div class="stage-cap">
-<span>FIG 0.1 // 3.5-INCH MAGNETIC PLATTER ASSEMBLY</span>
-<span>TOLERANCE: ±0.002 MM</span>
+<span>FIG 0.1 // 3.5-INCH PLATTER</span>
+<span>TOLERANCE ±0.002 MM</span>
 </div>
 <div class="relative overflow-hidden stage-wrap" id="platter-stage">
   <svg class="stage-fallback" viewBox="0 0 600 520" aria-hidden="true">
@@ -744,13 +1064,6 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 </figure>
 </div>
 </div>
-<!-- Bottom center scroll cue -->
-<div class="mt-10 flex justify-center">
-<a class="inline-flex flex-col items-center gap-1.5 font-mono text-[10px] tracking-[.18em] text-manual-ink/50 hover:text-primary transition-colors" href="#intro">
-<span>向下滚动</span>
-<span class="text-sm leading-none">↓</span>
-</a>
-</div>
 </section>
 <!-- 3. 01 / 简介 (Introduction) -->
 <section class="py-16 md:py-24 hairline-b" id="intro">
@@ -761,8 +1074,11 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 </div>
 <div class="lg:col-span-9">
 <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.1] tracking-tight text-manual-ink max-w-4xl">
-            这套 Windows 工具不只是一次磁盘清理。它是一场史无前例的突破的产物，具体发生在文件枚举。
+            不是模型，也没有魔法。五款工具，只解决具体问题。
           </h2>
+<p class="sec-lead">
+            清理 C 盘、诊断网络、看护系统健康、排查网络设备、找回误删文件。它们不聊天，也不预测下一个 token——只把具体的事做完。
+          </p>
 </div>
 </div>
 <!-- Three stat blocks -->
@@ -798,7 +1114,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 </div>
 </div>
 <!-- Five structured engineering spec cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div class="tool-grid">
 <!-- Card 1: CDriveCleaner -->
 <article class="hairline-box bg-manual-bg p-7 flex flex-col justify-between tool-card scroll-mt-24" id="product-cdrivecleaner">
 <div>
@@ -1060,7 +1376,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <h3 class="font-mono text-xs font-semibold tracking-wider text-manual-ink">软件下载 / SOFTWARE DOWNLOADS</h3>
 <div style="flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 16px">
 <span class="font-mono text-[10px] text-manual-ink/50">DIRECT FROM GITHUB RELEASES · SHA-256 BELOW</span>
-<span class="font-mono text-[10px] text-manual-ink/50">↓ <span data-dl-total>971</span> ASSET DOWNLOADS · ALL PRODUCTS</span>
+<span class="font-mono text-[10px] text-manual-ink/50">↓ <span data-dl-total>1,001</span> ASSET DOWNLOADS · ALL PRODUCTS</span>
 <a class="manual-pdf-link font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="assets/manual.pdf" download>MANUAL (PDF) ↗</a>
 </div>
 </div>
@@ -1072,7 +1388,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">C 盘扫描、占用归因与安全清理</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">CDriveCleaner-Setup-3.0.31.exe</span><br><span>EXE · 138.2 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="cdrivecleaner">395</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">CDriveCleaner-Setup-3.0.31.exe</span><br><span>EXE · 138.2 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="cdrivecleaner">403</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">02d754ce53b46686f633405cf6d611f769d60610c28ec34284e0384624743273</code>
@@ -1091,7 +1407,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">局域网设备发现、端口与链路质量诊断</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">NetDiagnostic-1.1.3-x64.msi</span><br><span>MSI · 3.84 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="net-diagnostic">281</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">NetDiagnostic-1.1.3-x64.msi</span><br><span>MSI · 3.84 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="net-diagnostic">287</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">a0f74c2734ea832cfc022274061089023ebfb69d31d8397e8428f4283f8547e8</code>
@@ -1109,7 +1425,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">系统健康监测、启动项治理与一键体检</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">WindowsHealthManager-Setup-0.33.1.exe</span><br><span>EXE · 14.7 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="windows-health-manager">240</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">WindowsHealthManager-Setup-0.33.1.exe</span><br><span>EXE · 14.7 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="windows-health-manager">244</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">99db5f16fce12d4b7f32be9622563ed3d2f7af06c5ec8fdd0277a91714b193f4</code>
@@ -1127,7 +1443,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">网络故障诊断、设备配置分析与 pcap 抓包</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">NetOps-Setup.exe</span><br><span>EXE · 29.1 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="netops">40</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">NetOps-Setup.exe</span><br><span>EXE · 29.1 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="netops">46</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">2308b2d521cceaa40dac7794a3b55834440005b76721f1ea5f36e706a16924e0</code>
@@ -1145,7 +1461,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">误删文件恢复、只读磁盘扫描与写后校验</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">FileRecoveryTool-1.0.12-win-x64.msi</span><br><span>MSI · 53.3 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="file-recovery">15</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">FileRecoveryTool-1.0.12-win-x64.msi</span><br><span>MSI · 53.3 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="file-recovery">21</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">dc3cb371b000f20ccd580e2f7c8367cc60644ec632b32326e7e4ce8601cb26ff</code>
@@ -1749,7 +2065,13 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
 <!-- 10. 页脚 (Footer) -->
 <footer class="site-footer" id="footer">
 <div class="site-footer-inner max-w-[1440px] mx-auto px-6 md:px-10 py-14">
-<div class="footer-colophon"><span><b>END OF DOCUMENT</b> // WINTOOLS REFERENCE MANUAL</span><span>REV. 2025.04 · SYS-SUITE</span></div>
+<!-- Closing statement -->
+<div class="footer-cta">
+<h2 class="footer-cta-title">把电脑收拾利落，然后继续做正事。</h2>
+<p class="footer-cta-note">五款 Windows 工具，免费下载，零遥测。</p>
+<a class="btn btn-solid" href="#downloads">下载安装包 →</a>
+</div>
+<div class="footer-colophon"><span><b>END OF DOCUMENT</b> // WINTOOLS REFERENCE MANUAL</span><span>REV. 2026.12 · SYS-SUITE</span></div>
 <!-- Symbol footnotes -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 pb-10 hairline-b footer-fn">
 <div>* 真正的智能。一个人、一把键盘，还有一直在后台的任务管理器。</div>
@@ -1764,7 +2086,7 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
 <div>
 <div class="footer-mark">WINTOOLS</div>
 <div class="footer-note font-mono text-xs mt-5">
-          © 2025 WINTOOLS. 开放权重 WINDOWS 系统工具套件。
+          © 2026 WINTOOLS. 开放权重 Windows 系统工具套件。
         </div>
 </div>
 <div class="flex flex-wrap items-center gap-5">
@@ -2024,12 +2346,18 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
   "联系": "Contact",
   "为磁盘而生。为系统而立。": "Made for disks. Built for systems.",
   "由 AI 驱动*": "Powered by AI*",
-  "一个 Windows 工具家族，以通常只留给「可能抢走我们饭碗的模型」的隆重规格发布。一个负责释放 C 盘空间。一个负责诊断你的网络。一个负责看清网络设备。一个负责把误删的文件找回来。第五个还办了发布会。": "A family of Windows utilities, released with the ceremony normally reserved for models that might take our jobs. One reclaims C: drive space. One diagnoses your network. One reads your network devices. One brings deleted files back. The fifth held a launch event.",
+  "五款只做实事的 Windows 工具。": "Five Windows utilities that simply get things done.",
+  "清理 C 盘、诊断网络、看护系统健康、排查网络设备，再把误删的文件找回来。没有云端账户，也没有遥测；每个安装包都附 SHA-256 校验与 GitHub Releases 直链。": "Clean up C:, diagnose your network, look after system health, inspect network devices, and bring deleted files back. No cloud account, no telemetry; every installer ships with a SHA-256 checksum and a direct GitHub Releases link.",
+  "五款工具": "Five tools",
+  "免费 · 零遥测": "Free · Zero telemetry",
+  "把电脑收拾利落，然后继续做正事。": "Tidy up your PC. Then get back to real work.",
+  "五款 Windows 工具，免费下载，零遥测。": "Five Windows utilities. Free to download. Zero telemetry.",
   "* 真正的智能。一个人、一把键盘，还有一直在后台的任务管理器。": "* Actual intelligence: one person, one keyboard, and Task Manager running in the background the whole time.",
   "▶ PLAY / 进入模型": "▶ PLAY / ENTER MODEL",
   "向下滚动": "SCROLL",
   "01 / 简介": "01 / OVERVIEW",
-  "这套 Windows 工具不只是一次磁盘清理。它是一场史无前例的突破的产物，具体发生在文件枚举。": "These Windows utilities are more than a disk cleanup. They are the product of an unprecedented breakthrough — specifically, one in file enumeration.",
+  "不是模型，也没有魔法。五款工具，只解决具体问题。": "No model. No magic. Just five tools that solve concrete problems.",
+  "清理 C 盘、诊断网络、看护系统健康、排查网络设备、找回误删文件。它们不聊天，也不预测下一个 token——只把具体的事做完。": "Clean up C:, diagnose your network, look after system health, inspect network devices, and recover deleted files. They don't chat or predict the next token — they simply finish the job.",
   "可下载软件": "Downloadable builds",
   "CDriveCleaner · Net Diagnostic · Windows Health Manager · NetOps · FileRecoveryTool": "CDriveCleaner · Net Diagnostic · Windows Health Manager · NetOps · FileRecoveryTool",
   "5 条产品线的真实测试套件": "Real test suites across five product lines",
@@ -2062,7 +2390,7 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
   "许可证": "License",
   "定位": "Positioning",
   "单点前沿": "Single-point frontier",
-  "下载安装包 →": "DOWNLOAD INSTALLER →",
+  "下载安装包 →": "Download installer →",
   "发布页 / SHA-256": "RELEASE PAGE / SHA-256",
   "网络探针 // PACKET": "NETWORK PROBE // PACKET",
   "局域网诊断与链路质量分析": "LAN diagnostics and link-quality analysis",
@@ -2073,7 +2401,7 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
   "旗舰": "Flagship",
   "软件下载 / SOFTWARE DOWNLOADS": "SOFTWARE DOWNLOADS",
   "C 盘扫描、占用归因与安全清理": "C: drive scanning, usage attribution, and safe cleanup",
-  "下载安装包 ↗": "DOWNLOAD INSTALLER ↗",
+  "下载安装包 ↗": "Download installer ↗",
   "发布页 / 校验值": "RELEASE PAGE / CHECKSUMS",
   "Gitee 镜像": "GITEE MIRROR",
   "局域网设备发现、端口与链路质量诊断": "LAN device discovery, port and link-quality diagnostics",
@@ -2145,7 +2473,7 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
   "§ 热力学稳定性 0.991 σ 为实验室环境下的观测近似值。": "§ The 0.991 σ thermodynamic stability figure is an observed approximation under laboratory conditions.",
   "¶ 所有数据来自我们自己的 benchmark；是否作弊仍在内部审查中。": "¶ All figures come from our own benchmark; whether we cheated is still under internal review.",
   "‖ 本页由人类和咖啡共同驱动，未使用 AI 生成任何 C 盘文件。": "‖ This page is powered by humans and coffee. No AI was used to generate a single C: drive file.",
-  "© 2025 WINTOOLS. 开放权重 WINDOWS 系统工具套件。": "© 2025 WINTOOLS. An open-weights Windows utility suite.",
+  "© 2026 WINTOOLS. 开放权重 Windows 系统工具套件。": "© 2026 WINTOOLS. An open-weights Windows utility suite.",
   "回到顶部 ↑": "BACK TO TOP ↑",
   "变更日志": "Changelog",
   "跳至正文": "Skip to content",
@@ -2190,7 +2518,7 @@ SHA256SUMS.txt (FileRecoveryTool) 066249976f13424a23438c50df87895d2963768a71c3fb
   "站点没有统计脚本、没有 cookie、没有字体 CDN；程序本身不带遥测 SDK，不上报使用数据。": "This site runs no analytics, no cookies, no font CDN. The apps ship no telemetry SDK and report nothing about how you use them.",
   "联网只发生在这些情况：你主动点开 GitHub 或 Gitee 链接，Net Diagnostic 或 NetOps 探测你指定的本地网络目标，以及你手动触发 NetOps 的更新检查。其余时间不联网，也没有后台轮询。": "Traffic happens only in these cases: you click a GitHub or Gitee link, Net Diagnostic or NetOps probes a local network target you pick, or you manually trigger a NetOps update check. Otherwise nothing talks to the network, and there is no background polling.",
   "版本怎么更新？有自动更新吗？": "How do I update? Is there an auto-updater?",
-  "没有自动更新，也不会在后台检查更新（NetOps 的「检查更新…」只在你点击时联网，由你决定打开 Release 页还是下载安装）。新版本发布在 GitHub Releases，下载页上的版本号就是当前稳定版；想升级就重新下载安装包覆盖安装。": "No auto-updater, and nothing checks for updates in the background (NetOps' “检查更新…” only goes online when you click it, and you choose whether to open the release page or download the installer). New versions land on GitHub Releases; the number on the download page is the current stable one. To upgrade, download the new installer and install over the old one.",
+  "没有自动更新，也不会在后台检查更新（NetOps 的「检查更新…」只在你点击时联网，由你决定打开 Release 页还是下载安装）。新版本发布在 GitHub Releases，下载页上的版本号就是当前稳定版；想升级就重新下载安装包覆盖安装。": "No auto-updater, and nothing checks for updates in the background (NetOps' “Check for updates…” only goes online when you click it, and you choose whether to open the release page or download the installer). New versions land on GitHub Releases; the number on the download page is the current stable one. To upgrade, download the new installer and install over the old one.",
   "不放心覆盖安装，就先卸载再装。之所以不做自动更新，是因为一个需要常驻联网的更新器，会和「零遥测」的承诺直接打架。": "If installing over the top makes you nervous, uninstall first. Why no auto-updater? An updater that has to stay online would collide head-on with the zero-telemetry promise.",
   "如何验证 SHA-256 / HOW TO VERIFY": "HOW TO VERIFY SHA-256",
   "安装包下载完成后先算一遍校验值，再双击。传输中损坏、镜像被替换，哈希都会对不上。": "Hash the installer before you double-click it. A download corrupted in transit or a swapped mirror shows up as a mismatch.",

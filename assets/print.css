@@ -60,7 +60,7 @@
 
   /* ---------- 2. 打印专用页眉：位于文档流最前 → 只出现在第一页顶部 ---------- */
   body::before {
-    content: "WINTOOLS — SYS-SUITE · REV. 2025.04 · guoyu901010.github.io";
+    content: "WINTOOLS — SYS-SUITE · REV. 2026.12 · guoyu901010.github.io";
     display: block;
     margin: 0 0 5mm;
     padding: 0 0 2.2mm;
@@ -105,6 +105,7 @@
   .copy-btn,
   .sha-caret,
   .footer-top,
+  .footer-cta,
   .hi-arrow,
   .im-arrow,
   .hero > .mt-10,
@@ -222,6 +223,24 @@
     line-height: 1.03 !important;
     letter-spacing: -0.015em !important;
     margin: 0 0 3mm !important;
+  }
+  .hero-deck {
+    font-family: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif !important;
+    font-size: 12pt !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+    margin: 2.5mm 0 0 !important;
+    max-width: none !important;
+    word-break: normal !important;
+  }
+  .sec-lead {
+    font-family: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif !important;
+    font-size: 9.6pt !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    margin: 2mm 0 0 !important;
+    max-width: none !important;
   }
   .hero .mono-label {
     margin-bottom: 2.5mm !important;
