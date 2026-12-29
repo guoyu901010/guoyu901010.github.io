@@ -1,0 +1,100 @@
+/*
+ * WINTOOLS static build — Tailwind CSS v4 entry (v3-compatible cascade).
+ *
+ * Why partial imports instead of `@import "tailwindcss"`?
+ *   index.html carries ~70 KB of unlayered custom CSS (inline <style>) authored against
+ *   Tailwind v3, where utilities were unlayered too. v4's default `@import "tailwindcss"`
+ *   puts utilities inside `@layer utilities`, so ANY unlayered page rule wins regardless of
+ *   specificity. Observed regressions with the default import:
+ *     - header{backdrop-filter:...} defeated `.backdrop-blur-none` (header gained blur(18px));
+ *     - main > section h2{max-width:22em} defeated `.max-w-4xl` (FAQ title 896px/2 lines -> 1144px/1 line).
+ *   Importing theme + preflight as layers but utilities UNLAYERED reproduces v3 cascade:
+ *   unlayered page CSS still wins at equal specificity by source order (the <link> precedes
+ *   <style>), while higher-specificity utilities (hover:, ...) keep winning as before.
+ *
+ * - source(none): disable v4 automatic content detection (never scan node_modules/build files).
+ * - @source: scan ONLY the built homepage, matching v3 `content: ["../../index.html"]`.
+ * - @config: keep the v3 JS theme (colors / fontFamily / borderRadius / darkMode) via compat.
+ */
+@layer theme, base, components;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" source(none);
+
+@config "./tailwind.config.js";
+@source "../../index.html";
+
+/*
+ * v3 line-height parity.
+ * v4's default `--text-*--line-height` values are unitless ratios, so whenever the page
+ * overrides font-size on an element (e.g. .nav-link, tool-card dt/dd, spec rows) the
+ * line-height scales with it; v3 emitted fixed rem line-heights. Restore the v3 values
+ * so existing layout (nav height, product cards, spec table, FAQ) is unchanged.
+ */
+@theme {
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl--line-height: 1;
+  --text-6xl--line-height: 1;
+  --text-7xl--line-height: 1;
+  --text-8xl--line-height: 1;
+  --text-9xl--line-height: 1;
+}
+
+/*
+ * v3 preflight parity for form controls:
+ * - v3 kept `cursor: pointer` on buttons; v4's preflight removed it.
+ * - v3 buttons did not inherit `font-variant-numeric` (UA font shorthand reset it to
+ *   normal); v4's `font: inherit` makes them inherit it from the parent (.copy-btn inside
+ *   .bib-block picked up tabular-nums lining-nums).
+ */
+@layer base {
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: default;
+  }
+  button,
+  input,
+  select,
+  optgroup,
+  textarea {
+    font-variant-numeric: normal;
+  }
+}
+
+/*
+ * v3 `.divide-y` parity.
+ * v3 drew the separator as border-top on every child after the first; v4 draws it as
+ * border-bottom on every child but the last. The download rows (.dl-row) already carry
+ * their own border-bottom from the inline page CSS, so under v4 the top border vanished:
+ * rows 2-6 lost 1px each (page height -5px) and the rule between rows went 2px -> 1px.
+ * Restore the v3 top-edge separator. Unlayered + later than the utilities => wins by order.
+ */
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse, 0)));
+  border-bottom-width: calc(1px * var(--tw-divide-y-reverse, 0));
+}
+/* v4 also adds a bottom border to the FIRST child (:not(:last-child)); v3 added nothing to it.
+ * Cancel that contribution (the downloads' first .dl-row keeps its own border-bottom via !important). */
+.divide-y > :nth-child(1 of :not([hidden])) {
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+/*
+ * v3 divide-color parity. v4 compiles `.divide-<color>` to `:where(...)` (zero specificity), so
+ * the spec table's inherited `border-color` now beats it on tbody rows. v3's selector had
+ * specificity (0,2,0). `.divide-manual-ink/15` is the only divide color used by the page.
+ */
+.divide-manual-ink\/15 > :not([hidden]) ~ :not([hidden]) {
+  border-color: color-mix(in oklab, #101214 15%, transparent);
+}

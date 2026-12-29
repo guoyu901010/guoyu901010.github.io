@@ -5,8 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "tailwind.config.js"
-      - "tailwind.input.css"
+      - "build/tw/**"
   workflow_dispatch:
 
 permissions:
@@ -24,9 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+      - name: Install Tailwind toolchain
+        run: npm ci --prefix build/tw
       - name: Compile utilities
-        run: npx --yes tailwindcss@3.4.19 -c tailwind.config.js -i tailwind.input.css -o assets/tailwind.css --minify
+        run: npm run build:css --prefix build/tw
+      - name: Publish compiled CSS
+        run: cp build/tw/out.css assets/tailwind.css
       - name: Commit regenerated CSS
         run: |
           if git diff --quiet -- assets/tailwind.css; then

@@ -610,12 +610,14 @@ function checkStatic() {
   const readyRef = /__wintools3dReady/.test(html);
   const heroExists = existsSync(join(ROOT, 'assets', 'hero3d.js'));
   const threeExists = existsSync(join(ROOT, 'assets', 'three.module.js'));
+  const threeCoreExists = existsSync(join(ROOT, 'assets', 'three.core.js'));
   const heroProblems = [];
   if (!heroRef) heroProblems.push('index.html 未引用 assets/hero3d.js');
   if (!heroExists) heroProblems.push('assets/hero3d.js 不存在');
   if (!threeExists) heroProblems.push('assets/three.module.js 不存在');
+  if (!threeCoreExists) heroProblems.push('assets/three.core.js 不存在（r188 的 three.module.js 依赖它）');
   if (!readyRef) heroProblems.push('缺少 __wintools3dReady 就绪标记');
-  add('hero3dLazy', heroProblems.length ? 'fail' : 'pass', heroProblems.length ? heroProblems.join('；') : 'hero3d.js 懒加载 + three.module.js + __wintools3dReady 就绪标记齐全');
+  add('hero3dLazy', heroProblems.length ? 'fail' : 'pass', heroProblems.length ? heroProblems.join('；') : 'hero3d.js 懒加载 + three.module.js/three.core.js + __wintools3dReady 就绪标记齐全');
 
   const fails = items.filter((i) => i.status === 'fail');
   const warns = items.filter((i) => i.status === 'warn');

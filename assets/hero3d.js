@@ -37,7 +37,7 @@ if (stage && stageHost && overlay && inspectMount) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 0.80;
   renderer.domElement.setAttribute('aria-label', '三维磁盘盘片模型：拖拽旋转，滚轮缩放');
   stageHost.appendChild(renderer.domElement);
 
@@ -50,6 +50,7 @@ if (stage && stageHost && overlay && inspectMount) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = env.texture;
+    scene.environmentIntensity = 0.005;
   } catch (err) {
     console.warn('Room environment unavailable, falling back to direct lights.', err);
   }

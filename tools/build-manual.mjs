@@ -6,8 +6,9 @@
  *
  * 零依赖，只用 Node 内置模块：
  *   1. 起临时静态服务（或复用已在 127.0.0.1:8779 / :8781 上跑着的服务）；
- *   2. 用 headless Chrome --print-to-pdf + --no-pdf-header-footer 渲染，
- *      --virtual-time-budget 用来等字体与布局稳定；
+ *   2. 用 headless Chrome --print-to-pdf + --no-pdf-header-footer 渲染；
+ *      默认不使用 --virtual-time-budget（当前 Chrome 在该参数下会卡死，
+ *      去掉后 print-to-pdf 正常等待字体与文档加载，约 4s 出 PDF）；
  *   3. 读回 PDF 校验：%PDF 文件头、页数（数 "/Type /Page"）、A4 纵向 MediaBox；
  *   4. 页数在 1-14 之间且页面尺寸符合 A4 才用原子 rename 覆盖 assets/manual.pdf；
  *      失败时保留旧文件并以退出码 1 结束。可重复执行（幂等覆盖）。
@@ -49,7 +50,7 @@ function argValue(name) {
 }
 
 const forcedPort = argValue('--port') ? Number(argValue('--port')) : null;
-const virtualTimeBudget = Number(argValue('--virtual-time-budget') || 6000);
+const virtualTimeBudget = Number(argValue('--virtual-time-budget') || 0);
 const startedAt = Date.now();
 const log = [];
 
@@ -275,7 +276,7 @@ async function main() {
 
   const base = await resolveBase();
   say('  server    ' + base.mode + '  (' + base.url + ')');
-  say('  render    headless Chrome, --print-to-pdf, --virtual-time-budget=' + virtualTimeBudget + ' ms');
+  say('  render    headless Chrome, --print-to-pdf' + (virtualTimeBudget > 0 ? ', --virtual-time-budget=' + virtualTimeBudget + ' ms' : ' (no virtual time budget)'));
 
   const stamp = Date.now() + '-' + process.pid;
   const assetsDir = join(ROOT, 'assets');
@@ -300,7 +301,7 @@ async function main() {
     // The printed artifact is static; keep 3D/canvas animation from delaying print layout.
     '--disable-javascript',
     '--no-pdf-header-footer',
-      '--virtual-time-budget=' + virtualTimeBudget,
+      ...(virtualTimeBudget > 0 ? ['--virtual-time-budget=' + virtualTimeBudget] : []),
       '--print-to-pdf=' + toChromePath(tmpPdf),
       '--user-data-dir=' + toChromePath(profileDir),
       base.url + '/' + ENTRY

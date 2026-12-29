@@ -176,8 +176,8 @@ time{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04e
 <section class="hero">
 <div class="kicker"><span class="dot"></span>04.5 / 变更日志 · CHANGELOG</div>
 <h1>每一次发布，<br>都有据可查。</h1>
-<p class="lede">6 条产品线、32 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
-<div class="stats"><span>6 条产品线</span><span>32 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.33.1 / v0.4.1 / v1.0.12 / v1.0.0</span><span>自动生成</span></div>
+<p class="lede">6 条产品线、33 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
+<div class="stats"><span>6 条产品线</span><span>33 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.33.1 / v0.4.1 / v1.0.19 / v1.0.0</span><span>自动生成</span></div>
 <div class="jump"><a href="#cdrivecleaner">CDriveCleaner ↓</a><a href="#net-diagnostic">Net Diagnostic ↓</a><a href="#windows-health-manager">Windows Health Manager ↓</a><a href="#netops">NetOps ↓</a><a href="#file-recovery">FileRecoveryTool ↓</a><a href="#appdata-analyzer">AppData Analyzer ↓</a></div>
 </section>
 <section class="product" id="cdrivecleaner">
@@ -977,20 +977,72 @@ bc5ef2ebcd316e6104392bb4ec61c4cb28421fc5f71c8ce43b63d1f809ecd7b6  NetOps-Setup.e
 <h2>FileRecoveryTool <span class="zh">误删文件恢复</span></h2>
 </div>
 <div class="prod-meta">
-<span>1 次发布 / v1.0.12</span>
+<span>2 次发布 / v1.0.19</span>
 <a href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases" rel="noopener noreferrer">GitHub Releases ↗</a>
 </div>
 </header>
-<div class="releases"><article class="rel" id="file-recovery-v1.0.12">
+<div class="releases"><article class="rel" id="file-recovery-v1.0.19">
+<div class="rel-head">
+<span class="ver">v1.0.19</span>
+<span class="rel-name">FileRecoveryTool v1.0.19</span>
+<span class="latest">LATEST</span>
+<button type="button" class="copy-link" data-copy-id="file-recovery-v1.0.19" data-copy-label="COPY LINK" aria-label="Copy link to file-recovery-v1.0.19">COPY LINK</button>
+<time datetime="2026-12-29">2026-12-29</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.19/FileRecoveryTool-1.0.19-win-x64-portable.zip" rel="noopener noreferrer">FileRecoveryTool-1.0.19-win-x64-portable.zip <span>69.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.19/FileRecoveryTool-1.0.19-win-x64.msi" rel="noopener noreferrer">FileRecoveryTool-1.0.19-win-x64.msi <span>53.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.19/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>215 B</span></a></div>
+<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h3>FileRecoveryTool v1.0.19</h3>
+<p>FileRecoveryTool 是一个只读访问磁盘的误删文件恢复工具，支持 NTFS 快速扫描、FAT32/exFAT 元数据与文件签名扫描，可在结果列表中预览并将选中文件恢复到其他磁盘。本版为 1.0.13–1.0.19 的累积更新，重点改进 FAT32/exFAT 扫描与占用过滤、元数据分页读取和大卷支持，并修复托盘右键行为。</p>
+<blockquote>适用于 Windows 10/11 x64；按当前用户安装，扫描与恢复时由应用通过 UAC 请求提升。</blockquote>
+<h4>FAT32 / exFAT 扫描与占用过滤</h4>
+<ul>
+<li><strong>1.0.13</strong>：FAT32/exFAT 快速扫描结果新增「簇占用」列与三态筛选（全部占用情况 / 隐藏有占用簇 / 仅看有占用簇），占用信息来自已有簇链，不新增读盘。</li>
+<li><strong>1.0.14</strong>：FAT32/exFAT 深度扫描完成后按当前分配元数据过滤结果：已占用丢弃、部分占用降分保留（评分≤30）、无数据段保留；过滤先于快速结果合并，位图不可用或读取失败时不过滤并明确警告。</li>
+<li><strong>1.0.15</strong>：FAT32/exFAT 也支持「深度扫描跳过已占用簇」与「探测已占用区头部」（默认关闭）；深度扫描为签名候选保留至少 max(1, 展示上限/4) 条保底配额；新增「深度扫描仅显示本次签名结果（不合并快速扫描缓存）」设置（默认关闭）。</li>
+<li><strong>1.0.17</strong>：FAT32 未开启跳扫时的深扫过滤改为按需分页读取 FAT；NTFS 快速扫描的 <code>$Bitmap</code> 去掉 256 MiB 上限（超过 64 MiB 按需分页）。</li>
+</ul>
+<h4>元数据分页读取与大卷</h4>
+<ul>
+<li><strong>1.0.15</strong>：FAT32/exFAT 元数据（FAT 表/位图）加载阶段显示字节进度、阶段、速率与预计剩余。</li>
+<li><strong>1.0.16</strong>：FAT32/exFAT 快速扫描与全量候选检索改用按需分页 FAT，不再预读整表；NTFS <code>$Bitmap</code> 与 exFAT 位图超过 64 MiB 时改为流式分页读取，大卷可参与跳扫与占用过滤，读取失败时回退完整扫描或保留候选并警告。</li>
+<li><strong>1.0.16</strong>：深度扫描结果支持「搜索全部深扫候选」，在过滤与合并后的全部候选（含被 20,000 条展示上限截断的候选）中按文件名、完整路径、文件类型与签名标识检索；不建持久索引，单次耗时与一次深扫相近。</li>
+<li><strong>1.0.16</strong>：收敛结果表列宽，修复 1200×720 窗口横向溢出；扫描区新增一次性「本次仅显示签名结果」勾选项（不写回设置）。</li>
+<li><strong>1.0.17</strong>：分页位图扫描与占用过滤改为批量处理，改善大卷下跳扫规划与占用评估性能。</li>
+</ul>
+<h4>托盘与稳定性修复</h4>
+<ul>
+<li><strong>1.0.18</strong>：修复应用隐藏在托盘时首次右键托盘图标会还原主窗口、右键菜单不保持可见的问题。现在右键只打开菜单，不还原或激活主窗口；左键、气泡点击及菜单「打开主界面」才还原主窗口，中键/右键双击不再还原。</li>
+<li><strong>1.0.19</strong>：对齐分页 <code>$Bitmap</code> 在「数据长度不足 + 页短读/读取失败」组合故障下的告警语义：与整表路径一样只报告 1 条回退警告，<code>read==0</code> 时按真实 EOF 报告实际字节，不再高估；恢复 FAT32 未开启跳扫时深扫过滤阶段的进度上报；FAT32 过滤结果与计数不变，分页与整表路径的回退、评分一致（分页实际触达故障页时告警一致）。</li>
+<li><strong>1.0.19</strong>：不修改分区选中或 DPI 逻辑；150% DPI 选中态按 5 类变体定向复测（36 次状态读取）未复现清空。</li>
+</ul>
+<h4>下载与校验</h4>
+<ul>
+<li>安装包（MSI，55,988,792 字节 / 约 53.4 MiB）：<code>FileRecoveryTool-1.0.19-win-x64.msi</code></li>
+<li>便携版（ZIP，72,786,766 字节 / 约 69.4 MiB）：<code>FileRecoveryTool-1.0.19-win-x64-portable.zip</code>（解压后运行 <code>FileRecovery.App.exe</code>）</li>
+<li>校验清单：<code>SHA256SUMS.txt</code></li>
+<li>MSI SHA-256：<code>2df2440b4a8fb6dbd92d94078613bfddfa93a9ef51227ba14a59842a0a2bde69</code></li>
+<li>ZIP SHA-256：<code>60b8b86aba28385fbc5783e069233cd654e92089bc103a3e7283f2a699486954</code></li>
+</ul>
+<pre><code>Get-FileHash .\FileRecoveryTool-1.0.19-win-x64.msi -Algorithm SHA256
+Get-FileHash .\FileRecoveryTool-1.0.19-win-x64-portable.zip -Algorithm SHA256</code></pre>
+<h4>许可证与说明</h4>
+<ul>
+<li><strong>许可证：未声明</strong>（仓库未提供 LICENSE）。</li>
+<li><strong>代码签名：未签名</strong>。从网络下载后 SmartScreen 可能提示；请先核对上面的 SHA-256，再选择「更多信息 → 仍要运行」。</li>
+<li><strong>已知差异</strong>：分页 <code>$Bitmap</code> 只读取候选实际触达的页；未被触达页上的短读/读取失败不会被发现，极端故障盘上分页与整表路径结果可能不同（1.0.17 起的既有语义，已写入安装 README 与代码注释）。多 run 场景下，若分页首次触达的短读 run 晚于整表首个失败 run，告警中的期望/实际字节按分页首次触达 run 的块口径报告，警告条数与评分仍一致。</li>
+<li><strong>验证</strong>：Debug/Release 构建 0 警告 0 错误；产品测试 Debug/Release 各 <strong>3001 通过 / 0 失败 / 0 跳过</strong>；独立复核 reviewer119 两轮，最终可提交（无 High / 无 Medium / 无阻断项）；1.0.18→1.0.19 升级安装 exit 0；1.0.19 安装版 C: 只读 UIA 回归 PASS（34 条断言 / 0 失败）。</li>
+<li><strong>本轮未覆盖</strong>：真实物理 FAT32/exFAT 盘、≥2 TiB NTFS、≥4 TB 物理卷的端到端复测因介质不在机未做；1.0.19 安装版回归为 C: 只读快速扫描与全量检索，未做恢复写盘。</li>
+</ul></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.19" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="file-recovery-v1.0.12">
 <div class="rel-head">
 <span class="ver">v1.0.12</span>
 <span class="rel-name">FileRecoveryTool v1.0.12</span>
-<span class="latest">LATEST</span>
 <button type="button" class="copy-link" data-copy-id="file-recovery-v1.0.12" data-copy-label="COPY LINK" aria-label="Copy link to file-recovery-v1.0.12">COPY LINK</button>
 <time datetime="2026-12-27">2026-12-27</time>
 </div>
 <div class="assets"><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.12/FileRecoveryTool-1.0.12-win-x64-portable.zip" rel="noopener noreferrer">FileRecoveryTool-1.0.12-win-x64-portable.zip <span>69.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.12/FileRecoveryTool-1.0.12-win-x64.msi" rel="noopener noreferrer">FileRecoveryTool-1.0.12-win-x64.msi <span>53.3 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.12/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>215 B</span></a></div>
-<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>FileRecoveryTool 1.0.12 — Windows 误删文件恢复工具（只读访问磁盘）</p>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><p>FileRecoveryTool 1.0.12 — Windows 误删文件恢复工具（只读访问磁盘）</p>
 <ul>
 <li>快速扫描：NTFS / FAT32 / exFAT 文件系统元数据（保留文件名、路径、时间）</li>
 <li>深度扫描：19 种文件签名（图片 / 视频 / 文档 / 归档等），可找回元数据丢失的文件</li>
