@@ -4,7 +4,7 @@
   "description": "",
   "main": "tailwind.config.js",
   "scripts": {
-    "build:css": "tailwindcss -i ./input.css -o ./out.css --minify",
+    "build:css": "tailwindcss -i ./input.css -o ./out.css",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
