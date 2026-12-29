@@ -5,7 +5,8 @@
  * 把唯一页面 index.html 以「打印媒体」渲染成 A4 手册 PDF：assets/manual.pdf
  *
  * 零依赖，只用 Node 内置模块：
- *   1. 起临时静态服务（或复用已在 127.0.0.1:8779 / :8781 上跑着的服务）；
+ *   1. 起临时静态服务（或复用已在 127.0.0.1:8779 / :8781 上跑着、且经校验
+ *      index.html / print.css / tailwind.css 与本地逐字节一致的服务）；
  *   2. 用 headless Chrome --print-to-pdf + --no-pdf-header-footer 渲染；
  *      默认不使用 --virtual-time-budget（当前 Chrome 在该参数下会卡死，
  *      去掉后 print-to-pdf 正常等待字体与文档加载，约 4s 出 PDF）；
@@ -163,15 +164,35 @@ function startTempServer(port) {
   });
 }
 
-function probe(url) {
-  return new Promise(function (resolveProbe) {
-    const req = httpGet(url + '/' + ENTRY, { timeout: 1500 }, function (res) {
-      res.resume();
-      resolveProbe(res.statusCode === 200);
+function fetchBuffer(url) {
+  return new Promise(function (resolveFetch) {
+    const req = httpGet(url, { timeout: 2500 }, function (res) {
+      if (res.statusCode !== 200) {
+        res.resume();
+        resolveFetch(null);
+        return;
+      }
+      const chunks = [];
+      res.on('data', function (chunk) { chunks.push(chunk); });
+      res.on('end', function () { resolveFetch(Buffer.concat(chunks)); });
+      res.on('error', function () { resolveFetch(null); });
     });
-    req.on('timeout', function () { req.destroy(); resolveProbe(false); });
-    req.on('error', function () { resolveProbe(false); });
+    req.on('timeout', function () { req.destroy(); resolveFetch(null); });
+    req.on('error', function () { resolveFetch(null); });
   });
+}
+
+async function probe(url) {
+  // Only reuse a running preview server when it serves the SAME page and
+  // print-relevant CSS as this workspace. A stale preview (e.g. an old
+  // deploy-pages-https checkout on :8779) must never produce the PDF.
+  for (const rel of [ENTRY, 'assets/print.css', 'assets/tailwind.css']) {
+    const remote = await fetchBuffer(url + '/' + rel);
+    if (!remote) return false;
+    const local = await readFile(join(ROOT, rel));
+    if (remote.length !== local.length || !remote.equals(local)) return false;
+  }
+  return true;
 }
 
 async function resolveBase() {
