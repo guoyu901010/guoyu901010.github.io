@@ -3,14 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141513'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FFFFFF' stroke-opacity='.42' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFFFFF'/%3E%3Crect x='43' y='13' width='8' height='8' rx='2' fill='%23E5484D'/%3E%3C/svg%3E">
 <title>AppData Analyzer — WINTOOLS</title>
-<meta name="description" content="AppData Analyzer：只读的 Windows AppData 空间分析器，找出占用大户并导出 CSV。前往 WINTOOLS 产品页。">
-<link rel="canonical" href="https://guoyu901010.github.io/">
-<meta http-equiv="refresh" content="0; url=/#product-appdata-analyzer">
-<script>location.replace("/#product-appdata-analyzer");</script>
-<style>html{background:#F7F4EE;color:#171512;font:14px/1.7 "IBM Plex Sans","PingFang SC","Microsoft YaHei",sans-serif}body{margin:0;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#C9450E}</style>
+<meta name="description" content="AppData Analyzer v1.0.0：只读 AppData 空间占用分析器，单文件 35.4 MiB EXE，零遥测、支持 CSV 导出。">
+<link rel="canonical" href="https://guoyu901010.github.io/appdata-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AppData Analyzer v1.0.0 — WINTOOLS">
+<meta property="og:description" content="只读 AppData 空间分析器，快速定位占用大户。单文件 35.4 MiB EXE。">
+<meta property="og:url" content="https://guoyu901010.github.io/appdata-analyzer/">
+<meta property="og:image" content="https://guoyu901010.github.io/assets/og/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AppData Analyzer","softwareVersion":"1.0.0","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+<script>try{if(localStorage.getItem('wintools-lang')==='en'){document.documentElement.classList.add('lang-en');document.documentElement.lang='en';}var t=localStorage.getItem('wintools-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').content='#0F110E';}}catch(e){}</script>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--bg:#FFFFFF;--canvas:#F5F5F4;--ink:#141513;--ink-2:#3D3E3B;--mute:#6B6D68;--faint:#9FA19B;--line:rgba(20,21,19,.11);--accent:#E5484D;--sans:'IBM Plex Sans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+html[data-theme="dark"]{--bg:#0F110E;--canvas:#151714;--ink:#F0F0EE;--ink-2:#C9CAC6;--mute:#8F928B;--faint:#5E615B;--line:rgba(240,240,238,.12);--accent:#FF6369}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(20px);border-bottom:.5px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;height:56px;padding:0 clamp(20px,3vw,36px);display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.brand::after{content:"";width:6px;height:6px;border-radius:1px;background:var(--accent)}
+nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+nav a,nav button{height:32px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--sans)}
+nav a:hover,nav button:hover{background:var(--canvas);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:clamp(44px,6vw,76px) clamp(20px,3vw,36px) 72px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint)}
+h1{margin-top:12px;font-size:clamp(32px,4.2vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.lead{margin-top:14px;max-width:42em;font-size:16px;color:var(--mute);line-height:1.75}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:38px;padding:0 20px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.solid{background:var(--ink);color:var(--bg)}
+.ghost{border:1px solid var(--line);color:var(--ink)}
+.ghost:hover{background:var(--canvas)}
+.visual{margin-top:38px;border-radius:20px;padding:36px;background:linear-gradient(155deg,#F6F8FC 0%,#ECEFF5 100%);color:#141513}
+html[data-theme="dark"] .visual{background:linear-gradient(155deg,#181D24 0%,#12161B 100%);color:#F0F0EE}
+.visual-k{font-family:var(--mono);font-size:11px;opacity:.55;letter-spacing:.08em}
+.visual-t{margin-top:8px;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.025em}
+.map{margin-top:24px;display:grid;grid-template-columns:3fr 2fr 1.1fr;gap:8px;height:130px}
+.map div{border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:12px;display:flex;align-items:flex-end}
+.map .a{background:#141513;color:#FFFFFF}
+.map .b{background:rgba(20,21,19,.18)}
+.map .c{background:rgba(20,21,19,.09)}
+html[data-theme="dark"] .map .a{background:#F0F0EE;color:#0F110E}
+html[data-theme="dark"] .map .b{background:rgba(240,240,238,.22)}
+html[data-theme="dark"] .map .c{background:rgba(240,240,238,.10)}
+.grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:22px 24px;border-radius:18px;background:var(--canvas)}
+.card h2{font-size:15px;font-weight:500}
+.card p{margin-top:8px;font-size:13.5px;color:var(--mute);line-height:1.7}
+.box{margin-top:28px;padding:22px 24px;border-radius:18px;background:var(--canvas);font-family:var(--mono);font-size:12px;overflow-x:auto}
+.box-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--faint);font-size:10.5px;letter-spacing:.08em}
+.copy{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:4px 12px;font-family:var(--mono);font-size:10.5px;cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--bg)}
+.sha{word-break:break-all;color:var(--ink-2)}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.map{grid-template-columns:1fr;height:auto}.map div{min-height:48px}}
+</style>
 </head>
 <body>
-<p>正在前往 <a href="/#product-appdata-analyzer">AppData Analyzer</a> …</p>
+<header><div class="bar">
+  <a class="brand" href="/">WINTOOLS</a>
+  <nav>
+    <a href="/" id="n1">首页</a>
+    <a href="/compare/" id="n2">对比</a>
+    <a href="/changelog/" id="n3">变更日志</a>
+    <button id="theme" type="button" aria-label="Toggle theme">◐</button>
+    <button id="lang" type="button" style="font-family:var(--mono);font-size:12px">EN</button>
+  </nav>
+</div></header>
+<main>
+  <div class="kicker">06 / APPDATA · v1.0.0 · PYTHON + PYSIDE6 · 120 TESTS PASSED</div>
+  <h1>AppData Analyzer</h1>
+  <p class="lead" id="lead">只读 AppData 空间占用分析器。把 Local / Roaming / LocalLow 目录层级、大文件与文件类型分布摊开给你看。不删除、不改文件、不写注册表。</p>
+  <div class="cta">
+    <a class="btn solid" id="dl" href="https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe" target="_blank" rel="noopener noreferrer">下载单文件 EXE · 35.4 MiB ↗</a>
+    <a class="btn ghost" id="rl" href="https://github.com/guoyu901010/appdata-analyzer/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">发布页 / 校验值</a>
+  </div>
+  <section class="visual" aria-hidden="true">
+    <div class="visual-k">READ-ONLY TREE ATTRIBUTION · PORTABLE SINGLE EXE</div>
+    <div class="visual-t" id="vt">谁吃掉了你的 AppData。</div>
+    <div class="map">
+      <div class="a">Local</div>
+      <div class="b">Roaming</div>
+      <div class="c">Logs</div>
+    </div>
+  </section>
+  <section class="grid">
+    <div class="card"><h2 id="c1t">逐层下钻定位</h2><p id="c1d">主目录树快速下钻，右侧同步列出 Top N 占用目录，底部汇总大文件与类型分布。</p></div>
+    <div class="card"><h2 id="c2t">全程严格只读</h2><p id="c2d">不删除文件、不改写系统配置、不碰注册表；结果支持导出三种 CSV 报告。</p></div>
+    <div class="card"><h2 id="c3t">单文件便携即用</h2><p id="c3d">自带运行时，下载即双击运行；零遥测、不需要管理员权限、无需联网。</p></div>
+  </section>
+  <div class="box">
+    <div class="box-top"><span>SHA-256 · AppDataAnalyzer.exe</span><button class="copy" id="cp-sha" type="button">COPY</button></div>
+    <div class="sha" id="sha-val">7ddc19f1f2557d5002bc21ce2fddff604810ee602487734bcf6d02a776f2d25d</div>
+  </div>
+  <div class="box">
+    <div class="box-top"><span>POWERSHELL · DOWNLOAD &amp; VERIFY</span><button class="copy" id="cp-ps" type="button">COPY</button></div>
+    <div class="sha" id="ps-val">$u="https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe"; $f="$env:USERPROFILE\Downloads\AppDataAnalyzer.exe"; Invoke-WebRequest $u -OutFile $f; (Get-FileHash $f -Algorithm SHA256).Hash -eq "7DDC19F1F2557D5002BC21CE2FDDFF604810EE602487734BCF6D02A776F2D25D"</div>
+  </div>
+  <footer>
+    <span>WINTOOLS · Windows 10/11 x64</span>
+    <span style="display:flex;gap:18px"><a href="/">← Home</a><a href="/compare/">Compare</a><a href="/changelog/">Changelog</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  var h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
+  document.getElementById('theme').onclick=function(){var d=h.getAttribute('data-theme')==='dark';if(d)h.removeAttribute('data-theme');else h.setAttribute('data-theme','dark');if(m)m.content=d?'#FFFFFF':'#0F110E';try{localStorage.setItem('wintools-theme',d?'light':'dark');}catch(e){}};
+  function bindCopy(bId,sId){var b=document.getElementById(bId);b.onclick=function(){navigator.clipboard.writeText(document.getElementById(sId).textContent.trim()).then(function(){b.textContent='COPIED ✓';setTimeout(function(){b.textContent='COPY';},1800);});};}
+  bindCopy('cp-sha','sha-val');bindCopy('cp-ps','ps-val');
+  var lb=document.getElementById('lang');
+  function apply(en){
+    h.lang=en?'en':'zh-CN';h.classList.toggle('lang-en',en);lb.textContent=en?'中':'EN';
+    document.getElementById('n1').textContent=en?'Home':'首页';
+    document.getElementById('n2').textContent=en?'Compare':'对比';
+    document.getElementById('n3').textContent=en?'Changelog':'变更日志';
+    document.getElementById('lead').textContent=en?'Read-only AppData disk usage analyzer. Breaks down Local, Roaming, and LocalLow hierarchies, large files, and file types — never deletes, edits, or writes registry keys.':'只读 AppData 空间占用分析器。把 Local / Roaming / LocalLow 目录层级、大文件与文件类型分布摊开给你看。不删除、不改文件、不写注册表。';
+    document.getElementById('vt').textContent=en?'See what eats your AppData.':'谁吃掉了你的 AppData。';
+    document.getElementById('dl').textContent=en?'Download single EXE · 35.4 MiB ↗':'下载单文件 EXE · 35.4 MiB ↗';
+    document.getElementById('rl').textContent=en?'Release & checksums':'发布页 / 校验值';
+    document.getElementById('c1t').textContent=en?'Drill-down attribution':'逐层下钻定位';
+    document.getElementById('c1d').textContent=en?'Explore the directory tree alongside Top-N consumers, large-file rankings, and type totals.':'主目录树快速下钻，右侧同步列出 Top N 占用目录，底部汇总大文件与类型分布。';
+    document.getElementById('c2t').textContent=en?'Strictly read-only':'全程严格只读';
+    document.getElementById('c2d').textContent=en?'Zero deletions, zero config edits, zero registry writes. Export results to three CSV formats offline.':'不删除文件、不改写系统配置、不碰注册表；结果支持导出三种 CSV 报告。';
+    document.getElementById('c3t').textContent=en?'Portable single file':'单文件便携即用';
+    document.getElementById('c3d').textContent=en?'Bundled runtime runs directly on double-click — zero telemetry, no admin rights, no network access.':'自带运行时，下载即双击运行；零遥测、不需要管理员权限、无需联网。';
+  }
+  lb.onclick=function(){var en=!h.classList.contains('lang-en');try{localStorage.setItem('wintools-lang',en?'en':'zh');}catch(e){}apply(en);};
+  apply(h.classList.contains('lang-en'));
+})();
+</script>
 </body>
 </html>

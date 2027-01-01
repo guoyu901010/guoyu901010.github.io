@@ -3,14 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141513'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FFFFFF' stroke-opacity='.42' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFFFFF'/%3E%3Crect x='43' y='13' width='8' height='8' rx='2' fill='%23E5484D'/%3E%3C/svg%3E">
 <title>NetOps — WINTOOLS</title>
-<meta name="description" content="NetOps：网络故障诊断、设备配置分析与只读诊断采集。前往 WINTOOLS 产品页。">
-<link rel="canonical" href="https://guoyu901010.github.io/">
-<meta http-equiv="refresh" content="0; url=/#product-netops">
-<script>location.replace("/#product-netops");</script>
-<style>html{background:#F1EFE9;color:#101214;font:14px/1.7 "IBM Plex Sans","PingFang SC","Microsoft YaHei",sans-serif}body{margin:0;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#D9480F}</style>
+<meta name="description" content="NetOps v0.4.1：网络故障诊断、交换机/路由器配置分析与只读采集。29.1 MiB EXE，MIT 协议，1,257 项测试通过。">
+<link rel="canonical" href="https://guoyu901010.github.io/netops/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NetOps v0.4.1 — WINTOOLS">
+<meta property="og:description" content="网络故障诊断、设备配置分析与只读采集。MIT 协议，1,257 项测试通过。">
+<meta property="og:url" content="https://guoyu901010.github.io/netops/">
+<meta property="og:image" content="https://guoyu901010.github.io/assets/shots/netops.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NetOps","softwareVersion":"0.4.1","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
+<script>try{if(localStorage.getItem('wintools-lang')==='en'){document.documentElement.classList.add('lang-en');document.documentElement.lang='en';}var t=localStorage.getItem('wintools-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').content='#0F110E';}}catch(e){}</script>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--bg:#FFFFFF;--canvas:#F5F5F4;--ink:#141513;--ink-2:#3D3E3B;--mute:#6B6D68;--faint:#9FA19B;--line:rgba(20,21,19,.11);--accent:#E5484D;--sans:'IBM Plex Sans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+html[data-theme="dark"]{--bg:#0F110E;--canvas:#151714;--ink:#F0F0EE;--ink-2:#C9CAC6;--mute:#8F928B;--faint:#5E615B;--line:rgba(240,240,238,.12);--accent:#FF6369}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(20px);border-bottom:.5px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;height:56px;padding:0 clamp(20px,3vw,36px);display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.brand::after{content:"";width:6px;height:6px;border-radius:1px;background:var(--accent)}
+nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+nav a,nav button{height:32px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;font-family:var(--sans)}
+nav a:hover,nav button:hover{background:var(--canvas);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:clamp(44px,6vw,76px) clamp(20px,3vw,36px) 72px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint)}
+h1{margin-top:12px;font-size:clamp(32px,4.2vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.lead{margin-top:14px;max-width:42em;font-size:16px;color:var(--mute);line-height:1.75}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{height:38px;padding:0 20px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.solid{background:var(--ink);color:var(--bg)}
+.ghost{border:1px solid var(--line);color:var(--ink)}
+.ghost:hover{background:var(--canvas)}
+.shot{margin-top:38px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0B1018;box-shadow:0 28px 60px -36px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;height:auto}
+.grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:22px 24px;border-radius:18px;background:var(--canvas)}
+.card h2{font-size:15px;font-weight:500}
+.card p{margin-top:8px;font-size:13.5px;color:var(--mute);line-height:1.7}
+.box{margin-top:28px;padding:22px 24px;border-radius:18px;background:var(--canvas);font-family:var(--mono);font-size:12px;overflow-x:auto}
+.box-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--faint);font-size:10.5px;letter-spacing:.08em}
+.copy{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:4px 12px;font-family:var(--mono);font-size:10.5px;cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--bg)}
+.sha{word-break:break-all;color:var(--ink-2)}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<p>正在前往 <a href="/#product-netops">NetOps</a> …</p>
+<header><div class="bar">
+  <a class="brand" href="/">WINTOOLS</a>
+  <nav>
+    <a href="/" id="n1">首页</a>
+    <a href="/compare/" id="n2">对比</a>
+    <a href="/changelog/" id="n3">变更日志</a>
+    <button id="theme" type="button" aria-label="Toggle theme">◐</button>
+    <button id="lang" type="button" style="font-family:var(--mono);font-size:12px">EN</button>
+  </nav>
+</div></header>
+<main>
+  <div class="kicker">04 / NETOPS · v0.4.1 · PYTHON 3.13 · MIT · 1,257 TESTS PASSED</div>
+  <h1>NetOps</h1>
+  <p class="lead" id="lead">面向网络运维人员的只读故障诊断助手。自动识别华为、H3C、思科、锐捷、中兴与 Juniper 配置，结合端点与 pcap 证据给出带置信度的诊断结论。</p>
+  <div class="cta">
+    <a class="btn solid" id="dl" href="https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-Setup.exe" target="_blank" rel="noopener noreferrer">下载安装包 · 29.1 MiB ↗</a>
+    <a class="btn ghost" id="pt" href="https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-v0.4.1-win64.zip" target="_blank" rel="noopener noreferrer">便携 ZIP · 32.7 MiB</a>
+    <a class="btn ghost" id="rl" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.4.1" target="_blank" rel="noopener noreferrer">发布页 / 校验值</a>
+  </div>
+  <figure class="shot"><img src="/assets/shots/netops.webp" alt="NetOps switch diagnostics interface" width="1028" height="840"></figure>
+  <section class="grid">
+    <div class="card"><h2 id="c1t">多厂商只读分析</h2><p id="c1d">覆盖 VLAN/Trunk、STP、三层路由与基线合规检查；不向任何网络设备下发配置。</p></div>
+    <div class="card"><h2 id="c2t">带置信度的诊断证据</h2><p id="c2d">联合端点采集、设备配置与 pcap 快照，输出结构化问题列表与明确建议动作码。</p></div>
+    <div class="card"><h2 id="c3t">1,257 项测试 · MIT</h2><p id="c3d">安装包内含 Python 3.13 运行时；无后台遥测，可选手动检查更新。</p></div>
+  </section>
+  <div class="box">
+    <div class="box-top"><span>SHA-256 · NetOps-Setup.exe</span><button class="copy" id="cp-sha" type="button">COPY</button></div>
+    <div class="sha" id="sha-val">2308b2d521cceaa40dac7794a3b55834440005b76721f1ea5f36e706a16924e0</div>
+  </div>
+  <div class="box">
+    <div class="box-top"><span>POWERSHELL · DOWNLOAD &amp; VERIFY</span><button class="copy" id="cp-ps" type="button">COPY</button></div>
+    <div class="sha" id="ps-val">$u="https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-Setup.exe"; $f="$env:USERPROFILE\Downloads\NetOps-Setup.exe"; Invoke-WebRequest $u -OutFile $f; (Get-FileHash $f -Algorithm SHA256).Hash -eq "2308B2D521CCEAA40DAC7794A3B55834440005B76721F1EA5F36E706A16924E0"</div>
+  </div>
+  <footer>
+    <span>WINTOOLS · Windows 10/11 x64</span>
+    <span style="display:flex;gap:18px"><a href="/">← Home</a><a href="/compare/">Compare</a><a href="/changelog/">Changelog</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  var h=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
+  document.getElementById('theme').onclick=function(){var d=h.getAttribute('data-theme')==='dark';if(d)h.removeAttribute('data-theme');else h.setAttribute('data-theme','dark');if(m)m.content=d?'#FFFFFF':'#0F110E';try{localStorage.setItem('wintools-theme',d?'light':'dark');}catch(e){}};
+  function bindCopy(bId,sId){var b=document.getElementById(bId);b.onclick=function(){navigator.clipboard.writeText(document.getElementById(sId).textContent.trim()).then(function(){b.textContent='COPIED ✓';setTimeout(function(){b.textContent='COPY';},1800);});};}
+  bindCopy('cp-sha','sha-val');bindCopy('cp-ps','ps-val');
+  var lb=document.getElementById('lang');
+  function apply(en){
+    h.lang=en?'en':'zh-CN';h.classList.toggle('lang-en',en);lb.textContent=en?'中':'EN';
+    document.getElementById('n1').textContent=en?'Home':'首页';
+    document.getElementById('n2').textContent=en?'Compare':'对比';
+    document.getElementById('n3').textContent=en?'Changelog':'变更日志';
+    document.getElementById('lead').textContent=en?'A read-only troubleshooting assistant for network ops. Parses Huawei, H3C, Cisco, Ruijie, ZTE, and Juniper configs alongside endpoint and pcap evidence with confidence scores.':'面向网络运维人员的只读故障诊断助手。自动识别华为、H3C、思科、锐捷、中兴与 Juniper 配置，结合端点与 pcap 证据给出带置信度的诊断结论。';
+    document.getElementById('dl').textContent=en?'Download installer · 29.1 MiB ↗':'下载安装包 · 29.1 MiB ↗';
+    document.getElementById('pt').textContent=en?'Portable ZIP · 32.7 MiB':'便携 ZIP · 32.7 MiB';
+    document.getElementById('rl').textContent=en?'Release & checksums':'发布页 / 校验值';
+    document.getElementById('c1t').textContent=en?'Multi-vendor read-only checks':'多厂商只读分析';
+    document.getElementById('c1d').textContent=en?'Audits VLAN/Trunk, STP, L3 routing, and baseline compliance — never pushes config changes to network gear.':'覆盖 VLAN/Trunk、STP、三层路由与基线合规检查；不向任何网络设备下发配置。';
+    document.getElementById('c2t').textContent=en?'Evidence with confidence':'带置信度的诊断证据';
+    document.getElementById('c2d').textContent=en?'Combines endpoint probes, device configs, and pcap snapshots into structured findings with clear action codes.':'联合端点采集、设备配置与 pcap 快照，输出结构化问题列表与明确建议动作码。';
+    document.getElementById('c3t').textContent=en?'1,257 tests · MIT':'1,257 项测试 · MIT';
+    document.getElementById('c3d').textContent=en?'Python 3.13 runtime bundled in the installer. Zero background telemetry; manual update check only.':'安装包内含 Python 3.13 运行时；无后台遥测，可选手动检查更新。';
+  }
+  lb.onclick=function(){var en=!h.classList.contains('lang-en');try{localStorage.setItem('wintools-lang',en?'en':'zh');}catch(e){}apply(en);};
+  apply(h.classList.contains('lang-en'));
+})();
+</script>
 </body>
 </html>
