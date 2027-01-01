@@ -49,19 +49,27 @@ jobs:
       - name: Record today's download snapshot
         run: node tools/snapshot-downloads.mjs --write
 
+      - name: Mirror history & refresh static /data/latest.json
+        run: |
+          mkdir -p data
+          if [ -f extras/data/downloads-history.json ]; then
+            cp extras/data/downloads-history.json data/downloads-history.json
+          fi
+          node tools/build-latest-json.mjs
+
       - name: Commit and push when the page changed
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- index.html extras/data/downloads-history.json; then
+          if git diff --quiet -- index.html data/downloads-history.json data/latest.json extras/data/downloads-history.json; then
             echo "no download-count change; nothing to commit"
             exit 0
           fi
-          git add index.html extras/data/downloads-history.json
-          git commit -m "chore: refresh download counts (+ daily snapshot)"
+          git add index.html data/downloads-history.json data/latest.json extras/data/downloads-history.json
+          git commit -m "chore: refresh download counts (+ daily snapshot & latest.json)"
           git push origin HEAD:main
-          echo "committed refreshed download counts and daily snapshot"
+          echo "committed refreshed download counts, daily snapshot, and latest.json"
 
       - name: Upload report on failure
         if: failure()

@@ -64,7 +64,8 @@ const payload = {
   products,
 };
 
-const outDir = existsSync(join(ROOT, 'extras', 'data')) ? join(ROOT, 'extras', 'data') : join(ROOT, 'data');
+// Deploy repo serves root data/latest.json; workspace writes extras/data/latest.json.
+const outDir = existsSync(join(ROOT, 'data')) ? join(ROOT, 'data') : join(ROOT, 'extras', 'data');
 mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, 'latest.json');
 writeFileSync(outFile, JSON.stringify(payload, null, 2) + '\n', 'utf8');
