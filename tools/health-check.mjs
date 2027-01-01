@@ -156,13 +156,17 @@ const HTML_ACCEPT = 'text/html,application/xhtml+xml,*/*;q=0.8';
 function productCheck(id, path) {
   return {
     id: id,
-    title: path + ' 200 + 正文含 #product-',
+    title: path + ' 200 + 独立落地页（WINTOOLS + JSON-LD + SHA）',
     path: path,
     type: 'html',
     accept: HTML_ACCEPT,
-    passNote: '正文含 #product- ✓',
+    passNote: 'WINTOOLS + SoftwareApplication + sha-val ✓',
     validate: function (res) {
-      return res.body.indexOf('#product-') >= 0 ? [] : ['正文不含 #product-'];
+      const problems = [];
+      if (res.body.indexOf('WINTOOLS') < 0) problems.push('正文不含 WINTOOLS');
+      if (res.body.indexOf('SoftwareApplication') < 0) problems.push('缺少 SoftwareApplication JSON-LD');
+      if (res.body.indexOf('sha-val') < 0) problems.push('缺少 SHA 校验块');
+      return problems;
     },
   };
 }
@@ -249,6 +253,23 @@ const CHECKS = [
     accept: 'application/xml,text/xml,*/*;q=0.8',
     passNote: '',
     validate: null,
+  },
+  {
+    id: 'latest-json',
+    title: '/data/latest.json 200 + 6 款产品 JSON',
+    path: '/data/latest.json',
+    type: 'html',
+    accept: 'application/json,*/*;q=0.8',
+    passNote: 'JSON schema + 6 products ✓',
+    validate: function (res) {
+      try {
+        const data = JSON.parse(res.body);
+        const count = data && data.products ? Object.keys(data.products).length : 0;
+        return count === 6 ? [] : ['products 数量不是 6（实际：' + count + '）'];
+      } catch (e) {
+        return ['JSON 解析失败：' + (e.message || e)];
+      }
+    },
   },
 ];
 
