@@ -20,8 +20,10 @@
  *
  * Data: GET /repos/guoyu901010/<repo>/releases?per_page=100 (Link pagination is
  * followed), then sum assets[].download_count over ALL releases, including
- * pre-releases and older versions - that is the lifetime download count the
- * page advertises. No client-side telemetry is involved: this runs at build /
+ * pre-releases and older versions - but ONLY for program assets (installers,
+ * portable zips, exe/msi/msix). SHA256SUMS.txt, manifest.json, LICENSE and other
+ * text/metadata files are excluded, so one install is not counted 2-3 times.
+ * That is the lifetime download count the page advertises. No client-side telemetry is involved: this runs at build /
  * CI time only.
  *
  * Usage:
@@ -69,6 +71,19 @@ const PRODUCTS = [
 class SyncError extends Error {}
 /* GitHub API unreachable / rate limited: skip instead of failing the run. */
 class UpstreamUnavailable extends Error {}
+
+/**
+ * True for assets a person actually downloads to run the product (exe / msi /
+ * msix / zip ...). False for checksum lists, manifests, licences and any
+ * text/markdown/json/signature file.
+ */
+export function isProgramAsset(name) {
+  const n = String(name || '').trim();
+  if (!n) return false;
+  if (/^(SHA256SUMS|SHA512SUMS|manifest|LICENSE|COPYING|NOTICE|README)(\.[a-z0-9]+)?$/i.test(n)) return false;
+  if (/\.(txt|md|json|sig|asc|sha256|sha512|sbom|yml|yaml|xml|pem|cer)$/i.test(n)) return false;
+  return true;
+}
 
 function fail(message) {
   throw new SyncError(message);
@@ -252,6 +267,9 @@ function countDown(products, repos, sourceLabel) {
             p.repo + ': invalid download_count for asset ' + String(asset.name || '#' + ai) + ': ' + JSON.stringify(n),
           );
         }
+        // Only real program downloads count: checksum lists, manifests, licences and
+        // other text/metadata files are fetched by verifiers and bots, not users.
+        if (!isProgramAsset(asset.name)) return;
         downloads += n;
         assets += 1;
       });

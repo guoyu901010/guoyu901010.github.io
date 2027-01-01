@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = join(ROOT, 'index.html');
 const HISTORY = join(ROOT, 'extras', 'data', 'downloads-history.json');
-const SCHEMA = 1;
+const SCHEMA = 2; // 2 = counts program files only (no SHA256SUMS/manifest); schema 1 lives in downloads-history.legacy.json
 const MAX_DAYS = 730;
 
 const argv = process.argv.slice(2);
@@ -74,7 +74,7 @@ function readHistory() {
   if (!existsSync(HISTORY)) return { schema: SCHEMA, updatedAt: null, days: [] };
   try {
     const parsed = JSON.parse(readFileSync(HISTORY, 'utf8'));
-    if (!parsed || !Array.isArray(parsed.days)) return { schema: SCHEMA, updatedAt: null, days: [] };
+    if (!parsed || !Array.isArray(parsed.days) || parsed.schema !== SCHEMA) return { schema: SCHEMA, updatedAt: null, days: [] };
     return parsed;
   } catch {
     return { schema: SCHEMA, updatedAt: null, days: [] };
