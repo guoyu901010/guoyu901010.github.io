@@ -38,7 +38,15 @@ if (stage && stageHost && overlay && inspectMount) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
-  renderer.domElement.setAttribute('aria-label', '三维磁盘盘片模型：拖拽旋转，滚轮缩放');
+  function setCanvasAria() {
+    var isEn = (window.WINTOOLS_I18N && window.WINTOOLS_I18N.lang === 'en') || document.documentElement.classList.contains('lang-en');
+    renderer.domElement.setAttribute(
+      'aria-label',
+      isEn ? '3D disk platter model: drag to rotate, scroll to zoom' : '三维磁盘盘片模型：拖拽旋转，滚轮缩放'
+    );
+  }
+  setCanvasAria();
+  window.addEventListener('wintools:langchange', setCanvasAria);
   stageHost.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();

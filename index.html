@@ -230,7 +230,7 @@ body.inspecting{overflow:hidden;}
 
 /* English typography tuning */
 html.lang-en header nav{gap:1.1rem;font-size:.8125rem;}
-html.lang-en h1{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.02em;}
+html.lang-en h1.hero-title{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.02em;}
 html.lang-en #paper h2{max-width:58rem;}
 
 /* ============================================================
@@ -719,7 +719,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
     padding-right:clamp(20px,3.2vw,40px)!important;
   }
   header{
-    background:color-mix(in srgb,var(--bg) 86%,transparent)!important;
+    background:color-mix(in srgb,var(--bg) 94%,transparent)!important;
     border-bottom:.5px solid var(--line)!important;
     backdrop-filter:saturate(1.4) blur(20px);
     -webkit-backdrop-filter:saturate(1.4) blur(20px);
@@ -1186,9 +1186,43 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
   .js-reveal{transform:translateY(10px);transition:opacity .55s var(--spring),transform .55s var(--spring);}
   @media(prefers-reduced-motion:reduce){.js-reveal{opacity:1;transform:none;}.gz-cursor,.gz-clock i{animation:none;}}
 
+  /* ---- dark mode contrast parity for Tailwind utility classes & SVGs ---- */
+  html[data-theme="dark"] .text-manual-ink{color:var(--ink)!important;}
+  html[data-theme="dark"] .text-manual-ink\/85,
+  html[data-theme="dark"] .text-manual-ink\/80,
+  html[data-theme="dark"] .text-manual-ink\/75{color:var(--ink-2)!important;}
+  html[data-theme="dark"] .text-manual-ink\/70,
+  html[data-theme="dark"] .text-manual-ink\/65,
+  html[data-theme="dark"] .text-manual-ink\/60,
+  html[data-theme="dark"] .text-manual-ink\/55{color:var(--mute)!important;}
+  html[data-theme="dark"] .text-manual-ink\/50,
+  html[data-theme="dark"] .text-manual-ink\/45,
+  html[data-theme="dark"] .text-manual-ink\/40{color:var(--faint)!important;}
+  html[data-theme="dark"] .bg-manual-ink\/5{background-color:rgba(240,240,238,.05)!important;}
+  html[data-theme="dark"] .bg-manual-ink{background-color:var(--ink)!important;}
+  html[data-theme="dark"] .dl-count{color:var(--mute)!important;}
+  html[data-theme="dark"] .dl-count span[data-dl-count]{color:var(--ink)!important;}
+  html[data-theme="dark"] .dl-ext .ext-grid a{color:var(--ink-2)!important;}
+  html[data-theme="dark"] .sha-guide-sum,
+  html[data-theme="dark"] .sha-lead,
+  html[data-theme="dark"] .sha-p,
+  html[data-theme="dark"] .sha-note{color:var(--ink-2)!important;}
+  html[data-theme="dark"] .sha-code{background:var(--canvas)!important;border-color:var(--line)!important;}
+  html[data-theme="dark"] .sha-code code{color:var(--ink)!important;}
+  html[data-theme="dark"] .sha-code .copy-btn{color:var(--mute)!important;border-color:var(--line-2)!important;}
+  html[data-theme="dark"] #benchmarks svg line[stroke="#101214"],
+  html[data-theme="dark"] #benchmarks svg path[stroke="#101214"]{stroke:var(--ink)!important;}
+  html[data-theme="dark"] #benchmarks svg circle[fill="#101214"]{fill:var(--ink)!important;}
+  html[data-theme="dark"] #paper .paper-abstract + .grid > div .text-manual-ink\/85{color:var(--ink-2)!important;}
+  html[data-theme="dark"] #paper .paper-abstract + .grid > div .text-manual-ink\/60,
+  html[data-theme="dark"] #paper .paper-abstract + .grid > div .text-manual-ink\/55{color:var(--mute)!important;}
+  html.lang-en .gz-statement{font-size:clamp(20px,1.25vw + 10px,27px);line-height:1.78;letter-spacing:-.015em;}
+  html.lang-en .sec-head h2{line-height:1.35;letter-spacing:-.02em;}
+
   @media(max-width:640px){
     .hero{min-height:auto;padding:52px 0 42px!important;}
     .gz-statement{font-size:19px;line-height:1.85;text-align:left;}
+    html.lang-en .gz-statement{font-size:19px;line-height:1.85;text-align:left;}
     .gz-hero-stats,.gz-hero-links{align-self:flex-start;}
     .footer-cta{flex-direction:column;align-items:flex-start;}
   }
@@ -1220,7 +1254,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <a class="text-manual-ink/75 hover:text-primary transition-colors" href="#downloads">下载</a>
 <a class="text-manual-ink/75 hover:text-primary transition-colors" href="#paper">论文</a>
 <a class="text-manual-ink/75 hover:text-primary transition-colors" href="#footer">联系</a>
-<a class="text-manual-ink/75 hover:text-primary transition-colors" href="/changelog/">变更日志</a>
+<a class="nav-link text-manual-ink/75 hover:text-primary transition-colors" href="/changelog/">变更日志</a>
 </nav>
 <!-- Right: index menu + EN language toggle -->
 <div class="flex items-center gap-2.5">
@@ -1718,7 +1752,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <h3 class="font-mono text-xs font-semibold tracking-wider text-manual-ink">软件下载 / SOFTWARE DOWNLOADS</h3>
 <div style="flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 16px">
 <span class="font-mono text-[10px] text-manual-ink/50">DIRECT FROM GITHUB RELEASES · SHA-256 BELOW</span>
-<span class="font-mono text-[10px] text-manual-ink/50">↓ <span data-dl-total>1,310</span> ASSET DOWNLOADS · ALL PRODUCTS</span>
+<span class="font-mono text-[10px] text-manual-ink/50">↓ <span data-dl-total>1,344</span> ASSET DOWNLOADS · ALL PRODUCTS</span>
 <a class="manual-pdf-link font-mono text-[10px] text-manual-ink/55 hover:text-primary underline underline-offset-2" href="assets/manual.pdf" download>MANUAL (PDF) ↗</a>
 </div>
 </div>
@@ -1730,7 +1764,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">C 盘扫描、占用归因与安全清理</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">CDriveCleaner-Setup-3.0.31.exe</span><br><span>EXE · 138.2 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="cdrivecleaner">476</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">CDriveCleaner-Setup-3.0.31.exe</span><br><span>EXE · 138.2 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="cdrivecleaner">484</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">02d754ce53b46686f633405cf6d611f769d60610c28ec34284e0384624743273</code>
@@ -1749,7 +1783,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">局域网设备发现、端口与链路质量诊断</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">NetDiagnostic-1.1.3-x64.msi</span><br><span>MSI · 3.84 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="net-diagnostic">341</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">NetDiagnostic-1.1.3-x64.msi</span><br><span>MSI · 3.84 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="net-diagnostic">347</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">a0f74c2734ea832cfc022274061089023ebfb69d31d8397e8428f4283f8547e8</code>
@@ -1767,7 +1801,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">系统健康监测、启动项治理与一键体检</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">WindowsHealthManager-Setup-0.33.1.exe</span><br><span>EXE · 14.7 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="windows-health-manager">280</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">WindowsHealthManager-Setup-0.33.1.exe</span><br><span>EXE · 14.7 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="windows-health-manager">284</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">99db5f16fce12d4b7f32be9622563ed3d2f7af06c5ec8fdd0277a91714b193f4</code>
@@ -1785,7 +1819,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">网络故障诊断、设备配置分析与 pcap 抓包</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">NetOps-Setup.exe</span><br><span>EXE · 29.1 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="netops">100</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">NetOps-Setup.exe</span><br><span>EXE · 29.1 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="netops">106</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">2308b2d521cceaa40dac7794a3b55834440005b76721f1ea5f36e706a16924e0</code>
@@ -1803,7 +1837,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">误删文件恢复、只读磁盘扫描与写后校验</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">FileRecoveryTool-1.0.19-win-x64.msi</span><br><span>MSI · 53.4 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="file-recovery">78</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">FileRecoveryTool-1.0.19-win-x64.msi</span><br><span>MSI · 53.4 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="file-recovery">84</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">2df2440b4a8fb6dbd92d94078613bfddfa93a9ef51227ba14a59842a0a2bde69</code>
@@ -1821,7 +1855,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <div class="font-sans text-xs text-manual-ink/65 mt-0.5">只读 AppData 空间分析，找出占用大户</div>
 </div>
 <div class="md:col-span-5 font-mono text-[10px] leading-relaxed text-manual-ink/60">
-<span class="text-manual-ink/80">AppDataAnalyzer.exe</span><br><span>EXE · 35.4 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="appdata-analyzer">35</span> ASSET DOWNLOADS · ALL VERSIONS</span>
+<span class="text-manual-ink/80">AppDataAnalyzer.exe</span><br><span>EXE · 35.4 MiB · Windows 10/11 x64</span><br><span class="dl-count" title="Cumulative GitHub Releases asset downloads — installers, portable builds and checksum manifests">↓ <span data-dl-count="appdata-analyzer">39</span> ASSET DOWNLOADS · ALL VERSIONS</span>
 <details class="group mt-2">
 <summary class="sha-toggle inline-flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-widest text-manual-ink/45 hover:text-primary transition-colors"><span class="sha-caret">+</span>SHA-256 CHECKSUM</summary>
 <code class="mt-1 block select-all break-all text-[10px] leading-relaxed text-manual-ink/55">7ddc19f1f2557d5002bc21ce2fddff604810ee602487734bcf6d02a776f2d25d</code>
@@ -2490,8 +2524,9 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
   }
 
   /* ---------- nav ---------- */
-  const navLinks = [...document.querySelectorAll('header nav a[href^="#"]')];
-  navLinks.forEach((a) => a.classList.add('nav-link'));
+  const allNavLinks = [...document.querySelectorAll('header nav a')];
+  allNavLinks.forEach((a) => a.classList.add('nav-link'));
+  const navLinks = allNavLinks.filter((a) => (a.getAttribute('href') || '').startsWith('#'));
 
   const langBtn = document.getElementById('lang-toggle');
   if (langBtn) {
@@ -2743,8 +2778,8 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
   "误删文件恢复、只读磁盘扫描与写后校验": "Deleted-file recovery, read-only disk scan and post-write verification",
   "仅诊断目标": "Diagnostic targets only",
   "未声明": "Not declared",
-  "1257 通过": "1257 passed",
-  "3001 通过": "3001 passed",
+  "1257 通过": "1,257 passed",
+  "3001 通过": "3,001 passed",
   "安装器卸载": "Uninstaller",
   "MSI 卸载": "MSI uninstall",
   "内置检查 / GitHub Releases": "Built-in check / GitHub Releases",
@@ -2863,7 +2898,7 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
   "变更日志 / CHANGELOG ↗": "CHANGELOG ↗",
   "产品对比 / COMPARE ↗": "COMPARE ↗",
   "产品对比": "Compare",
-  "印刷版手册 / MANUAL (PDF) ↗": "Printed manual / MANUAL (PDF) ↗",
+  "印刷版手册 / MANUAL (PDF) ↗": "MANUAL (PDF) ↗",
   "MANUAL (PDF) ↗": "MANUAL (PDF) ↗",
   "07 / 常见问题": "07 / FAQ",
   "装之前想知道的事，和装之后会遇到的事。": "What you want to know before you install, and what you'll run into afterwards.",
@@ -2967,6 +3002,7 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
       langBtn.setAttribute('title', switchLabel);
     }
     try { localStorage.setItem(STORAGE_KEY, current); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('wintools:langchange', { detail: { lang: current } })); } catch (e) {}
     if (announce) {
       toast(isEN ? 'English edition enabled. Benchmarks remain self-reported.' : '中文版本已恢复。基准数据仍为自报。');
     }
@@ -3186,6 +3222,66 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
   if (window.__wintoolsR10Init) return;
   window.__wintoolsR10Init = true;
 
+  var R10_COPY = {
+    zh: {
+      cordAria: '切换深浅色主题',
+      cordTitle: '拉动切换深浅色',
+      statement: [
+        '<b>WINTOOLS</b>，六款只做实事的 <b>Windows 工具</b>。<br/>',
+        '不连云端，也<b>不收遥测</b>，把日常麻烦做成趁手的小工具：<br/>',
+        '<a class="sticker" style="--tilt:-1.6deg" href="#product-cdrivecleaner"><span class="sticker-ico" aria-hidden="true" style="background:#141513">C</span>CDriveCleaner</a>、',
+        '<a class="sticker" style="--tilt:1.1deg" href="#product-net-diagnostic"><span class="sticker-ico" aria-hidden="true" style="background:#2563EB">N</span>Net Diagnostic</a>',
+        ' 和 <a class="sticker" style="--tilt:-0.9deg" href="#product-file-recovery"><span class="sticker-ico" aria-hidden="true" style="background:#E5484D">R</span>FileRecoveryTool</a>。<br/>',
+        '加上 <b>Health Manager</b>、<b>NetOps</b> 与 <b>AppData Analyzer</b>，<br/>',
+        '每次发布都附 <b>SHA-256 校验</b>与 GitHub 直链。<span class="gz-cursor" aria-hidden="true"></span>'
+      ].join(''),
+      stats: '<strong>6</strong> 款开源/免费工具<span class="sep">·</span><strong>0</strong> 遥测事件<span class="sep">·</span><strong>5,787</strong> 项通过测试',
+      ctaPrimary: '下载安装包',
+      ctaSecondary: '参数对比',
+      cards: {
+        'net-diagnostic': { title: '链路延迟，一眼看穿。', chip: '局域网发现 · 端口扫描 · RTT 1.4 ms' },
+        'windows-health-manager': { title: '系统健康，心里有数。', chip: '启动项治理 · 服务观测 · 一键体检' },
+        'netops': { title: '只读诊断，配置留痕。', chip: 'MIT · 1,257 项测试通过' },
+        'file-recovery': { title: '误删文件，只读找回。', chip: '只读扫描 · 写后校验 · 3,001 项测试' },
+        'appdata-analyzer': { title: '谁吃掉了你的 AppData。', chip: '只读分析 · 单文件便携版' }
+      },
+      clockCity: '北京 ',
+      gridHint: '按 <kbd class="gz-kbd">G</kbd> 显示网格',
+      priceCell: '¥0'
+    },
+    en: {
+      cordAria: 'Toggle light/dark theme',
+      cordTitle: 'Pull to switch light/dark mode',
+      statement: [
+        '<b>WINTOOLS</b> — six focused <b>Windows utilities</b>.<br/>',
+        'No cloud, <b>no telemetry</b>. Everyday fixes built as crisp tools:<br/>',
+        '<a class="sticker" style="--tilt:-1.6deg" href="#product-cdrivecleaner"><span class="sticker-ico" aria-hidden="true" style="background:#141513">C</span>CDriveCleaner</a>, ',
+        '<a class="sticker" style="--tilt:1.1deg" href="#product-net-diagnostic"><span class="sticker-ico" aria-hidden="true" style="background:#2563EB">N</span>Net Diagnostic</a>',
+        ' and <a class="sticker" style="--tilt:-0.9deg" href="#product-file-recovery"><span class="sticker-ico" aria-hidden="true" style="background:#E5484D">R</span>FileRecoveryTool</a>.<br/>',
+        'Plus <b>Health Manager</b>, <b>NetOps</b>, and <b>AppData Analyzer</b> —<br/>',
+        'every release ships with <b>SHA-256</b> &amp; direct GitHub links.<span class="gz-cursor" aria-hidden="true"></span>'
+      ].join(''),
+      stats: '<strong>6</strong> open-source / free tools<span class="sep">·</span><strong>0</strong> telemetry events<span class="sep">·</span><strong>5,787</strong> tests passed',
+      ctaPrimary: 'Download installers',
+      ctaSecondary: 'Compare specs',
+      cards: {
+        'net-diagnostic': { title: 'Spot link latency at a glance.', chip: 'LAN discovery · Port scan · RTT 1.4 ms' },
+        'windows-health-manager': { title: 'Know your system health.', chip: 'Startup control · Services · Health check' },
+        'netops': { title: 'Read-only diagnostics, tracked.', chip: 'MIT · 1,257 tests passed' },
+        'file-recovery': { title: 'Recover deleted files read-only.', chip: 'Read-only scan · Post-write verify · 3,001 tests' },
+        'appdata-analyzer': { title: 'See what eats your AppData.', chip: 'Read-only analysis · Portable EXE' }
+      },
+      clockCity: 'Beijing ',
+      gridHint: 'Press <kbd class="gz-kbd">G</kbd> for grid',
+      priceCell: '$0'
+    }
+  };
+
+  function getLang() {
+    if (window.WINTOOLS_I18N && window.WINTOOLS_I18N.lang) return window.WINTOOLS_I18N.lang;
+    return document.documentElement.classList.contains('lang-en') ? 'en' : 'zh';
+  }
+
   /* 0) Restore saved dark mode preference */
   try {
     var savedTheme = localStorage.getItem('wintools-theme');
@@ -3209,7 +3305,7 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
   /* 2) Inject hanging pull-cord light/dark switch */
   var cordWrap = document.createElement('div');
   cordWrap.className = 'lamp-cord-wrap';
-  cordWrap.innerHTML = '<div class="lamp-cord-line"></div><button class="lamp-knob" type="button" aria-label="切换深浅色主题" title="拉动切换深浅色"></button>';
+  cordWrap.innerHTML = '<div class="lamp-cord-line"></div><button class="lamp-knob" type="button"></button>';
   document.body.appendChild(cordWrap);
   var knob = cordWrap.querySelector('.lamp-knob');
   knob.addEventListener('click', function () {
@@ -3224,25 +3320,18 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
 
   /* 3) Build guizang.ai-style centered manifesto Hero + inline raised sticker pills + floating objects */
   var hero = document.querySelector('.hero');
+  var gzHero = null;
   if (hero && !hero.querySelector('.gz-hero')) {
-    var gzHero = document.createElement('div');
+    gzHero = document.createElement('div');
     gzHero.className = 'gz-hero';
     gzHero.innerHTML = [
       '<a class="gz-float fl-1" href="#product-cdrivecleaner" aria-label="CDriveCleaner"><span class="gz-float-tip">CDriveCleaner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3"/></svg></a>',
       '<a class="gz-float fl-2" href="#product-net-diagnostic" aria-label="Net Diagnostic"><span class="gz-float-tip">Net Diagnostic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 16h3v5H3zM9 12h3v9H9zM15 7h3v14h-3zM21 3v18"/></svg></a>',
       '<a class="gz-float fr-1" href="#product-windows-health-manager" aria-label="Windows Health Manager"><span class="gz-float-tip">Health Manager</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg></a>',
       '<a class="gz-float fr-2" href="#product-appdata-analyzer" aria-label="AppData Analyzer"><span class="gz-float-tip">AppData Analyzer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>',
-      '<h1 class="gz-statement">',
-      '  <b>WINTOOLS</b>，六款只做实事的 <b>Windows 工具</b>。<br/>',
-      '  不连云端，也<b>不收遥测</b>，把日常麻烦做成趁手的小工具：<br/>',
-      '  <a class="sticker" style="--tilt:-1.6deg" href="#product-cdrivecleaner"><span class="sticker-ico" style="background:#141513">C</span>CDriveCleaner</a>、',
-      '  <a class="sticker" style="--tilt:1.1deg" href="#product-net-diagnostic"><span class="sticker-ico" style="background:#2563EB">N</span>Net Diagnostic</a>',
-      '  和 <a class="sticker" style="--tilt:-0.9deg" href="#product-file-recovery"><span class="sticker-ico" style="background:#E5484D">R</span>FileRecoveryTool</a>。<br/>',
-      '  加上 <b>Health Manager</b>、<b>NetOps</b> 与 <b>AppData Analyzer</b>，<br/>',
-      '  每次发布都附 <b>SHA-256 校验</b>与 GitHub 直链。<span class="gz-cursor" aria-hidden="true"></span>',
-      '</h1>',
-      '<div class="gz-hero-stats"><strong>6</strong> 款开源/免费工具<span class="sep">·</span><strong>0</strong> 遥测事件<span class="sep">·</span><strong>5,787</strong> 项通过测试</div>',
-      '<div class="gz-hero-links"><a class="gz-btn-solid" href="#downloads">下载安装包</a><a class="gz-btn-ghost" href="/compare/">参数对比</a></div>'
+      '<h1 class="gz-statement"></h1>',
+      '<div class="gz-hero-stats"></div>',
+      '<div class="gz-hero-links"><a class="gz-btn-solid" href="#downloads"></a><a class="gz-btn-ghost" href="/compare/"></a></div>'
     ].join('');
     hero.insertBefore(gzHero, hero.firstChild);
   }
@@ -3253,23 +3342,23 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
     { id: 'cdrivecleaner', cls: 'is-dark', art: 'stage' },
     {
       id: 'net-diagnostic', cls: 'is-light-blue',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Rust · 9.97 MB</div><div><div class="gz-canvas-title">链路延迟，一眼看穿。</div></div><svg viewBox="0 0 360 72" style="width:100%!important;height:68px!important;padding:0!important;background:transparent!important;border:0!important" fill="none"><path d="M0 54 L36 50 L68 48 L96 54 L128 16 L150 56 L188 42 L226 44 L256 30 L292 44 L328 32 L360 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/><circle cx="128" cy="16" r="4" fill="#E5484D"/></svg><div class="gz-canvas-chip">局域网发现 · 端口扫描 · RTT 1.4 ms</div></div>'
+      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Rust · 9.97 MB</div><div><div class="gz-canvas-title"></div></div><svg viewBox="0 0 360 72" style="width:100%!important;height:68px!important;padding:0!important;background:transparent!important;border:0!important" fill="none"><path d="M0 54 L36 50 L68 48 L96 54 L128 16 L150 56 L188 42 L226 44 L256 30 L292 44 L328 32 L360 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/><circle cx="128" cy="16" r="4" fill="#E5484D"/></svg><div class="gz-canvas-chip"></div></div>'
     },
     {
       id: 'windows-health-manager', cls: 'is-sage',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python + PySide6 · 14.7 MB</div><div><div class="gz-canvas-title">系统健康，心里有数。</div></div><div style="display:flex;gap:28px;align-items:baseline;margin-top:8px"><div><div style="font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1">98.7</div><div style="font-family:var(--mono);font-size:10px;opacity:.55;margin-top:4px">HEALTH</div></div><div><div style="font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1">0</div><div style="font-family:var(--mono);font-size:10px;opacity:.55;margin-top:4px">ALERTS</div></div></div><div class="gz-canvas-chip">启动项治理 · 服务观测 · 一键体检</div></div>'
+      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python + PySide6 · 14.7 MB</div><div><div class="gz-canvas-title"></div></div><div style="display:flex;gap:28px;align-items:baseline;margin-top:8px"><div><div style="font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1">98.7</div><div style="font-family:var(--mono);font-size:10px;opacity:.55;margin-top:4px">HEALTH</div></div><div><div style="font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1">0</div><div style="font-family:var(--mono);font-size:10px;opacity:.55;margin-top:4px">ALERTS</div></div></div><div class="gz-canvas-chip"></div></div>'
     },
     {
       id: 'netops', cls: 'is-dark',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python 3.13 · 32.7 MB</div><div><div class="gz-canvas-title">只读诊断，配置留痕。</div></div><div style="font-family:var(--mono);font-size:12px;line-height:1.8;opacity:.75;background:rgba(255,255,255,.06);padding:14px 16px;border-radius:12px"><div><span style="color:#E5484D">$</span> netops collect --readonly core-sw-01</div><div>✓ config-diff: 0 drift</div><div>✓ pcap snapshot verified</div></div><div class="gz-canvas-chip">MIT · 1,257 项测试通过</div></div>'
+      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python 3.13 · 32.7 MB</div><div><div class="gz-canvas-title"></div></div><div style="font-family:var(--mono);font-size:12px;line-height:1.8;opacity:.75;background:rgba(255,255,255,.06);padding:14px 16px;border-radius:12px"><div><span style="color:#E5484D">$</span> netops collect --readonly core-sw-01</div><div>✓ config-diff: 0 drift</div><div>✓ pcap snapshot verified</div></div><div class="gz-canvas-chip"></div></div>'
     },
     {
       id: 'file-recovery', cls: 'is-warm',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">.NET 8 + WPF · 69.4 MB</div><div><div class="gz-canvas-title">误删文件，只读找回。</div></div><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:5px;width:100%"><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i></div><div class="gz-canvas-chip">只读扫描 · 写后校验 · 3,001 项测试</div></div>'
+      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">.NET 8 + WPF · 69.4 MB</div><div><div class="gz-canvas-title"></div></div><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:5px;width:100%"><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.18)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:#E5484D"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i><i style="height:22px;border-radius:4px;background:rgba(20,21,19,.08)"></i></div><div class="gz-canvas-chip"></div></div>'
     },
     {
       id: 'appdata-analyzer', cls: 'is-light-blue',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python + PySide6 · 35.4 MB</div><div><div class="gz-canvas-title">谁吃掉了你的 AppData。</div></div><div style="display:grid;grid-template-columns:3fr 2fr 1.2fr;gap:5px;height:66px"><div style="border-radius:8px;background:#141513;color:#fff;padding:8px 10px;font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end">Local 14.2 GB</div><div style="border-radius:8px;background:rgba(20,21,19,.2);padding:8px 10px;font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end">Roaming</div><div style="border-radius:8px;background:rgba(20,21,19,.09);padding:8px 8px;font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end">Logs</div></div><div class="gz-canvas-chip">只读分析 · 单文件便携版</div></div>'
+      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python + PySide6 · 35.4 MB</div><div><div class="gz-canvas-title"></div></div><div style="display:grid;grid-template-columns:3fr 2fr 1.2fr;gap:5px;height:66px"><div style="border-radius:8px;background:#141513;color:#fff;padding:8px 10px;font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end">Local 14.2 GB</div><div style="border-radius:8px;background:rgba(20,21,19,.2);padding:8px 10px;font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end">Roaming</div><div style="border-radius:8px;background:rgba(20,21,19,.09);padding:8px 8px;font-family:var(--mono);font-size:10px;display:flex;align-items:flex-end">Logs</div></div><div class="gz-canvas-chip"></div></div>'
     }
   ];
 
@@ -3288,24 +3377,67 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
 
   /* 5) Add live Beijing clock + G-grid hint in footer */
   var footNote = document.querySelector('.footer-note');
+  var clock = null;
+  var hint = null;
   if (footNote && !document.getElementById('gz-live-clock')) {
-    var clock = document.createElement('span');
+    clock = document.createElement('span');
     clock.className = 'gz-clock';
     clock.id = 'gz-live-clock';
     footNote.appendChild(clock);
-    var hint = document.createElement('span');
+    hint = document.createElement('span');
     hint.style.cssText = 'font-family:var(--mono);font-size:11px;color:var(--faint);white-space:nowrap';
-    hint.innerHTML = '按 <kbd class="gz-kbd">G</kbd> 显示网格';
     footNote.appendChild(hint);
-    function upd() {
-      var now = new Date();
-      var hh = String(now.getHours()).padStart(2, '0');
-      var mm = String(now.getMinutes()).padStart(2, '0');
-      clock.innerHTML = '<i></i>北京 ' + hh + ':' + mm;
-    }
-    upd();
-    setInterval(upd, 30000);
   }
+
+  /* Track spec table price cells (¥0 / $0) */
+  var priceCells = Array.prototype.filter.call(document.querySelectorAll('#specs .spec-table tbody td'), function (td) {
+    return td.textContent.trim() === '¥0';
+  });
+
+  function updateClock(lang) {
+    if (!clock) return;
+    var c = R10_COPY[lang] || R10_COPY.zh;
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    clock.innerHTML = '<i></i>' + c.clockCity + hh + ':' + mm;
+  }
+
+  function applyR10Lang(lang) {
+    var key = lang === 'en' ? 'en' : 'zh';
+    var c = R10_COPY[key];
+    if (knob) {
+      knob.setAttribute('aria-label', c.cordAria);
+      knob.setAttribute('title', c.cordTitle);
+    }
+    if (gzHero) {
+      var st = gzHero.querySelector('.gz-statement');
+      var stats = gzHero.querySelector('.gz-hero-stats');
+      var b1 = gzHero.querySelector('.gz-btn-solid');
+      var b2 = gzHero.querySelector('.gz-btn-ghost');
+      if (st) st.innerHTML = c.statement;
+      if (stats) stats.innerHTML = c.stats;
+      if (b1) b1.textContent = c.ctaPrimary;
+      if (b2) b2.textContent = c.ctaSecondary;
+    }
+    Object.keys(c.cards).forEach(function (id) {
+      var el = document.getElementById('product-' + id);
+      if (!el) return;
+      var t = el.querySelector('.gz-canvas-title');
+      var ch = el.querySelector('.gz-canvas-chip');
+      if (t) t.textContent = c.cards[id].title;
+      if (ch) ch.textContent = c.cards[id].chip;
+    });
+    if (hint) hint.innerHTML = c.gridHint;
+    priceCells.forEach(function (td) { td.textContent = c.priceCell; });
+    updateClock(key);
+  }
+
+  applyR10Lang(getLang());
+  setInterval(function () { updateClock(getLang()); }, 30000);
+  window.addEventListener('wintools:langchange', function (e) {
+    applyR10Lang(e && e.detail ? e.detail.lang : getLang());
+  });
 })();
 </script>
 </body></html>
