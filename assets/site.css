@@ -1227,6 +1227,15 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
   .bm-posture-item{padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);}
   .bm-posture-val{font-family:var(--sans);font-weight:500;font-size:32px;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink);}
   .bm-posture-lbl{margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;}
+  .bm-spark{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);}
+  .bm-spark svg{display:block;width:100%;height:34px;overflow:visible;}
+  .bm-spark-line{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .bm-spark-area{fill:color-mix(in srgb,var(--accent) 12%,transparent);}
+  .bm-spark-dot{fill:var(--accent);}
+  .bm-spark-meta{display:flex;justify-content:space-between;margin-top:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--faint);font-variant-numeric:tabular-nums;}
+  .gz-canvas.has-shot.is-light-shot{background:linear-gradient(155deg,#EEF6F5 0%,#E1ECEA 100%)!important;}
+  html[data-theme="dark"] .gz-canvas.has-shot.is-light-shot{background:linear-gradient(155deg,#182422 0%,#121A19 100%)!important;}
+  .gz-canvas.has-shot.is-light-shot .gz-shot-frame{background:#FFFFFF;border-color:rgba(20,21,19,.10);box-shadow:0 22px 46px -22px rgba(20,21,19,.35);}
 
   /* ---- Tighter sticker pill spacing next to punctuation ---- */
   .sticker{margin:0 .06em;}

@@ -386,6 +386,7 @@ const html = [
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1">',
   "<title>变更日志 — WINTOOLS</title>",
+  '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'%23141513\'/%3E%3Ccircle cx=\'32\' cy=\'32\' r=\'17\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-opacity=\'.42\' stroke-width=\'3\'/%3E%3Ccircle cx=\'32\' cy=\'32\' r=\'5\' fill=\'%23FFFFFF\'/%3E%3Crect x=\'43\' y=\'13\' width=\'8\' height=\'8\' rx=\'2\' fill=\'%23E5484D\'/%3E%3C/svg%3E">',
   '<meta name="theme-color" content="#FFFFFF">',
   '<meta name="description" content="WINTOOLS ' + data.length + ' 条 Windows 工具产品线的完整发布历史，数据直接来自 GitHub Releases。">',
   '<script>try{if(localStorage.getItem("wintools-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en";}var __t=localStorage.getItem("wintools-theme");if(__t==="dark"||(!__t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var __m=document.querySelector(\'meta[name="theme-color"]\');if(__m)__m.setAttribute("content","#0F110E");}}catch(e){}</script>',

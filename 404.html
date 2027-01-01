@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141513'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FFFFFF' stroke-opacity='.42' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFFFFF'/%3E%3Crect x='43' y='13' width='8' height='8' rx='2' fill='%23E5484D'/%3E%3C/svg%3E">
+<title>404 — WINTOOLS</title>
+<script>try{if(localStorage.getItem('wintools-lang')==='en'){document.documentElement.classList.add('lang-en');document.documentElement.lang='en';}var t=localStorage.getItem('wintools-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').content='#0F110E';}}catch(e){}</script>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--bg:#FFFFFF;--canvas:#F5F5F4;--ink:#141513;--mute:#6B6D68;--faint:#9FA19B;--line:rgba(20,21,19,.12);--accent:#E5484D;--sans:'IBM Plex Sans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+html[data-theme="dark"]{--bg:#0F110E;--canvas:#151714;--ink:#F0F0EE;--mute:#8F928B;--faint:#5E615B;--line:rgba(240,240,238,.12);--accent:#FF6369}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,40px);border-bottom:.5px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.brand::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--ink);background-image:radial-gradient(circle at 50% 50%,var(--bg) 2.5px,transparent 2.8px)}
+.brand::after{content:"";width:6px;height:6px;border-radius:1px;background:var(--accent);margin-left:-2px}
+.ctrl{display:flex;gap:4px}
+.ctrl button{height:32px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-family:var(--mono);font-size:12px;cursor:pointer}
+.ctrl button:hover{background:var(--canvas);color:var(--ink)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px}
+.code{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
+p{margin-top:14px;max-width:420px;font-size:15px;color:var(--mute);line-height:1.7}
+.actions{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{height:36px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:13.5px;font-weight:500;display:inline-flex;align-items:center}
+.solid{background:var(--ink);color:var(--bg)}
+.ghost{border:1px solid var(--line);color:var(--ink)}
+.ghost:hover{background:var(--canvas)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">WINTOOLS</a>
+  <div class="ctrl"><button id="lang" type="button">EN</button></div>
+</header>
+<main>
+  <div class="code">ERROR 404 · PAGE NOT FOUND</div>
+  <h1 id="t">页面不存在或已移动。</h1>
+  <p id="d">你可以返回首页查看六款 Windows 工具，或直接前往对比表与变更日志。</p>
+  <div class="actions">
+    <a class="btn solid" id="b1" href="/">返回首页</a>
+    <a class="btn ghost" id="b2" href="/#downloads">下载安装包</a>
+    <a class="btn ghost" id="b3" href="/compare/">参数对比</a>
+  </div>
+</main>
+<script>
+(function(){
+  var btn=document.getElementById('lang'),h=document.documentElement;
+  function render(en){
+    h.lang=en?'en':'zh-CN';h.classList.toggle('lang-en',en);btn.textContent=en?'中':'EN';
+    document.getElementById('t').textContent=en?'Page not found.':'页面不存在或已移动。';
+    document.getElementById('d').textContent=en?'Head back to browse all six Windows utilities, or jump straight to downloads and specs.':'你可以返回首页查看六款 Windows 工具，或直接前往对比表与变更日志。';
+    document.getElementById('b1').textContent=en?'Back home':'返回首页';
+    document.getElementById('b2').textContent=en?'Downloads':'下载安装包';
+    document.getElementById('b3').textContent=en?'Compare':'参数对比';
+  }
+  btn.addEventListener('click',function(){var en=!h.classList.contains('lang-en');try{localStorage.setItem('wintools-lang',en?'en':'zh');}catch(e){}render(en);});
+  render(h.classList.contains('lang-en'));
+})();
+</script>
+</body>
+</html>
