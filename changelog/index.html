@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>变更日志 — WINTOOLS</title>
+<meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="WINTOOLS 6 条 Windows 工具产品线的完整发布历史，数据直接来自 GitHub Releases。">
+<script>try{if(localStorage.getItem("wintools-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en";}var __t=localStorage.getItem("wintools-theme");if(__t==="dark"||(!__t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var __m=document.querySelector('meta[name="theme-color"]');if(__m)__m.setAttribute("content","#0F110E");}}catch(e){}</script>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{--paper:#F1EFE9;--ink:#101214;--dim:#5c646d;--faint:#8b929a;--orange:#D9480F;--hair:rgba(16,18,20,.18);--hair-soft:rgba(16,18,20,.09)}
@@ -16,7 +18,7 @@ a{color:inherit;text-decoration:none}
 .mono,.kicker,.role,.prod-meta,.ver,.latest,.chip,.rel-links,.stats,.foot,.rev,.notes summary,.md h3,.md h4,.md h5,time{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 .bar{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--hair);background:rgba(241,239,233,.95)}
 .bar-in{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,40px);height:60px;display:flex;align-items:center;gap:20px}
-.brand{font-family:'Archivo Narrow',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.brand{font-family:'IBM Plex Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
 .rev{font-size:10px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--hair);padding:2px 6px}
 .bar-nav{margin-left:auto;display:flex;gap:18px;font-size:12.5px;color:var(--dim)}
 .bar-nav a:hover{color:var(--orange)}
@@ -24,7 +26,7 @@ a{color:inherit;text-decoration:none}
 .hero{padding:64px 0 44px;border-bottom:1px solid var(--hair)}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .dot{width:6px;height:6px;background:var(--orange);display:inline-block}
-h1{font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.02em;margin:22px 0 0}
+h1{font-family:'IBM Plex Sans','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700;font-size:clamp(42px,6.4vw,84px);line-height:.98;letter-spacing:-.02em;margin:22px 0 0}
 .lede{max-width:760px;margin:22px 0 0;font-size:15px;line-height:1.8;color:#3a4046}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .stats span{display:inline-flex;align-items:center;gap:8px}
@@ -35,7 +37,7 @@ h1{font-family:'Archivo Narrow','PingFang SC','Microsoft YaHei',sans-serif;font-
 .product{padding:56px 0 20px;border-bottom:1px solid var(--hair);scroll-margin-top:74px}
 .prod-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
 .role{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
-h2{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.01em;margin:0}
 h2 .zh{font-family:'IBM Plex Sans','PingFang SC',sans-serif;font-weight:400;font-size:14px;color:var(--faint);margin-left:8px;letter-spacing:0}
 .prod-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .prod-meta a{border-bottom:1px solid var(--hair);padding-bottom:2px}
@@ -86,11 +88,21 @@ time{margin-left:auto;font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
 
 /* R10 Quiet Editorial Hardware (guizang.ai aesthetic) */
 :root{--bg:#FFFFFF;--bg-raised:#FAFAF9;--canvas:#F5F5F4;--ink:#141513;--ink-2:#3D3E3B;--dim:#6B6D68;--faint:#9FA19B;--accent:#E5484D;--orange:#E5484D;--hair:rgba(20,21,19,.11);--hair-soft:rgba(20,21,19,.07);--sans:'IBM Plex Sans','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace}
-html{background:var(--bg)}
-body{background-color:var(--bg);background-image:none;color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--bg);transition:background-color .3s,color .3s}
+html[data-theme="dark"]{--bg:#0F110E;--bg-raised:#161815;--canvas:#151714;--ink:#F0F0EE;--ink-2:#C9CAC6;--dim:#8F928B;--faint:#5E615B;--accent:#FF6369;--orange:#FF6369;--hair:rgba(240,240,238,.12);--hair-soft:rgba(240,240,238,.08)}
+body{background-color:var(--bg);background-image:none;color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
 ::selection{background:var(--accent);color:#fff}
 .wrap{max-width:1320px;padding:0 clamp(20px,3.2vw,40px) 84px}
-.bar{background:rgba(255,255,255,.86);border-bottom:.5px solid var(--hair);backdrop-filter:saturate(1.4) blur(20px);-webkit-backdrop-filter:saturate(1.4) blur(20px)}
+.bar{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:.5px solid var(--hair);backdrop-filter:saturate(1.4) blur(20px);-webkit-backdrop-filter:saturate(1.4) blur(20px)}
+.bar-actions{display:flex;align-items:center;gap:4px;flex:none}
+.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:32px;height:32px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--dim);font-family:var(--mono);font-size:12px;cursor:pointer;transition:color .18s,background-color .18s}
+.ctrl-btn:hover{background:var(--canvas);color:var(--ink)}
+.ctrl-btn svg{width:15px;height:15px}
+#theme-toggle .ico-sun{display:none}
+html[data-theme="dark"] #theme-toggle .ico-moon{display:none}
+html[data-theme="dark"] #theme-toggle .ico-sun{display:block}
+html[data-theme="dark"] .jump a:hover{background:#1D201C}
+html[data-theme="dark"] .latest{color:#0F110E}
 .bar-in{max-width:1320px;height:56px;padding:0 clamp(20px,3.2vw,40px);gap:16px}
 .brand{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .brand::after{content:"";display:inline-block;width:6px;height:6px;border-radius:1px;background:var(--accent)}
@@ -133,18 +145,16 @@ time{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint)}
 .copy-link:hover,.copy-link.is-copied{background:var(--canvas);color:var(--ink)}
 .copy-toast{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font-family:var(--sans);font-size:13px}
 .foot{border-top:1px solid var(--hair);margin-top:56px;padding:24px 0 36px;color:var(--dim);font-family:var(--sans);font-size:12.5px}
-@media(max-width:760px){.rel{margin:4px 0;padding:14px 0}time{margin-left:0;width:100%}}
-  .chip{font-size:9.5px}
-  .foot{margin-top:40px;font-size:12px}
-}
+@media(max-width:760px){.rel{margin:4px 0;padding:14px 0}time{margin-left:0;width:100%}.chip{font-size:9.5px}.foot{margin-top:40px;font-size:12px}}
 
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
 <a class="brand" href="/">WINTOOLS</a>
-<span class="rev">REV. 2026.12 / CHANGELOG</span>
-<nav class="bar-nav"><a href="/">首页</a><a href="/#downloads">下载</a><a href="/#paper">论文</a></nav>
+<span class="rev">REV. 2027.01 / CHANGELOG</span>
+<nav class="bar-nav"><a href="/">首页</a><a href="/compare/">对比</a><a href="/#downloads">下载</a><a href="/#paper">论文</a></nav>
+<div class="bar-actions"><button class="ctrl-btn" id="theme-toggle" type="button" aria-label="切换深浅色主题"><svg class="ico-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><button class="ctrl-btn" id="lang-toggle" type="button" aria-label="Switch to English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.9 2.6 14.1 0 17M12 3.5c-2.6 2.9-2.6 14.1 0 17"/></svg><span>EN</span></button></div>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -1173,5 +1183,6 @@ SHA256 7ddc19f1f2557d5002bc21ce2fddff604810ee602487734bcf6d02a776f2d25d</code></
   });
 })();
 </script>
+<script>(function(){var h=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),tb=document.getElementById('theme-toggle'),lb=document.getElementById('lang-toggle'),ll=lb&&lb.querySelector('span');var EN={'首页':'Home','对比':'Compare','下载':'Downloads','论文':'Preprint','← 返回首页':'← Home','04.5 / 变更日志 · CHANGELOG':'04.5 / CHANGELOG','每一次发布，':'Every release,','都有据可查。':'on the record.','自动生成':'Auto-generated','更新说明 / RELEASE NOTES':'RELEASE NOTES','发布页 / RELEASE ↗':'RELEASE ↗','单点前沿 // DISK':'SINGLE-POINT FRONTIER // DISK','网络探针 // PACKET':'PACKET PROBE // NET','旗舰 // SYSTEM':'FLAGSHIP // SYSTEM','网络运维 // EVIDENCE':'NETOPS // EVIDENCE','数据恢复 // RECOVERY':'RECOVERY // DISK','空间分析 // APPDATA':'APPDATA // ANALYSIS','C 盘清理助手':'C: cleanup utility','网络诊断':'Network diagnostics','系统健康管家':'System health','网络诊断助手':'Network ops','误删文件恢复':'File recovery','AppData 空间分析器':'AppData analyzer','本页由 tools/build-changelog.mjs 从 GitHub Releases 自动生成；版本以各仓库 Release 为准。':'Generated by tools/build-changelog.mjs from GitHub Releases; versions track each repo’s published tags.'};function tr(s){if(EN[s])return EN[s];var mm;if((mm=s.match(/^(\d+) 条产品线、(\d+) 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。$/)))return mm[1]+' product lines, '+mm[2]+' releases. Version numbers, dates, asset sizes, and release notes come straight from GitHub Releases — unedited.';if((mm=s.match(/^(\d+) 条产品线$/)))return mm[1]+' products';if((mm=s.match(/^(\d+) 次发布$/)))return mm[1]+' releases';if((mm=s.match(/^最新 (.+)$/)))return 'Latest '+mm[1];return null;}var recs=[];var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest('script,style,svg,#lang-toggle,.md'))return NodeFilter.FILTER_REJECT;var k=n.nodeValue.replace(/\s+/g,' ').trim();return tr(k)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});var nd;while((nd=w.nextNode())){var raw=nd.nodeValue,k=raw.replace(/\s+/g,' ').trim(),l=(raw.match(/^\s*/)||[''])[0],r=(raw.match(/\s*$/)||[''])[0];recs.push({n:nd,zh:raw,en:l+tr(k)+r});}function syncM(){if(m)m.setAttribute('content',h.getAttribute('data-theme')==='dark'?'#0F110E':'#FFFFFF');}function applyL(lang){var en=lang==='en';recs.forEach(function(x){x.n.nodeValue=en?x.en:x.zh;});document.title=en?'Changelog — WINTOOLS':'变更日志 — WINTOOLS';h.lang=en?'en':'zh-CN';h.classList.toggle('lang-en',en);if(ll)ll.textContent=en?'中':'EN';if(lb)lb.setAttribute('aria-label',en?'Switch to Chinese':'Switch to English');if(tb)tb.setAttribute('aria-label',en?'Toggle light/dark theme':'切换深浅色主题');try{localStorage.setItem('wintools-lang',en?'en':'zh');}catch(e){}}if(tb)tb.addEventListener('click',function(){var nx=h.getAttribute('data-theme')==='dark'?'light':'dark';if(nx==='dark')h.setAttribute('data-theme','dark');else h.removeAttribute('data-theme');syncM();try{localStorage.setItem('wintools-theme',nx);}catch(e){}});if(lb)lb.addEventListener('click',function(){applyL(h.classList.contains('lang-en')?'zh':'en');});syncM();applyL(h.classList.contains('lang-en')?'en':'zh');})();</script>
 </body>
 </html>

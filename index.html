@@ -27,7 +27,19 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://guoyu901010.github.io/#website","url":"https://guoyu901010.github.io/","name":"WINTOOLS","inLanguage":"zh-CN"},{"@type":"SoftwareApplication","name":"CDriveCleaner","softwareVersion":"3.0.31","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/CDriveCleaner-releases/releases/download/v3.0.31/CDriveCleaner-Setup-3.0.31.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"Net Diagnostic","softwareVersion":"1.1.3","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/net-diagnostic-releases/releases/download/v1.1.3/NetDiagnostic-1.1.3-x64.msi","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"Windows Health Manager","softwareVersion":"0.33.1","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/windows-health-manager-releases/releases/download/v0.33.1/WindowsHealthManager-Setup-0.33.1.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"NetOps","softwareVersion":"0.4.1","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","license":"https://opensource.org/license/mit/","downloadUrl":"https://github.com/guoyu901010/NetOps/releases/download/v0.4.1/NetOps-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"FileRecoveryTool","softwareVersion":"1.0.19","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.19/FileRecoveryTool-1.0.19-win-x64.msi","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"SoftwareApplication","name":"AppData Analyzer","softwareVersion":"1.0.0","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}
 </script>
 <script>
-try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentElement.classList.add('lang-en'); document.documentElement.lang = 'en'; } } catch (e) {}
+try {
+  if (localStorage.getItem('wintools-lang') === 'en') {
+    document.documentElement.classList.add('lang-en');
+    document.documentElement.lang = 'en';
+  }
+  var __wtTheme = localStorage.getItem('wintools-theme');
+  var __wtDark = __wtTheme === 'dark' || (!__wtTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (__wtDark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    var __wtMeta = document.querySelector('meta[name="theme-color"]');
+    if (__wtMeta) __wtMeta.setAttribute('content', '#0F110E');
+  }
+} catch (e) {}
 </script>
 <link href="assets/tailwind.css" rel="stylesheet"/>
 <script type="importmap">
@@ -40,8 +52,6 @@ try { if (localStorage.getItem('wintools-lang') === 'en') { document.documentEle
 </script>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="assets/fonts/noto-serif-sc-700-subset.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="assets/fonts/newsreader-500-subset.woff2" as="font" type="font/woff2" crossorigin/>
 <link href="assets/fonts/fonts.css" rel="stylesheet"/>
 <link href="assets/print.css" media="print" rel="stylesheet"/>
 <style>
@@ -244,7 +254,7 @@ html.lang-en #paper h2{max-width:58rem;}
   --mute:rgba(16,18,20,.62);
   --mute-2:rgba(16,18,20,.46);
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --display:'Archivo Narrow','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --display:'IBM Plex Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
   --ease:cubic-bezier(.16,.84,.32,1);
 }
 body{text-rendering:optimizeLegibility;}
@@ -1216,6 +1226,67 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
   html[data-theme="dark"] #paper .paper-abstract + .grid > div .text-manual-ink\/85{color:var(--ink-2)!important;}
   html[data-theme="dark"] #paper .paper-abstract + .grid > div .text-manual-ink\/60,
   html[data-theme="dark"] #paper .paper-abstract + .grid > div .text-manual-ink\/55{color:var(--mute)!important;}
+  /* ---- Mobile/tablet compact theme toggle (shown when hanging pull-cord is hidden) ---- */
+  #theme-toggle{
+    display:none;align-items:center;justify-content:center;
+    width:32px;height:32px;padding:0;border:0;border-radius:999px;
+    background:transparent;color:var(--mute);transition:color .18s,background-color .18s;
+  }
+  #theme-toggle:hover{background:var(--canvas);color:var(--ink);}
+  #theme-toggle svg{width:16px;height:16px;}
+  #theme-toggle .ico-sun{display:none;}
+  html[data-theme="dark"] #theme-toggle .ico-moon{display:none;}
+  html[data-theme="dark"] #theme-toggle .ico-sun{display:block;}
+  @media(max-width:859px){#theme-toggle{display:inline-flex;}}
+
+  /* ---- Real app screenshot frame inside 16:10 canvas ---- */
+  .gz-canvas.has-shot{
+    background:linear-gradient(155deg,#131A26 0%,#0B1018 100%)!important;
+    padding:18px 18px 0!important;
+    align-items:flex-end!important;
+    justify-content:center!important;
+  }
+  .gz-shot-badge{
+    position:absolute;top:14px;left:16px;z-index:3;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(240,240,238,.78);background:rgba(15,17,14,.62);
+    border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:3px 9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .gz-shot-frame{
+    width:100%;height:calc(100% - 14px);
+    border-radius:12px 12px 0 0;overflow:hidden;
+    border:1px solid rgba(255,255,255,.12);border-bottom:0;
+    box-shadow:0 22px 46px -18px rgba(0,0,0,.7);
+    background:#0B1018;
+    transition:transform .5s var(--spring);
+  }
+  .gz-canvas.has-shot:hover .gz-shot-frame{transform:translateY(-3px) scale(1.015);}
+  .gz-shot-frame img{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:top left;
+  }
+  .gz-shot-cap{
+    position:absolute;left:16px;right:16px;bottom:14px;z-index:3;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    pointer-events:none;
+  }
+  .gz-shot-cap .gz-canvas-chip{
+    background:rgba(15,17,14,.74);color:#F0F0EE;border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+
+  /* ---- Benchmarks real-data panel bars ---- */
+  .bm-bar-track{width:100%;height:8px;border-radius:999px;background:var(--canvas-deep);overflow:hidden;}
+  .bm-bar-fill{height:100%;border-radius:999px;background:var(--ink);transition:width .7s var(--spring);}
+  .bm-bar-fill.is-accent{background:var(--accent);}
+  .bm-bar-fill.is-mute{background:var(--mute);}
+  .bm-posture-grid{display:grid;gap:16px;}
+  .bm-posture-item{padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);}
+  .bm-posture-val{font-family:var(--sans);font-weight:500;font-size:32px;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .bm-posture-lbl{margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;}
+
+  /* ---- Tighter sticker pill spacing next to punctuation ---- */
+  .sticker{margin:0 .06em;}
   html.lang-en .gz-statement{font-size:clamp(20px,1.25vw + 10px,27px);line-height:1.78;letter-spacing:-.015em;}
   html.lang-en .sec-head h2{line-height:1.35;letter-spacing:-.02em;}
 
@@ -1223,7 +1294,7 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
     .hero{min-height:auto;padding:52px 0 42px!important;}
     .gz-statement{font-size:19px;line-height:1.85;text-align:left;}
     html.lang-en .gz-statement{font-size:19px;line-height:1.85;text-align:left;}
-    .gz-hero-stats,.gz-hero-links{align-self:flex-start;}
+    .gz-hero-stats,.gz-hero-links{align-self:flex-start;text-align:left;}
     .footer-cta{flex-direction:column;align-items:flex-start;}
   }
 }
@@ -1259,6 +1330,10 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <!-- Right: index menu + EN language toggle -->
 <div class="flex items-center gap-2.5">
 <button class="index-btn" id="index-open" type="button" aria-expanded="false" aria-controls="index-menu"><span class="index-btn-dot"></span>INDEX</button>
+<button id="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+<svg class="ico-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+<svg class="ico-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+</button>
 <button class="flex items-center gap-1.5 px-3 py-1.5 solid-box font-mono text-xs font-medium text-manual-ink hover:bg-manual-ink hover:text-manual-bg transition-colors rounded-none" id="lang-toggle" type="button" aria-label="Switch to English">
 <svg aria-hidden="true" class="h-[15px] w-[15px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.9 2.6 14.1 0 17M12 3.5c-2.6 2.9-2.6 14.1 0 17"/></svg>
 <span>EN</span>
@@ -1291,17 +1366,26 @@ html.lang-en .faq-text{font-family:'IBM Plex Sans',sans-serif;font-weight:600;fo
 <main class="max-w-[1440px] mx-auto px-6 md:px-10" id="top" tabindex="-1">
 <!-- 2. 首屏 (Hero Section) -->
 <section class="hero relative hairline-b">
+<div class="gz-hero">
+<a class="gz-float fl-1" href="#product-cdrivecleaner" aria-label="CDriveCleaner"><span class="gz-float-tip">CDriveCleaner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3"/></svg></a>
+<a class="gz-float fl-2" href="#product-net-diagnostic" aria-label="Net Diagnostic"><span class="gz-float-tip">Net Diagnostic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 16h3v5H3zM9 12h3v9H9zM15 7h3v14h-3zM21 3v18"/></svg></a>
+<a class="gz-float fr-1" href="#product-windows-health-manager" aria-label="Windows Health Manager"><span class="gz-float-tip">Health Manager</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg></a>
+<a class="gz-float fr-2" href="#product-appdata-analyzer" aria-label="AppData Analyzer"><span class="gz-float-tip">AppData Analyzer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+<h1 class="gz-statement"><b>WINTOOLS</b>，六款只做实事的 <b>Windows 工具</b>。<br/>不连云端，也<b>不收遥测</b>，把日常麻烦做成趁手的小工具：<br/><a class="sticker" style="--tilt:-1.6deg" href="#product-cdrivecleaner"><span class="sticker-ico" aria-hidden="true" style="background:#141513">C</span>CDriveCleaner</a>、<a class="sticker" style="--tilt:1.1deg" href="#product-net-diagnostic"><span class="sticker-ico" aria-hidden="true" style="background:#2563EB">N</span>Net Diagnostic</a> 和 <a class="sticker" style="--tilt:-0.9deg" href="#product-file-recovery"><span class="sticker-ico" aria-hidden="true" style="background:#E5484D">R</span>FileRecoveryTool</a>。<br/>加上 <b>Health Manager</b>、<b>NetOps</b> 与 <b>AppData Analyzer</b>，<br/>每次发布都附 <b>SHA-256 校验</b>与 GitHub 直链。<span class="gz-cursor" aria-hidden="true"></span></h1>
+<div class="gz-hero-stats"><strong>6</strong> 款开源/免费工具<span class="sep">·</span><strong>0</strong> 遥测事件<span class="sep">·</span><strong>5,787</strong> 项通过测试</div>
+<div class="gz-hero-links"><a class="gz-btn-solid" href="#downloads">下载安装包</a><a class="gz-btn-ghost" href="/compare/">参数对比</a></div>
+</div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-<!-- Left column -->
+<!-- Left column (print manual edition only) -->
 <div class="lg:col-span-6 flex flex-col justify-between gap-10">
 <div>
 <div class="mono-label hero-kicker flex items-center gap-2.5 mb-7">
 <span class="inline-block w-2 h-2 bg-primary"></span>
 <span>为磁盘而生。为系统而立。</span>
 </div>
-<h1 class="hero-title text-manual-ink">
+<div class="hero-title text-manual-ink" role="presentation">
                 由 AI 驱动*
-              </h1>
+              </div>
 <p class="hero-deck">六款只做实事的 Windows 工具。</p>
 <p class="hero-lead mt-8">
               清理 C 盘、分析 AppData 空间占用、诊断网络、看护系统健康、排查网络设备，再把误删的文件找回来。没有云端账户，也没有遥测；每个下载都附 SHA-256 校验与 GitHub Releases 直链。
@@ -1976,125 +2060,110 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
 </details>
 </div>
 </section>
-<!-- 5. 03 / 基准测试 (Benchmarks) -->
+<!-- 5. 03 / 基准测试 (Benchmarks — real verifiable suite metrics) -->
 <section class="py-16 md:py-24 hairline-b" id="benchmarks">
 <div class="sec-head grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
 <div class="lg:col-span-3 sec-rail">
 <div class="font-mono text-sm font-semibold text-primary tracking-wider">03 / 基准测试</div>
-<div class="font-mono text-[11px] text-manual-ink/50 mt-1">EMPIRICAL EVALUATION</div>
+<div class="font-mono text-[11px] text-manual-ink/50 mt-1">VERIFIED SUITE METRICS</div>
 </div>
 <div class="lg:col-span-9">
 <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.1] tracking-tight text-manual-ink">
-            我们跑了基准测试。对手是我们自己。
+            用真实数字说话。不编造跑分。
           </h2>
 </div>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<!-- Chart 1: Horizontal bar chart -->
+<!-- Panel 1: Automated test suite coverage -->
 <div class="lg:col-span-6 bench-panel">
 <div class="flex items-center justify-between pb-4 mb-6 hairline-b">
-<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">每次重启的 C: 空间回收 (GB)</h3>
-<span class="font-mono text-[11px] text-primary">HIGHER IS BETTER</span>
+<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">自动化测试覆盖（通过数）</h3>
+<span class="font-mono text-[11px] text-primary">5,787 TOTAL</span>
 </div>
-<div class="space-y-5 font-mono text-xs">
+<div class="space-y-4 font-mono text-xs">
 <div>
-<div class="flex justify-between mb-1.5">
-<span>CDriveCleaner</span>
-<span class="font-semibold">41.2 GB</span>
-</div>
-<div class="w-full h-4 hairline-box bg-manual-bg">
-<div class="h-full bg-primary" style="width: 96%;"></div>
-</div>
+<div class="flex justify-between mb-1.5"><span>FileRecoveryTool</span><span class="font-semibold">3,001</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-accent" style="width:100%;"></div></div>
 </div>
 <div>
-<div class="flex justify-between mb-1.5">
-<span>Net Diagnostic</span>
-<span class="font-semibold">38.7 GB</span>
-</div>
-<div class="w-full h-4 hairline-box bg-manual-bg">
-<div class="h-full bg-manual-ink" style="width: 90%;"></div>
-</div>
+<div class="flex justify-between mb-1.5"><span>NetOps</span><span class="font-semibold">1,257</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill" style="width:41.9%;"></div></div>
 </div>
 <div>
-<div class="flex justify-between mb-1.5">
-<span>Windows Health Manager</span>
-<span class="font-semibold">39.0 GB</span>
-</div>
-<div class="w-full h-4 hairline-box bg-manual-bg">
-<div class="h-full bg-manual-ink" style="width: 91%;"></div>
-</div>
+<div class="flex justify-between mb-1.5"><span>CDriveCleaner</span><span class="font-semibold">612</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill" style="width:20.4%;"></div></div>
 </div>
 <div>
-<div class="flex justify-between mb-1.5">
-<span class="text-manual-ink/70">Windows 磁盘清理</span>
-<span class="text-manual-ink/70">0.6 GB</span>
-</div>
-<div class="w-full h-4 hairline-box bg-manual-bg">
-<div class="h-full bg-manual-ink/40" style="width: 2%;"></div>
-</div>
+<div class="flex justify-between mb-1.5"><span>Net Diagnostic</span><span class="font-semibold">408</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-mute" style="width:13.6%;"></div></div>
 </div>
 <div>
-<div class="flex justify-between mb-1.5">
-<span class="text-manual-ink/70">什么都不做（对照组）</span>
-<span class="font-semibold">41.2 GB</span>
+<div class="flex justify-between mb-1.5"><span>Windows Health Manager</span><span class="font-semibold">389</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-mute" style="width:13.0%;"></div></div>
 </div>
-<div class="w-full h-4 hairline-box bg-manual-bg">
-<div class="h-full bg-manual-ink/25" style="width: 96%;"></div>
-</div>
-</div>
+<div>
+<div class="flex justify-between mb-1.5"><span>AppData Analyzer</span><span class="font-semibold">120</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-mute" style="width:4.0%;"></div></div>
 </div>
 </div>
-<!-- Chart 2: Line chart (24-hour curve rising to 98.7) -->
+</div>
+<!-- Panel 2: Installer / package size (MiB) -->
 <div class="lg:col-span-4 bench-panel">
-<div class="bench-chart-wrap">
 <div class="flex items-center justify-between pb-4 mb-6 hairline-b">
-<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">系统健康指数</h3>
-<span class="font-mono text-xs font-semibold text-primary">98.7</span>
+<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">主安装包体积 (MiB)</h3>
+<span class="font-mono text-[11px] text-manual-ink/55">SMALLER IS LEANER</span>
 </div>
-<div class="relative h-48 w-full hairline-box p-3">
-<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 300 140">
-<!-- Grid lines -->
-<line stroke="#101214" stroke-dasharray="2 2" stroke-opacity="0.1" x1="0" x2="300" y1="35" y2="35"></line>
-<line stroke="#101214" stroke-dasharray="2 2" stroke-opacity="0.1" x1="0" x2="300" y1="70" y2="70"></line>
-<line stroke="#101214" stroke-dasharray="2 2" stroke-opacity="0.1" x1="0" x2="300" y1="105" y2="105"></line>
-<!-- Curve -->
-<polyline fill="none" points="0,122 45,115 90,98 135,84 180,62 225,40 270,22 300,14" stroke="#101214" stroke-width="1.5"></polyline>
-<!-- End point -->
-<rect fill="#E5484D" height="7" rx="1.5" width="7" x="296" y="10"></rect>
-</svg>
-<div class="flex justify-between font-mono text-[10px] text-manual-ink/50 mt-2">
-<span>T+00H</span>
-<span>T+12H</span>
-<span>T+24H</span>
+<div class="space-y-4 font-mono text-xs">
+<div>
+<div class="flex justify-between mb-1.5"><span>Net Diagnostic (MSI)</span><span class="font-semibold">3.84</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-accent" style="width:2.8%;"></div></div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5"><span>Health Manager (EXE)</span><span class="font-semibold">14.7</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill" style="width:10.6%;"></div></div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5"><span>NetOps (EXE)</span><span class="font-semibold">29.1</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill" style="width:21.1%;"></div></div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5"><span>AppData Analyzer (EXE)</span><span class="font-semibold">35.4</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill" style="width:25.6%;"></div></div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5"><span>FileRecoveryTool (MSI)</span><span class="font-semibold">53.4</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-mute" style="width:38.6%;"></div></div>
+</div>
+<div>
+<div class="flex justify-between mb-1.5"><span>CDriveCleaner (EXE)</span><span class="font-semibold">138.2</span></div>
+<div class="bm-bar-track"><div class="bm-bar-fill is-mute" style="width:100%;"></div></div>
 </div>
 </div>
 </div>
-<div class="font-mono text-[11px] text-manual-ink/60 mt-4">
-            24 小时连续观测窗口 // 稳态收敛
-          </div>
-</div>
-<!-- Chart 3: Technical gauge -->
+<!-- Panel 3: Verified suite posture -->
 <div class="lg:col-span-2 bench-panel">
-<div class="pb-4 hairline-b">
-<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">热力学稳定性</h3>
+<div class="pb-4 mb-5 hairline-b">
+<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-manual-ink">套件安全姿态</h3>
 </div>
-<div class="my-6 flex flex-col items-center justify-center">
-<svg class="w-32 h-24" viewbox="0 0 120 80">
-<path d="M 15 65 A 45 45 0 0 1 105 65" fill="none" stroke="#101214" stroke-opacity="0.2" stroke-width="6"></path>
-<path d="M 15 65 A 45 45 0 0 1 102 52" fill="none" stroke="#E5484D" stroke-width="6"></path>
-<line stroke="#101214" stroke-width="1.5" x1="60" x2="96" y1="65" y2="45"></line>
-<circle cx="60" cy="65" fill="#101214" r="3"></circle>
-</svg>
-<div class="font-mono text-2xl font-semibold text-manual-ink mt-2">0.991 σ</div>
+<div class="bm-posture-grid">
+<div class="bm-posture-item">
+<div class="bm-posture-val">0</div>
+<div class="bm-posture-lbl">遥测事件</div>
 </div>
-<div class="font-mono text-[10px] text-manual-ink/60 text-center">
-            N=1,409 // P &lt; 0.001
-          </div>
+<div class="bm-posture-item">
+<div class="bm-posture-val">6/6</div>
+<div class="bm-posture-lbl">SHA-256 校验</div>
+</div>
+<div class="bm-posture-item">
+<div class="bm-posture-val" id="bm-dl-total">1,344</div>
+<div class="bm-posture-lbl">累计资产下载</div>
+</div>
+</div>
 </div>
 </div>
 <!-- Small mono data methodology note -->
 <div class="mt-6 font-mono text-[11px] text-manual-ink/60 leading-relaxed">
-        方法论注记：所有测试均在 Windows 11 Pro 24H2 (Build 26100) 物理机上冷启动执行，关闭后台索引服务。「什么都不做（对照组）」的 41.2 GB 回收量源于测试前手动清空了回收站。
+        数据口径：测试通过数来自六个产品仓库的自动化测试集；安装包体积与下载次数均由构建脚本直接从 GitHub Releases 同步（Windows 10/11 x64），无虚构对比项。
       </div>
 </section>
 <!-- 6. 04 / 规格 (Specifications) -->
@@ -2815,14 +2884,13 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
   "局域网设备发现、端口与链路质量诊断": "LAN device discovery, port and link-quality diagnostics",
   "系统健康监测、启动项治理与一键体检": "System health monitoring, startup governance, and one-click checkup",
   "03 / 基准测试": "03 / BENCHMARKS",
-  "我们跑了基准测试。对手是我们自己。": "We ran benchmarks. The opponent was us.",
-  "每次重启的 C: 空间回收 (GB)": "C: space reclaimed per reboot (GB)",
-  "Windows 磁盘清理": "Windows Disk Cleanup",
-  "什么都不做（对照组）": "Doing nothing (control)",
-  "系统健康指数": "System health index",
-  "24 小时连续观测窗口 // 稳态收敛": "24-hour continuous observation window // steady-state convergence",
-  "热力学稳定性": "Thermodynamic stability",
-  "方法论注记：所有测试均在 Windows 11 Pro 24H2 (Build 26100) 物理机上冷启动执行，关闭后台索引服务。「什么都不做（对照组）」的 41.2 GB 回收量源于测试前手动清空了回收站。": "Methodology note: all tests ran from a cold boot on a physical Windows 11 Pro 24H2 (Build 26100) machine with background indexing disabled. The 41.2 GB credited to “doing nothing (control)” comes from manually emptying the Recycle Bin before the test.",
+  "用真实数字说话。不编造跑分。": "Real numbers. Zero invented benchmarks.",
+  "自动化测试覆盖（通过数）": "Automated test coverage (passed)",
+  "主安装包体积 (MiB)": "Primary installer size (MiB)",
+  "套件安全姿态": "Suite posture",
+  "SHA-256 校验": "SHA-256 verified",
+  "累计资产下载": "Asset downloads",
+  "数据口径：测试通过数来自六个产品仓库的自动化测试集；安装包体积与下载次数均由构建脚本直接从 GitHub Releases 同步（Windows 10/11 x64），无虚构对比项。": "Methodology: test counts come from each repository’s automated suite; installer sizes and download totals are synced directly from GitHub Releases at build time (Windows 10/11 x64), with no synthetic comparisons.",
   "04 / 规格": "04 / SPECS",
   "选择你的版本。": "Choose your version.",
   "参数维度": "Parameter",
@@ -3282,11 +3350,17 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
     return document.documentElement.classList.contains('lang-en') ? 'en' : 'zh';
   }
 
-  /* 0) Restore saved dark mode preference */
-  try {
-    var savedTheme = localStorage.getItem('wintools-theme');
-    if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-  } catch (e) {}
+  /* 0) Sync <meta name="theme-color"> & shared theme toggler (used by pull-cord + mobile button) */
+  function syncThemeMeta(theme) {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#0F110E' : '#FFFFFF');
+  }
+  syncThemeMeta(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  /* Sync cumulative download total into panel 3 if updated at build time */
+  var dlSrc = document.querySelector('[data-dl-total]');
+  var bmDl = document.getElementById('bm-dl-total');
+  if (dlSrc && bmDl) bmDl.textContent = dlSrc.textContent.trim();
 
   /* 1) Inject G-key 12-column designer grid overlay */
   var grid = document.createElement('div');
@@ -3302,51 +3376,43 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
     }
   });
 
-  /* 2) Inject hanging pull-cord light/dark switch */
+  function toggleTheme(withCordAnim) {
+    if (withCordAnim && cordWrap) {
+      cordWrap.classList.add('is-pulled');
+      setTimeout(function () { cordWrap.classList.remove('is-pulled'); }, 220);
+    }
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'light' : 'dark';
+    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    syncThemeMeta(next);
+    try { localStorage.setItem('wintools-theme', next); } catch (e) {}
+  }
+
+  /* 2) Inject hanging pull-cord light/dark switch + wire mobile #theme-toggle */
   var cordWrap = document.createElement('div');
   cordWrap.className = 'lamp-cord-wrap';
   cordWrap.innerHTML = '<div class="lamp-cord-line"></div><button class="lamp-knob" type="button"></button>';
   document.body.appendChild(cordWrap);
   var knob = cordWrap.querySelector('.lamp-knob');
-  knob.addEventListener('click', function () {
-    cordWrap.classList.add('is-pulled');
-    setTimeout(function () { cordWrap.classList.remove('is-pulled'); }, 220);
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    var next = isDark ? 'light' : 'dark';
-    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
-    try { localStorage.setItem('wintools-theme', next); } catch (e) {}
-  });
+  knob.addEventListener('click', function () { toggleTheme(true); });
+  var mobileThemeBtn = document.getElementById('theme-toggle');
+  if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', function () { toggleTheme(false); });
 
-  /* 3) Build guizang.ai-style centered manifesto Hero + inline raised sticker pills + floating objects */
-  var hero = document.querySelector('.hero');
-  var gzHero = null;
-  if (hero && !hero.querySelector('.gz-hero')) {
-    gzHero = document.createElement('div');
-    gzHero.className = 'gz-hero';
-    gzHero.innerHTML = [
-      '<a class="gz-float fl-1" href="#product-cdrivecleaner" aria-label="CDriveCleaner"><span class="gz-float-tip">CDriveCleaner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3"/></svg></a>',
-      '<a class="gz-float fl-2" href="#product-net-diagnostic" aria-label="Net Diagnostic"><span class="gz-float-tip">Net Diagnostic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 16h3v5H3zM9 12h3v9H9zM15 7h3v14h-3zM21 3v18"/></svg></a>',
-      '<a class="gz-float fr-1" href="#product-windows-health-manager" aria-label="Windows Health Manager"><span class="gz-float-tip">Health Manager</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg></a>',
-      '<a class="gz-float fr-2" href="#product-appdata-analyzer" aria-label="AppData Analyzer"><span class="gz-float-tip">AppData Analyzer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>',
-      '<h1 class="gz-statement"></h1>',
-      '<div class="gz-hero-stats"></div>',
-      '<div class="gz-hero-links"><a class="gz-btn-solid" href="#downloads"></a><a class="gz-btn-ghost" href="/compare/"></a></div>'
-    ].join('');
-    hero.insertBefore(gzHero, hero.firstChild);
-  }
+  /* 3) Static .gz-hero is baked in HTML (zero CLS, single <h1>) */
+  var gzHero = document.querySelector('.gz-hero');
 
-  /* 4) Transform #family into 2-column 16:10 showcase canvases (moving real 3D stage into Card 01!) */
+  /* 4) Transform #family into 2-column 16:10 showcase canvases (3D stage + real app screenshots!) */
   var stageFrame = document.querySelector('.stage-frame');
   var cards = [
     { id: 'cdrivecleaner', cls: 'is-dark', art: 'stage' },
     {
-      id: 'net-diagnostic', cls: 'is-light-blue',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Rust · 9.97 MB</div><div><div class="gz-canvas-title"></div></div><svg viewBox="0 0 360 72" style="width:100%!important;height:68px!important;padding:0!important;background:transparent!important;border:0!important" fill="none"><path d="M0 54 L36 50 L68 48 L96 54 L128 16 L150 56 L188 42 L226 44 L256 30 L292 44 L328 32 L360 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/><circle cx="128" cy="16" r="4" fill="#E5484D"/></svg><div class="gz-canvas-chip"></div></div>'
+      id: 'net-diagnostic', cls: 'has-shot',
+      art: '<span class="gz-shot-badge">REAL UI · v1.1.3</span><div class="gz-shot-frame"><img src="assets/shots/net-diagnostic.png" alt="Net Diagnostic real Windows desktop interface" loading="lazy" decoding="async"/></div><div class="gz-shot-cap"><div class="gz-canvas-chip"></div></div>'
     },
     {
-      id: 'windows-health-manager', cls: 'is-sage',
-      art: '<div class="gz-art-inner"><div class="gz-canvas-kicker">Python + PySide6 · 14.7 MB</div><div><div class="gz-canvas-title"></div></div><div style="display:flex;gap:28px;align-items:baseline;margin-top:8px"><div><div style="font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1">98.7</div><div style="font-family:var(--mono);font-size:10px;opacity:.55;margin-top:4px">HEALTH</div></div><div><div style="font-size:34px;font-weight:500;letter-spacing:-.04em;line-height:1">0</div><div style="font-family:var(--mono);font-size:10px;opacity:.55;margin-top:4px">ALERTS</div></div></div><div class="gz-canvas-chip"></div></div>'
+      id: 'windows-health-manager', cls: 'has-shot',
+      art: '<span class="gz-shot-badge">REAL UI · v0.33.1</span><div class="gz-shot-frame"><img src="assets/shots/whm-overview.png" alt="Windows Health Manager real Windows desktop interface" loading="lazy" decoding="async"/></div><div class="gz-shot-cap"><div class="gz-canvas-chip"></div></div>'
     },
     {
       id: 'netops', cls: 'is-dark',
@@ -3409,6 +3475,10 @@ SHA256SUMS.txt (AppData Analyzer) 364a45e222088236981328afbf9aeb67684159d8916184
     if (knob) {
       knob.setAttribute('aria-label', c.cordAria);
       knob.setAttribute('title', c.cordTitle);
+    }
+    if (mobileThemeBtn) {
+      mobileThemeBtn.setAttribute('aria-label', c.cordAria);
+      mobileThemeBtn.setAttribute('title', c.cordTitle);
     }
     if (gzHero) {
       var st = gzHero.querySelector('.gz-statement');
