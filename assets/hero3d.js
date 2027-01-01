@@ -37,7 +37,7 @@ if (stage && stageHost && overlay && inspectMount) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.80;
+  renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('aria-label', '三维磁盘盘片模型：拖拽旋转，滚轮缩放');
   stageHost.appendChild(renderer.domElement);
 
@@ -55,19 +55,19 @@ if (stage && stageHost && overlay && inspectMount) {
     console.warn('Room environment unavailable, falling back to direct lights.', err);
   }
 
-  const hemi = new THREE.HemisphereLight(0xfff8ed, 0x847c6e, 1.15);
+  const hemi = new THREE.HemisphereLight(0xf6f6f2, 0x1e1f1c, 1.3);
   scene.add(hemi);
 
-  const key = new THREE.DirectionalLight(0xfff2de, 3.1);
-  key.position.set(-4.5, 7.5, 5.2);
+  const key = new THREE.DirectionalLight(0xffffff, 3.3);
+  key.position.set(-4.2, 7.2, 5.6);
   scene.add(key);
 
-  const rimLight = new THREE.DirectionalLight(0xcad8ff, 1.85);
-  rimLight.position.set(5.2, 4.0, -4.6);
+  const rimLight = new THREE.DirectionalLight(0xd9dcd6, 2.1);
+  rimLight.position.set(5.4, 3.6, -4.4);
   scene.add(rimLight);
 
-  const fill = new THREE.DirectionalLight(0xffe3c9, 0.75);
-  fill.position.set(2.0, -1.0, 4.0);
+  const fill = new THREE.DirectionalLight(0xf0efeb, 0.85);
+  fill.position.set(2.2, -0.8, 4.2);
   scene.add(fill);
 
   /* ---------- procedural brushed titanium ---------- */
@@ -76,7 +76,7 @@ if (stage && stageHost && overlay && inspectMount) {
     const c = document.createElement('canvas');
     c.width = c.height = size;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#d8d3c7';
+    ctx.fillStyle = '#d6dde5';
     ctx.fillRect(0, 0, size, size);
     ctx.translate(size / 2, size / 2);
 
@@ -150,11 +150,11 @@ if (stage && stageHost && overlay && inspectMount) {
   });
 
   const orange = new THREE.MeshStandardMaterial({
-    color: 0xd9480f,
-    metalness: 0.35,
-    roughness: 0.3,
-    emissive: 0x2a0800,
-    emissiveIntensity: 0.25
+    color: 0xe5484d,
+    metalness: 0.2,
+    roughness: 0.28,
+    emissive: 0xe5484d,
+    emissiveIntensity: 0.35
   });
 
   /* ---------- model ---------- */
@@ -215,8 +215,8 @@ if (stage && stageHost && overlay && inspectMount) {
     dummy.scale.set(1, 1, i % 12 === 0 ? 1.55 : 1);
     dummy.updateMatrix();
     ticks.setMatrixAt(i, dummy.matrix);
-    if (i % 12 === 0) ticks.setColorAt(i, new THREE.Color(0xd9480f));
-    else ticks.setColorAt(i, new THREE.Color(0x2b2d2f));
+    if (i % 12 === 0) ticks.setColorAt(i, new THREE.Color(0xe5484d));
+    else ticks.setColorAt(i, new THREE.Color(0x565853));
   }
   ticks.instanceMatrix.needsUpdate = true;
   if (ticks.instanceColor) ticks.instanceColor.needsUpdate = true;
@@ -291,7 +291,7 @@ if (stage && stageHost && overlay && inspectMount) {
   // outer technical orbit rings (do not rotate with drag; slow orbital drift)
   const halo = new THREE.Group();
   scene.add(halo);
-  const haloMat = new THREE.MeshBasicMaterial({ color: 0x101214, transparent: true, opacity: 0.16 });
+  const haloMat = new THREE.MeshBasicMaterial({ color: 0x8e918a, transparent: true, opacity: 0.16 });
   const halo1 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.006, 6, 220), haloMat);
   halo1.rotation.x = Math.PI / 2 + 0.18;
   halo1.rotation.y = 0.12;
@@ -315,7 +315,7 @@ if (stage && stageHost && overlay && inspectMount) {
   particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
   const particles = new THREE.Points(
     particleGeo,
-    new THREE.PointsMaterial({ color: 0x101214, size: 0.012, transparent: true, opacity: 0.25, sizeAttenuation: true })
+    new THREE.PointsMaterial({ color: 0xa5a8a0, size: 0.011, transparent: true, opacity: 0.22, sizeAttenuation: true })
   );
   scene.add(particles);
 
@@ -334,10 +334,29 @@ if (stage && stageHost && overlay && inspectMount) {
     lastX: 0,
     lastY: 0,
     targetY: -0.36,
-    targetTilt: -0.06,
+    targetTilt: -0.04,
     zoom: 1,
     overlay: false,
-    frame: 0
+    frame: 0,
+    spinSpeed: 0.0014,
+    targetSpin: 0.0014,
+    targetArm: 1.88,
+    accentColor: new THREE.Color(0xe5484d),
+    targetAccent: new THREE.Color(0xe5484d),
+    rimColor: new THREE.Color(0xd9dcd6),
+    targetRim: new THREE.Color(0xd9dcd6)
+  };
+
+  window.WINTOOLS_STAGE = {
+    setTool(hex, spin, armYaw) {
+      if (hex) {
+        state.targetAccent.set(hex);
+        state.targetRim.set(hex).lerp(new THREE.Color(0xffffff), 0.35);
+      }
+      if (typeof spin === 'number') state.targetSpin = spin;
+      if (typeof armYaw === 'number') state.targetArm = armYaw;
+      if (state.frame > 0) state.targetY += 0.22;
+    }
   };
 
   rig.rotation.y = state.targetY;
@@ -438,11 +457,22 @@ if (stage && stageHost && overlay && inspectMount) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick() {
     state.frame++;
-    if (!state.dragging && !reduced) state.targetY += 0.0009;
-    const scrollInfluence = state.overlay ? 0 : window.scrollY * 0.00015;
+    state.spinSpeed += (state.targetSpin - state.spinSpeed) * 0.05;
+    if (!state.dragging && !reduced) state.targetY += state.spinSpeed;
+    const scrollInfluence = state.overlay ? 0 : window.scrollY * 0.00018;
     rig.rotation.y += (state.targetY + scrollInfluence - rig.rotation.y) * 0.065;
     rig.rotation.x += (state.targetTilt - rig.rotation.x) * 0.065;
-    halo.rotation.y += 0.00055;
+    arm.rotation.y += (state.targetArm - arm.rotation.y) * 0.07;
+    state.accentColor.lerp(state.targetAccent, 0.08);
+    state.rimColor.lerp(state.targetRim, 0.08);
+    orange.color.copy(state.accentColor);
+    orange.emissive.copy(state.accentColor);
+    rimLight.color.copy(state.rimColor);
+    if (state.frame % 4 === 0 && ticks.instanceColor) {
+      for (let i = 0; i < 72; i += 12) ticks.setColorAt(i, state.accentColor);
+      ticks.instanceColor.needsUpdate = true;
+    }
+    halo.rotation.y += 0.0006;
     halo.rotation.z = Math.sin(state.frame * 0.0035) * 0.06;
     particles.rotation.y -= 0.0003;
 

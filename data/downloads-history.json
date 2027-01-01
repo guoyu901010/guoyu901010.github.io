@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-29T09:34:09.705Z",
+  "updatedAt": "2027-01-01T04:23:00.150Z",
   "days": [
     {
       "date": "2026-12-13",
@@ -153,14 +153,50 @@
     },
     {
       "date": "2026-12-29",
-      "total": 1207,
+      "total": 1258,
       "products": {
-        "cdrivecleaner": 451,
-        "net-diagnostic": 323,
-        "windows-health-manager": 268,
-        "netops": 82,
-        "file-recovery": 60,
-        "appdata-analyzer": 23
+        "cdrivecleaner": 463,
+        "net-diagnostic": 332,
+        "windows-health-manager": 274,
+        "netops": 91,
+        "file-recovery": 69,
+        "appdata-analyzer": 29
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "total": 1275,
+      "products": {
+        "cdrivecleaner": 467,
+        "net-diagnostic": 335,
+        "windows-health-manager": 276,
+        "netops": 94,
+        "file-recovery": 72,
+        "appdata-analyzer": 31
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "total": 1293,
+      "products": {
+        "cdrivecleaner": 472,
+        "net-diagnostic": 338,
+        "windows-health-manager": 278,
+        "netops": 97,
+        "file-recovery": 75,
+        "appdata-analyzer": 33
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "total": 1310,
+      "products": {
+        "cdrivecleaner": 476,
+        "net-diagnostic": 341,
+        "windows-health-manager": 280,
+        "netops": 100,
+        "file-recovery": 78,
+        "appdata-analyzer": 35
       }
     }
   ]
