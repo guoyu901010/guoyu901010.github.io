@@ -19,8 +19,8 @@ const META = [
   { id: 'net-diagnostic', name: 'Net Diagnostic', license: 'MIT', testsPassed: 408, screenshot: 'https://guoyu901010.github.io/assets/shots/net-diagnostic.webp' },
   { id: 'windows-health-manager', name: 'Windows Health Manager', license: 'MIT', testsPassed: 389, screenshot: 'https://guoyu901010.github.io/assets/shots/whm-overview.webp' },
   { id: 'netops', name: 'NetOps', license: 'MIT', testsPassed: 1257, screenshot: 'https://guoyu901010.github.io/assets/shots/netops.webp' },
-  { id: 'file-recovery', name: 'FileRecoveryTool', license: null, testsPassed: 3001, screenshot: 'https://guoyu901010.github.io/assets/shots/file-recovery.webp' },
-  { id: 'appdata-analyzer', name: 'AppData Analyzer', license: null, testsPassed: 120, screenshot: null },
+  { id: 'file-recovery', name: 'FileRecoveryTool', license: 'MIT', testsPassed: 3001, screenshot: 'https://guoyu901010.github.io/assets/shots/file-recovery.webp' },
+  { id: 'appdata-analyzer', name: 'AppData Analyzer', license: 'MIT', testsPassed: 120, screenshot: null },
 ];
 
 const totalMatch = html.match(/<span\b[^>]*\bdata-dl-total\b[^>]*>\s*([0-9,]+)\s*<\/span>/);
