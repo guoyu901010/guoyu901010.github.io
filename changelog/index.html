@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141513'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23FFFFFF' stroke-opacity='.42' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFFFFF'/%3E%3Crect x='43' y='13' width='8' height='8' rx='2' fill='%23E5484D'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="WINTOOLS 6 条 Windows 工具产品线的完整发布历史，数据直接来自 GitHub Releases。">
+<link rel="alternate" type="application/atom+xml" title="WINTOOLS Releases" href="/feed.xml">
 <script>try{if(localStorage.getItem("wintools-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en";}var __t=localStorage.getItem("wintools-theme");if(__t==="dark"||(!__t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark");var __m=document.querySelector('meta[name="theme-color"]');if(__m)__m.setAttribute("content","#0F110E");}}catch(e){}</script>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
@@ -161,8 +162,8 @@ time{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint)}
 <section class="hero">
 <div class="kicker"><span class="dot"></span>04.5 / 变更日志 · CHANGELOG</div>
 <h1>每一次发布，<br>都有据可查。</h1>
-<p class="lede">6 条产品线、36 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
-<div class="stats"><span>6 条产品线</span><span>36 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.33.1 / v0.4.1 / v1.0.23 / v1.0.0</span><span>自动生成</span></div>
+<p class="lede">6 条产品线、37 次发布。版本号、日期、产物体积与更新说明全部直接来自 GitHub Releases——我们没有润色，也没有删掉「修复：偶发」这种句子。</p>
+<div class="stats"><span>6 条产品线</span><span>37 次发布</span><span>最新 v3.0.31 / v1.1.3 / v0.33.1 / v0.4.1 / v1.1.0 / v1.0.0</span><span>自动生成</span></div>
 <div class="jump"><a href="#cdrivecleaner">CDriveCleaner ↓</a><a href="#net-diagnostic">Net Diagnostic ↓</a><a href="#windows-health-manager">Windows Health Manager ↓</a><a href="#netops">NetOps ↓</a><a href="#file-recovery">FileRecoveryTool ↓</a><a href="#appdata-analyzer">AppData Analyzer ↓</a></div>
 </section>
 <section class="product" id="cdrivecleaner">
@@ -962,20 +963,48 @@ bc5ef2ebcd316e6104392bb4ec61c4cb28421fc5f71c8ce43b63d1f809ecd7b6  NetOps-Setup.e
 <h2>FileRecoveryTool <span class="zh">误删文件恢复</span></h2>
 </div>
 <div class="prod-meta">
-<span>5 次发布 / v1.0.23</span>
+<span>6 次发布 / v1.1.0</span>
 <a href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases" rel="noopener noreferrer">GitHub Releases ↗</a>
 </div>
 </header>
-<div class="releases"><article class="rel" id="file-recovery-v1.0.23">
+<div class="releases"><article class="rel" id="file-recovery-v1.1.0">
+<div class="rel-head">
+<span class="ver">v1.1.0</span>
+<span class="rel-name">FileRecoveryTool v1.1.0</span>
+<span class="latest">LATEST</span>
+<button type="button" class="copy-link" data-copy-id="file-recovery-v1.1.0" data-copy-label="COPY LINK" aria-label="Copy link to file-recovery-v1.1.0">COPY LINK</button>
+<time datetime="2027-01-01">2027-01-01</time>
+</div>
+<div class="assets"><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.1.0/FileRecoveryTool-1.1.0-win-x64-portable.zip" rel="noopener noreferrer">FileRecoveryTool-1.1.0-win-x64-portable.zip <span>69.5 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.1.0/FileRecoveryTool-1.1.0-win-x64.msi" rel="noopener noreferrer">FileRecoveryTool-1.1.0-win-x64.msi <span>53.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.1.0/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>213 B</span></a></div>
+<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h4>FileRecoveryTool v1.1.0</h4>
+<h5>新增功能</h5>
+<ul>
+<li><strong>旧版 Office OLE2（.doc / .xls / .ppt）签名深度扫描</strong>：内置签名规则增至 <strong>39 条 / 32 种格式</strong>。校验 CFB v3/v4 头与目录流（WordDocument / Workbook / Book / PowerPoint Document），按 FAT 最大已分配扇区计算精确文件尾，拒绝非 Office 通用 OLE2 容器避免误报。</li>
+<li><strong>恢复完成一键“定位文件”</strong>：单文件恢复成功反馈条新增 定位文件 按钮，直接调用资源管理器选中刚恢复的输出文件。</li>
+<li><strong>搜索命中词琥珀色高亮</strong>：结果表 文件名 与 路径 列实时高亮搜索关键词，查询为空时零开销。</li>
+</ul>
+<h5>验证</h5>
+<ul>
+<li>Debug / Release 双配置构建：  警告 / 0 错误</li>
+<li>全量单元测试：<strong>3,036 通过 / 0 失败 / 0 跳过</strong></li>
+<li>本机安装升级：1.0.23.0 → 1.1.0.0（msiexec 退出码  ）</li>
+</ul>
+<h5>SHA-256</h5>
+<p>``</p>
+<p>8e62aebf1b13805c61fdb1e0cc3926061665c52dfe7cadf1d0e565e16e368300  FileRecoveryTool-1.1.0-win-x64.msi</p>
+<p>7ab542d1799aea25cb8df967aef65bfbb9aafa456792bc4811c67c22c106f9f5  FileRecoveryTool-1.1.0-win-x64-portable.zip</p>
+<p>``</p></div></details>
+<div class="rel-links"><a href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.1.0" rel="noopener noreferrer">发布页 / RELEASE ↗</a></div>
+</article>
+<article class="rel" id="file-recovery-v1.0.23">
 <div class="rel-head">
 <span class="ver">v1.0.23</span>
 <span class="rel-name">FileRecoveryTool v1.0.23</span>
-<span class="latest">LATEST</span>
 <button type="button" class="copy-link" data-copy-id="file-recovery-v1.0.23" data-copy-label="COPY LINK" aria-label="Copy link to file-recovery-v1.0.23">COPY LINK</button>
 <time datetime="2027-01-01">2027-01-01</time>
 </div>
 <div class="assets"><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.23/FileRecoveryTool-1.0.23-win-x64-portable.zip" rel="noopener noreferrer">FileRecoveryTool-1.0.23-win-x64-portable.zip <span>69.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.23/FileRecoveryTool-1.0.23-win-x64.msi" rel="noopener noreferrer">FileRecoveryTool-1.0.23-win-x64.msi <span>53.4 MiB</span></a><a class="chip" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/download/v1.0.23/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt <span>215 B</span></a></div>
-<details class="notes" open><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h4>FileRecoveryTool v1.0.23</h4>
+<details class="notes" ><summary>更新说明 / RELEASE NOTES</summary><div class="md"><h4>FileRecoveryTool v1.0.23</h4>
 <h5>更新内容</h5>
 <ul>
 <li><strong>PNG 未知大小候选误报抑制</strong>：在未找到 IEND 块时强制校验合法 IHDR 首块（长度 13、有效宽高/位深/色彩类型/隔行标志），16 MiB 噪声基准压测下 80 个恶意诱饵头达到 <strong>0 误报</strong>。</li>

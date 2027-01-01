@@ -24,14 +24,18 @@ jobs:
         run: node tools/build-changelog.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Regenerate Atom feed from GitHub Releases
+        run: node tools/build-feed.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
-          if git diff --quiet -- changelog/index.html; then
-            echo "changelog already up to date"
+          if git diff --quiet -- changelog/index.html feed.xml; then
+            echo "changelog and feed already up to date"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add changelog/index.html
-          git commit -m "chore: rebuild changelog [skip ci]"
+          git add changelog/index.html feed.xml
+          git commit -m "chore: rebuild changelog and feed [skip ci]"
           git push

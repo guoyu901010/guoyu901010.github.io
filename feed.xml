@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <id>https://guoyu901010.github.io/</id>
+  <title>WINTOOLS Releases</title>
+  <subtitle>WINTOOLS 六款 Windows 工具的发布更新，数据直接来自 GitHub Releases。</subtitle>
+  <link rel="alternate" type="text/html" href="https://guoyu901010.github.io/"/>
+  <link rel="self" type="application/atom+xml" href="https://guoyu901010.github.io/feed.xml"/>
+  <updated>2027-01-01T08:49:10Z</updated>
+  <author>
+    <name>WINTOOLS</name>
+    <uri>https://guoyu901010.github.io/</uri>
+  </author>
+  <generator>WINTOOLS tools/build-feed.mjs</generator>
+  <entry>
+    <title>FileRecoveryTool v1.1.0</title>
+    <id>https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.1.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.1.0"/>
+    <published>2027-01-01T08:49:10Z</published>
+    <updated>2027-01-01T08:49:10Z</updated>
+    <summary type="text">FileRecoveryTool v1.1.0 新增功能 - 旧版 Office OLE2（.doc / .xls / .ppt）签名深度扫描：内置签名规则增至 39 条 / 32 种格式。校验 CFB v3/v4 头与目录流（WordDocument / Workbook / Book / PowerPoint Document），按 FAT 最大已分配扇区计算精确文件尾，拒绝非 Office 通用 OLE2 容器避免误报。 - 恢复完成一键“定位文件”：单文件恢复成功反馈条新增 定位文件 按钮，直接调用资源管理器选中刚恢复的输出文件。 - 搜索命中词琥珀色高亮：结果表 文件名 与 路径 列实时高亮搜索关键词，查询为空时零开销。 验证 - Debug / Release 双配置构建： 警告 / 0 错误 - 全量单元测试：3,036 通过 / 0 失败 / 0 跳过 - 本机安装升级：1.0.23.0 → 1.1.0.0（msiexec 退出码 ） SHA-256 8e62aebf1b13805c61fdb1e0cc3926061665c52dfe7cadf1d0e565e16e36…</summary>
+    <author>
+      <name>FileRecoveryTool</name>
+      <uri>https://github.com/guoyu901010/FileRecoveryTool-releases</uri>
+    </author>
+    <category term="file-recovery" label="FileRecoveryTool"/>
+  </entry>
+  <entry>
+    <title>FileRecoveryTool v1.0.23</title>
+    <id>https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.23</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.23"/>
+    <published>2027-01-01T08:32:44Z</published>
+    <updated>2027-01-01T08:32:44Z</updated>
+    <summary type="text">FileRecoveryTool v1.0.23 更新内容 - PNG 未知大小候选误报抑制：在未找到 IEND 块时强制校验合法 IHDR 首块（长度 13、有效宽高/位深/色彩类型/隔行标志），16 MiB 噪声基准压测下 80 个恶意诱饵头达到 0 误报。 - 深色右键与导出菜单统一：为 导出 / 快照 菜单与结果表右键菜单补充显式深色 WsContextMenuStyle / WsMenuItemStyle / WsMenuSeparatorStyle（穿透 WPF Popup 独立视觉树），彻底消除 Windows 默认白底弹层。 - 紧凑屏核验：完成 1366×768 布局实机 WPF 渲染核验，无裁切或重叠。 验证 - Debug / Release 双配置构建： 警告 / 0 错误 - 全量单元测试：3,031 通过 / 0 失败 / 0 跳过 - 本机安装升级：1.0.22.0 → 1.0.23.0（msiexec 退出码 ） SHA-256 45e06dea63a1aa966b8e864bd3f9fbe73cb653d71045dfb8596c1c07c2e7317…</summary>
+    <author>
+      <name>FileRecoveryTool</name>
+      <uri>https://github.com/guoyu901010/FileRecoveryTool-releases</uri>
+    </author>
+    <category term="file-recovery" label="FileRecoveryTool"/>
+  </entry>
+  <entry>
+    <title>FileRecoveryTool v1.0.22</title>
+    <id>https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.22</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.22"/>
+    <published>2027-01-01T08:23:00Z</published>
+    <updated>2027-01-01T08:23:00Z</updated>
+    <summary type="text">FileRecoveryTool v1.0.22 FileRecoveryTool 是一个只读访问磁盘的误删文件恢复工具，支持 NTFS 快速扫描、FAT32/exFAT 元数据与文件签名扫描，可在结果列表中预览并将选中文件恢复到其他磁盘。 适用于 Windows 10/11 x64；按当前用户安装，扫描与恢复时由应用通过 UAC 请求提升。 1.0.22 更新内容 - 全窗口 Dark Forensics Console 统一主题：将 MainWindow、SettingsWindow、ElevationWindow 与基础 Theme.xaml 统一为深色取证工作台风格（延续 1.0.21 恢复工作区视觉体系）。 - 微调 WorkspaceTheme.xaml 与 RecoveryWorkspaceWindow.xaml 细节配色与一致性。 - 补齐仓库 MIT 许可证。 下载与校验 - 安装包（MSI，56,001,080 字节 / 约 53.4 MiB）：FileRecoveryTool-1.0.22-win-x64.msi - 便携版（ZIP，72,821,906 字节 /…</summary>
+    <author>
+      <name>FileRecoveryTool</name>
+      <uri>https://github.com/guoyu901010/FileRecoveryTool-releases</uri>
+    </author>
+    <category term="file-recovery" label="FileRecoveryTool"/>
+  </entry>
+  <entry>
+    <title>FileRecoveryTool v1.0.21</title>
+    <id>https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.21</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.21"/>
+    <published>2027-01-01T07:30:05Z</published>
+    <updated>2027-01-01T07:30:05Z</updated>
+    <summary type="text">FileRecoveryTool v1.0.21 FileRecoveryTool 是一个只读访问磁盘的误删文件恢复工具，支持 NTFS 快速扫描、FAT32/exFAT 元数据与文件签名扫描，可在结果列表中预览并将选中文件恢复到其他磁盘。本版为 1.0.19 之后的累积更新（含 1.0.20 性能/格式/稳定性强化与 1.0.21 深色取证工作台 UI 重构）。 适用于 Windows 10/11 x64；按当前用户安装，扫描与恢复时由应用通过 UAC 请求提升。 1.0.21 UI 更新 - 采用 Dark Forensics Console（Stitch Option B）深色取证工作台主题，升级恢复工作区视觉层级。 - 细节打磨：优化深色模式下 CheckBox 对比度、SSD TRIM 徽章换行、文件类型列宽与 HEX 检视器布局。 1.0.20 累积更新 - 功能增强：支持恢复进度与取消、NTFS 属性列表（attrlist）与稀疏文件（sparse）处理、扩展文件签名格式、I/O 预取、SSD/TRIM 状态识别、扫描结果异步导出/快照、筛选、缩放与快捷键。 - 性能与重…</summary>
+    <author>
+      <name>FileRecoveryTool</name>
+      <uri>https://github.com/guoyu901010/FileRecoveryTool-releases</uri>
+    </author>
+    <category term="file-recovery" label="FileRecoveryTool"/>
+  </entry>
+  <entry>
+    <title>FileRecoveryTool v1.0.19</title>
+    <id>https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.19</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.19"/>
+    <published>2026-12-29T08:29:32Z</published>
+    <updated>2026-12-29T08:29:32Z</updated>
+    <summary type="text">FileRecoveryTool v1.0.19 FileRecoveryTool 是一个只读访问磁盘的误删文件恢复工具，支持 NTFS 快速扫描、FAT32/exFAT 元数据与文件签名扫描，可在结果列表中预览并将选中文件恢复到其他磁盘。本版为 1.0.13–1.0.19 的累积更新，重点改进 FAT32/exFAT 扫描与占用过滤、元数据分页读取和大卷支持，并修复托盘右键行为。 适用于 Windows 10/11 x64；按当前用户安装，扫描与恢复时由应用通过 UAC 请求提升。 FAT32 / exFAT 扫描与占用过滤 - 1.0.13：FAT32/exFAT 快速扫描结果新增「簇占用」列与三态筛选（全部占用情况 / 隐藏有占用簇 / 仅看有占用簇），占用信息来自已有簇链，不新增读盘。 - 1.0.14：FAT32/exFAT 深度扫描完成后按当前分配元数据过滤结果：已占用丢弃、部分占用降分保留（评分≤30）、无数据段保留；过滤先于快速结果合并，位图不可用或读取失败时不过滤并明确警告。 - 1.0.15：FAT32/exFAT 也支持「深度扫描跳过已占用簇」与「探测已占用区头部…</summary>
+    <author>
+      <name>FileRecoveryTool</name>
+      <uri>https://github.com/guoyu901010/FileRecoveryTool-releases</uri>
+    </author>
+    <category term="file-recovery" label="FileRecoveryTool"/>
+  </entry>
+  <entry>
+    <title>FileRecoveryTool v1.0.12</title>
+    <id>https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.12</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/FileRecoveryTool-releases/releases/tag/v1.0.12"/>
+    <published>2026-12-27T07:39:41Z</published>
+    <updated>2026-12-27T07:39:41Z</updated>
+    <summary type="text">FileRecoveryTool 1.0.12 — Windows 误删文件恢复工具（只读访问磁盘） - 快速扫描：NTFS / FAT32 / exFAT 文件系统元数据（保留文件名、路径、时间） - 深度扫描：19 种文件签名（图片 / 视频 / 文档 / 归档等），可找回元数据丢失的文件 - 批量恢复：写后 SHA-256 校验 + 恢复清单 CSV；深度扫描支持暂停/续扫 - 只读访问源盘，不写入源盘；不联网、无遥测、无自动更新 - Windows 10/11 x64，安装包自包含 .NET 8，无需另装运行时 安装包未做代码签名，SmartScreen 可能提示；可用 SHA256SUMS.txt 校验。</summary>
+    <author>
+      <name>FileRecoveryTool</name>
+      <uri>https://github.com/guoyu901010/FileRecoveryTool-releases</uri>
+    </author>
+    <category term="file-recovery" label="FileRecoveryTool"/>
+  </entry>
+  <entry>
+    <title>NetOps v0.4.1</title>
+    <id>https://github.com/guoyu901010/NetOps/releases/tag/v0.4.1</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.4.1"/>
+    <published>2026-12-23T03:32:30Z</published>
+    <updated>2026-12-23T03:36:44Z</updated>
+    <summary type="text">NetOps v0.4.1 — first real-device integration release (RGOS 11.4) Windows binaries are signed with the project&apos;s self-signed development certificate (CN=NetOps Local Code Signing, internal evaluation — not publicly trusted). This is a pre-release. Downloads - NetOps-v0.4.1-win64.zip — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,249,239 bytes - NetOps-Setup.exe — per-user Inno Setup installer (Windows 10/11 x64), 30,548,040 bytes - SHA256SUMS.txt — SHA-256 checksums - LICENSE —…</summary>
+    <author>
+      <name>NetOps</name>
+      <uri>https://github.com/guoyu901010/NetOps</uri>
+    </author>
+    <category term="netops" label="NetOps"/>
+  </entry>
+  <entry>
+    <title>NetOps v0.4.0</title>
+    <id>https://github.com/guoyu901010/NetOps/releases/tag/v0.4.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.4.0"/>
+    <published>2026-12-22T13:51:55Z</published>
+    <updated>2026-12-22T13:55:22Z</updated>
+    <summary type="text">NetOps v0.4.0 — the final polish round before real-device integration. Windows binaries are signed with the project&apos;s self-signed development certificate (internal evaluation, not publicly trusted). Downloads - NetOps-v0.4.0-win64.zip — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,246,198 bytes - NetOps-Setup.exe — per-user Inno Setup installer (Windows 10/11 x64), 30,546,264 bytes - SHA256SUMS.txt — SHA-256 checksums - LICENSE — MIT (© 2026 NetOps) SHA-256 017174c7b37de67577ff…</summary>
+    <author>
+      <name>NetOps</name>
+      <uri>https://github.com/guoyu901010/NetOps</uri>
+    </author>
+    <category term="netops" label="NetOps"/>
+  </entry>
+  <entry>
+    <title>NetOps v0.3.0</title>
+    <id>https://github.com/guoyu901010/NetOps/releases/tag/v0.3.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.3.0"/>
+    <published>2026-12-22T12:24:18Z</published>
+    <updated>2026-12-22T12:28:07Z</updated>
+    <summary type="text">NetOps v0.3.0 — the &quot;everything except real-device integration&quot; round, delivered in one batch. Windows binaries are signed with the project&apos;s self-signed development certificate (internal evaluation, not publicly trusted). Downloads - NetOps-v0.3.0-win64.zip — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 34,108,422 bytes - NetOps-Setup.exe — per-user Inno Setup installer (Windows 10/11 x64), 30,406,416 bytes - SHA256SUMS.txt — SHA-256 checksums - LICENSE — MIT (© 2026 NetOps) SHA-…</summary>
+    <author>
+      <name>NetOps</name>
+      <uri>https://github.com/guoyu901010/NetOps</uri>
+    </author>
+    <category term="netops" label="NetOps"/>
+  </entry>
+  <entry>
+    <title>NetOps v0.2.1</title>
+    <id>https://github.com/guoyu901010/NetOps/releases/tag/v0.2.1</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.2.1"/>
+    <published>2026-12-22T03:19:29Z</published>
+    <updated>2026-12-22T03:22:57Z</updated>
+    <summary type="text">NetOps v0.2.1 — follow-up pre-release: usability and accuracy round after v0.2.0. Windows binaries are signed with the project&apos;s self-signed development certificate (internal evaluation, not publicly trusted). Downloads - NetOps-v0.2.1-win64.zip — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 33,803,605 bytes - NetOps-Setup.exe — per-user Inno Setup installer (Windows 10/11 x64), 29,823,776 bytes - SHA256SUMS.txt — SHA-256 checksums - LICENSE — MIT (© 2026 NetOps) SHA-256 1611bfb90…</summary>
+    <author>
+      <name>NetOps</name>
+      <uri>https://github.com/guoyu901010/NetOps</uri>
+    </author>
+    <category term="netops" label="NetOps"/>
+  </entry>
+  <entry>
+    <title>NetOps v0.2.0</title>
+    <id>https://github.com/guoyu901010/NetOps/releases/tag/v0.2.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.2.0"/>
+    <published>2026-12-22T01:03:40Z</published>
+    <updated>2026-12-22T01:03:55Z</updated>
+    <summary type="text">NetOps v0.2.0 — hardening, unattended runs, CI/release automation and open-source docs (MIT). Published as a pre-release; Windows binaries are signed with the project&apos;s self-signed development certificate (internal evaluation, not publicly trusted). Downloads - NetOps-v0.2.0-win64.zip — portable onedir build (NetOps.exe GUI + NetOpsCLI.exe CLI), 33,766,844 bytes - NetOps-Setup.exe — per-user Inno Setup installer (Windows 10/11 x64), 29,782,952 bytes - SHA256SUMS.txt — SHA-256 checksums - LICENSE…</summary>
+    <author>
+      <name>NetOps</name>
+      <uri>https://github.com/guoyu901010/NetOps</uri>
+    </author>
+    <category term="netops" label="NetOps"/>
+  </entry>
+  <entry>
+    <title>NetOps v0.1.0</title>
+    <id>https://github.com/guoyu901010/NetOps/releases/tag/v0.1.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/NetOps/releases/tag/v0.1.0"/>
+    <published>2026-12-21T12:02:03Z</published>
+    <updated>2026-12-21T13:45:49Z</updated>
+    <summary type="text">NetOps v0.1.0 — first open-source release (MIT). Windows desktop network diagnosis: endpoint checks, switch/router config analysis (Huawei VRP, H3C Comware, Cisco IOS/XE, Ruijie RGOS, ZTE, Juniper), online SSH/SNMP read-only collection, pcap deep analysis, compliance suggestions, retest/rollback closure and bundled diagnosis packages. Read-only by default; only 3 allow-listed local actions require explicit confirmation. Downloads - NetOps-v0.1.0-win64.zip — portable onedir build (NetOps.exe GUI…</summary>
+    <author>
+      <name>NetOps</name>
+      <uri>https://github.com/guoyu901010/NetOps</uri>
+    </author>
+    <category term="netops" label="NetOps"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.33.1</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.33.1</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.33.1"/>
+    <published>2026-12-18T01:58:16Z</published>
+    <updated>2026-12-18T02:31:33Z</updated>
+    <summary type="text">v0.33.1 fix update check on legacy unsigned manifest</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.27.1</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.1</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.1"/>
+    <published>2026-12-09T04:26:56Z</published>
+    <updated>2026-12-09T04:31:06Z</updated>
+    <summary type="text">v0.27.1 i18n cache fix</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.27.0</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.27.0"/>
+    <published>2026-12-09T04:12:10Z</published>
+    <updated>2026-12-09T04:19:07Z</updated>
+    <summary type="text">v0.27.0 tray tooltip, upgrade notice, one-click fix</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.26.0</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.26.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.26.0"/>
+    <published>2026-12-08T13:49:23Z</published>
+    <updated>2026-12-08T13:49:38Z</updated>
+    <summary type="text">v0.26.0 advice savings and report branding</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.25.4</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.4</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.4"/>
+    <published>2026-12-08T13:13:52Z</published>
+    <updated>2026-12-08T13:16:27Z</updated>
+    <summary type="text">v0.25.4 ui update fixes</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.25.3</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.3</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.3"/>
+    <published>2026-12-08T12:32:52Z</published>
+    <updated>2026-12-08T12:35:01Z</updated>
+    <summary type="text">v0.25.3 ui update fixes</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.25.2</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.2</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.2"/>
+    <published>2026-12-08T12:25:57Z</published>
+    <updated>2026-12-08T12:26:11Z</updated>
+    <summary type="text">v0.25.2 UI update drill</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.25.1</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.1</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.1"/>
+    <published>2026-12-08T12:05:10Z</published>
+    <updated>2026-12-08T12:05:37Z</updated>
+    <summary type="text">v0.25.1 auto update drill</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>Windows Health Manager v0.25.0</title>
+    <id>https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/windows-health-manager-releases/releases/tag/v0.25.0"/>
+    <published>2026-12-08T11:45:27Z</published>
+    <updated>2026-12-08T11:54:31Z</updated>
+    <summary type="text">v0.25.0 scan speed and update tooling</summary>
+    <author>
+      <name>Windows Health Manager</name>
+      <uri>https://github.com/guoyu901010/windows-health-manager-releases</uri>
+    </author>
+    <category term="windows-health-manager" label="Windows Health Manager"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.31</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.31</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.31"/>
+    <published>2026-12-07T12:22:17Z</published>
+    <updated>2026-12-07T12:22:17Z</updated>
+    <summary type="text">C盘清理助手 3.0.31 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.31.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.31-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.31.exe: 02d754ce53b46686f633405cf6d611f769d60610c28ec34284e0384624743273 - CDriveCleaner.exe: 80035b1a911b90406f94bf50f8d3c83f5c6f6970586ae49898445e99de9f2d67 - CDriveCleaner-v3.0.31-win-x64.zip: a173ffcbd86163b007116ac357e3167b9b157240103b1b89d60516282d97421a 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>AppData Analyzer v1.0.0</title>
+    <id>https://github.com/guoyu901010/appdata-analyzer/releases/tag/v1.0.0</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/appdata-analyzer/releases/tag/v1.0.0"/>
+    <published>2026-12-07T11:50:10Z</published>
+    <updated>2026-12-07T11:51:17Z</updated>
+    <summary type="text">AppData 空间分析器 1.0.0 只读的 Windows 空间分析工具：扫描整个 AppData（或任意目录），按目录层级统计占用，快速找出&quot;空间大户&quot;。不删除、不修改任何被扫描的文件，不写注册表。 主要功能 - 默认扫描整个 AppData（含 Local / Roaming / LocalLow），也可选任意目录，支持 %LOCALAPPDATA% 等环境变量 - 后台线程扫描，界面不卡；已扫完的顶级目录逐步出现，随时可按 Esc 停止（保留部分结果） - 主树逐层下钻 + 右侧&quot;内部占用 Top N&quot;条形图；Top N 半数规则在主树 / 条形图 / &quot;文件类型&quot;页三处一致 - 三个标签页：文件类型（按扩展名汇总）、大文件（可按类型筛选）、扫描日志（含无法访问清单） - 三种 CSV 导出：目录汇总 / 文件明细 / 文件类型统计（UTF-8 BOM，Excel 直接打开） - 跟随系统深色 / 浅色主题，运行中切换立即刷新 - 可选：硬链接去重（阈值可调 1–1024 MB）、按磁盘占用统计（GetCompressedFileSizeW，实验性） 使用 下载 AppDat…</summary>
+    <author>
+      <name>AppData Analyzer</name>
+      <uri>https://github.com/guoyu901010/appdata-analyzer</uri>
+    </author>
+    <category term="appdata-analyzer" label="AppData Analyzer"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.30</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.30</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.30"/>
+    <published>2026-12-01T13:35:20Z</published>
+    <updated>2026-12-01T13:35:20Z</updated>
+    <summary type="text">C盘清理助手 3.0.30 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.30.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.30-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.30.exe: 76793e0f0c6f54e0279e8d923e93e4ef3515c093dfe3db837dde75bcbcc10cbc - CDriveCleaner.exe: 9b90a26b7be2699458b8e8805842d8d574600705b9f7255defd2b170df825d61 - CDriveCleaner-v3.0.30-win-x64.zip: 3adf7cb7b6762fd03b769c5ac205b00121e73f740d68fa86eaa6d1bbd5ddcdda 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.29</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.29</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.29"/>
+    <published>2026-12-01T04:08:43Z</published>
+    <updated>2026-12-01T04:10:30Z</updated>
+    <summary type="text">C盘清理助手 3.0.29 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.29.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.29-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.29.exe: ae784cad95f98e137b542a0edfefc3115107d238667b63031b0d62cb9d50d201 - CDriveCleaner.exe: cccb9dd3179f5089f5d83175e1874ce7e138b298b363be89a378ecc4e27f2fc8 - CDriveCleaner-v3.0.29-win-x64.zip: 4d1b26cbd509e40a7eca0b2ff98b1e639655e903149ee76151de6be4916992a2 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.28</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.28</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.28"/>
+    <published>2026-11-27T18:31:31Z</published>
+    <updated>2026-11-27T18:31:31Z</updated>
+    <summary type="text">C盘清理助手 3.0.28 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.28.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.28-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.28.exe: c501683f87c93098b1896af2e5b5ea1cec1681a2d89502c02ad2907c0230e93b - CDriveCleaner.exe: 8eb9d63a24098860d5432c39265f88cac2c0b62dc943f12cf0ca6c61c275b255 - CDriveCleaner-v3.0.28-win-x64.zip: 1aea4603e71dde5e1b866463a026de9d44ecd7ca74a207c128062ab2a293d4d9 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.27</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.27</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.27"/>
+    <published>2026-11-25T03:46:18Z</published>
+    <updated>2026-11-25T03:46:18Z</updated>
+    <summary type="text">C盘清理助手 3.0.27 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.27.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.27-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.27.exe: c9daeb0a272883c17656388ba21e397cb7f3130ddaa149799448bb45056a68e5 - CDriveCleaner.exe: 60fc2807b5d100190aa05e5f03e6eac26db5214190fbbfd4e928945284ed4f86 - CDriveCleaner-v3.0.27-win-x64.zip: 445e16a4269b4fe7739a80d858e8c84015c7fb8f37d9d2e37188b08912c944ad 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.26</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.26</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.26"/>
+    <published>2026-11-25T03:31:21Z</published>
+    <updated>2026-11-25T03:31:21Z</updated>
+    <summary type="text">C盘清理助手 3.0.26 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.26.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.26-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.26.exe: 48ce2d0595f82c23908f9eeeb9329529a814c3bf88d7f44b915308167c5f8c13 - CDriveCleaner.exe: 9cbca19bc25ed5473af497b2ef54af963caaddf3e15130e4c6535601a12f7ffa - CDriveCleaner-v3.0.26-win-x64.zip: 12230f37bd11d418c9cb7a1e206c5cedbddc131d91c2cb109e648c9277f2e736 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>CDriveCleaner v3.0.25</title>
+    <id>https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.25</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/CDriveCleaner-releases/releases/tag/v3.0.25"/>
+    <published>2026-11-25T03:08:14Z</published>
+    <updated>2026-11-25T03:08:14Z</updated>
+    <summary type="text">C盘清理助手 3.0.25 — 由 GitHub Actions 从私有源码构建并发布 下载 - CDriveCleaner-Setup-3.0.25.exe：安装程序（推荐，按用户安装，无需管理员） - CDriveCleaner.exe：单文件便携版 - CDriveCleaner-v3.0.25-win-x64.zip：便携包（exe + 启动器 + 说明 + LICENSE） 校验（SHA256） - CDriveCleaner-Setup-3.0.25.exe: 9cc0951b577fc93c58afc5a7f65a7bfc431a606f80d5b1581008a71f45094a94 - CDriveCleaner.exe: e887892f16e36b398be73ccae5e3ea6c94c3f40c03ad9c2c1b1731cf52117d3b - CDriveCleaner-v3.0.25-win-x64.zip: c9a21b3c83411551f41f719f56fa131174ab49b35c15548943f83439a9d9c743 构建机：wind…</summary>
+    <author>
+      <name>CDriveCleaner</name>
+      <uri>https://github.com/guoyu901010/CDriveCleaner-releases</uri>
+    </author>
+    <category term="cdrivecleaner" label="CDriveCleaner"/>
+  </entry>
+  <entry>
+    <title>Net Diagnostic v1.1.3</title>
+    <id>https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.3</id>
+    <link rel="alternate" type="text/html" href="https://github.com/guoyu901010/net-diagnostic-releases/releases/tag/v1.1.3"/>
+    <published>2026-11-21T04:10:54Z</published>
+    <updated>2026-11-21T04:10:59Z</updated>
+    <summary type="text">Net Diagnostic v1.1.3</summary>
+    <author>
+      <name>Net Diagnostic</name>
+      <uri>https://github.com/guoyu901010/net-diagnostic-releases</uri>
+    </author>
+    <category term="net-diagnostic" label="Net Diagnostic"/>
+  </entry>
+</feed>

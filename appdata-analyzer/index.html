@@ -8,11 +8,12 @@
 <title>AppData Analyzer — WINTOOLS</title>
 <meta name="description" content="AppData Analyzer v1.0.0：只读 AppData 空间占用分析器，单文件 35.4 MiB EXE，零遥测、支持 CSV 导出。">
 <link rel="canonical" href="https://guoyu901010.github.io/appdata-analyzer/">
+<link rel="alternate" type="application/atom+xml" title="WINTOOLS Releases" href="/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AppData Analyzer v1.0.0 — WINTOOLS">
 <meta property="og:description" content="只读 AppData 空间分析器，快速定位占用大户。单文件 35.4 MiB EXE。">
 <meta property="og:url" content="https://guoyu901010.github.io/appdata-analyzer/">
-<meta property="og:image" content="https://guoyu901010.github.io/assets/og/og-card.png">
+<meta property="og:image" content="https://guoyu901010.github.io/assets/shots/appdata-analyzer.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AppData Analyzer","softwareVersion":"1.0.0","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","downloadUrl":"https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}</script>
 <script>try{if(localStorage.getItem('wintools-lang')==='en'){document.documentElement.classList.add('lang-en');document.documentElement.lang='en';}var t=localStorage.getItem('wintools-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').content='#0F110E';}}catch(e){}</script>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -37,18 +38,8 @@ h1{margin-top:12px;font-size:clamp(32px,4.2vw,52px);font-weight:500;letter-spaci
 .solid{background:var(--ink);color:var(--bg)}
 .ghost{border:1px solid var(--line);color:var(--ink)}
 .ghost:hover{background:var(--canvas)}
-.visual{margin-top:38px;border-radius:20px;padding:36px;background:linear-gradient(155deg,#F6F8FC 0%,#ECEFF5 100%);color:#141513}
-html[data-theme="dark"] .visual{background:linear-gradient(155deg,#181D24 0%,#12161B 100%);color:#F0F0EE}
-.visual-k{font-family:var(--mono);font-size:11px;opacity:.55;letter-spacing:.08em}
-.visual-t{margin-top:8px;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.025em}
-.map{margin-top:24px;display:grid;grid-template-columns:3fr 2fr 1.1fr;gap:8px;height:130px}
-.map div{border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:12px;display:flex;align-items:flex-end}
-.map .a{background:#141513;color:#FFFFFF}
-.map .b{background:rgba(20,21,19,.18)}
-.map .c{background:rgba(20,21,19,.09)}
-html[data-theme="dark"] .map .a{background:#F0F0EE;color:#0F110E}
-html[data-theme="dark"] .map .b{background:rgba(240,240,238,.22)}
-html[data-theme="dark"] .map .c{background:rgba(240,240,238,.10)}
+.shot{margin-top:38px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#FFFFFF;box-shadow:0 28px 60px -36px rgba(20,21,19,.28)}
+.shot img{display:block;width:100%;height:auto}
 .grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{padding:22px 24px;border-radius:18px;background:var(--canvas)}
 .card h2{font-size:15px;font-weight:500}
@@ -61,7 +52,7 @@ html[data-theme="dark"] .map .c{background:rgba(240,240,238,.10)}
 footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
 footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--ink)}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.map{grid-template-columns:1fr;height:auto}.map div{min-height:48px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -83,15 +74,7 @@ footer a:hover{color:var(--ink)}
     <a class="btn solid" id="dl" href="https://github.com/guoyu901010/appdata-analyzer/releases/download/v1.0.0/AppDataAnalyzer.exe" target="_blank" rel="noopener noreferrer">下载单文件 EXE · 35.4 MiB ↗</a>
     <a class="btn ghost" id="rl" href="https://github.com/guoyu901010/appdata-analyzer/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">发布页 / 校验值</a>
   </div>
-  <section class="visual" aria-hidden="true">
-    <div class="visual-k">READ-ONLY TREE ATTRIBUTION · PORTABLE SINGLE EXE</div>
-    <div class="visual-t" id="vt">谁吃掉了你的 AppData。</div>
-    <div class="map">
-      <div class="a">Local</div>
-      <div class="b">Roaming</div>
-      <div class="c">Logs</div>
-    </div>
-  </section>
+  <figure class="shot"><img src="/assets/shots/appdata-analyzer.webp" alt="AppData Analyzer real Windows AppData disk usage scan interface" width="1280" height="789"></figure>
   <section class="grid">
     <div class="card"><h2 id="c1t">逐层下钻定位</h2><p id="c1d">主目录树快速下钻，右侧同步列出 Top N 占用目录，底部汇总大文件与类型分布。</p></div>
     <div class="card"><h2 id="c2t">全程严格只读</h2><p id="c2d">不删除文件、不改写系统配置、不碰注册表；结果支持导出三种 CSV 报告。</p></div>
@@ -123,7 +106,6 @@ footer a:hover{color:var(--ink)}
     document.getElementById('n2').textContent=en?'Compare':'对比';
     document.getElementById('n3').textContent=en?'Changelog':'变更日志';
     document.getElementById('lead').textContent=en?'Read-only AppData disk usage analyzer. Breaks down Local, Roaming, and LocalLow hierarchies, large files, and file types — never deletes, edits, or writes registry keys.':'只读 AppData 空间占用分析器。把 Local / Roaming / LocalLow 目录层级、大文件与文件类型分布摊开给你看。不删除、不改文件、不写注册表。';
-    document.getElementById('vt').textContent=en?'See what eats your AppData.':'谁吃掉了你的 AppData。';
     document.getElementById('dl').textContent=en?'Download single EXE · 35.4 MiB ↗':'下载单文件 EXE · 35.4 MiB ↗';
     document.getElementById('rl').textContent=en?'Release & checksums':'发布页 / 校验值';
     document.getElementById('c1t').textContent=en?'Drill-down attribution':'逐层下钻定位';

@@ -40,6 +40,9 @@ jobs:
       - name: Manual sync regression (unit, no network)
         run: node verify/manual-sync-test.mjs
 
+      - name: Atom feed regression (unit, no network)
+        run: node verify/feed-test.mjs
+
       - name: Preflight
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

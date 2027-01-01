@@ -15,7 +15,8 @@
  *   3. print    临时静态服务器 + headless Chrome + CDP（verify/print-probe.mjs）
  *               pageCount <= 13 · blankPages == 0 · print.css 生效；无 Chrome 时 SKIP + warning
  *   4. static   SEO 元信息 / JSON-LD / print.css media=print / 第三方 host /
- *               robots.txt + sitemap.xml / 3D 懒加载资源
+ *               robots.txt + sitemap.xml / feed.xml（Atom 1.0 良构且至少 1 条）/
+ *               3D 懒加载资源
  *   5. manual   assets/manual.pdf 必须与 index.html + assets/print.css 的源指纹一致
  *               （tools/manual-source.mjs；过期/被替换/无清单都 FAIL，提示 build-manual）
  *   6. layout   临时静态服务器 + headless Chrome + CDP（verify/layout-probe.mjs）
@@ -33,6 +34,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { manualStatus } from './manual-source.mjs';
+import { validateAtomFeed } from './build-feed.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = join(ROOT, 'index.html');
@@ -590,6 +592,21 @@ function checkStatic() {
   const sitemap = findFirstExisting(['sitemap.xml', 'extras/sitemap.xml', 'deploy-pages-https/sitemap.xml']);
   if (robots && sitemap) add('robotsSitemap', 'pass', robots + ' + ' + sitemap);
   else add('robotsSitemap', 'fail', '缺少：' + [!robots ? 'robots.txt' : null, !sitemap ? 'sitemap.xml' : null].filter(Boolean).join(', '));
+
+  // Atom feed（工作区在 extras/feed.xml，部署仓库/CI 在根 feed.xml，由 tools/build-feed.mjs 生成）
+  const feed = findFirstExisting(['feed.xml', 'extras/feed.xml', 'deploy-pages-https/feed.xml']);
+  if (!feed) {
+    add('feedXml', 'fail', '缺少 feed.xml（运行 node tools/build-feed.mjs 生成）');
+  } else {
+    try {
+      const xml = readFileSync(join(ROOT, feed), 'utf8');
+      const report = validateAtomFeed(xml);
+      if (!report.ok) add('feedXml', 'fail', feed + ' 不是良构的 Atom feed：' + report.errors.slice(0, 3).join('；'));
+      else add('feedXml', 'pass', feed + '：Atom 1.0 · ' + report.entryCount + ' 条 · ' + Buffer.byteLength(xml, 'utf8') + ' B');
+    } catch (e) {
+      add('feedXml', 'fail', feed + ' 无法读取：' + (e && e.message ? e.message : e));
+    }
+  }
 
   // IndexNow 密钥：extras/<hex>.txt，内容必须等于文件名去掉 .txt。
   // 不一致时 API 会回 403 而不会被谁发现，所以在这里钉住。
