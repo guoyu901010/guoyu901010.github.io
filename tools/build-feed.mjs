@@ -18,7 +18,7 @@ import { writeFileSync, mkdirSync, existsSync, renameSync, rmSync } from "node:f
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const SITE = "https://guoyu901010.github.io";
+export const SITE = "https://wintools-8mm.pages.dev";
 export const ATOM_NS = "http://www.w3.org/2005/Atom";
 export const FEED_PATH = "/feed.xml";
 export const FEED_TITLE = "WINTOOLS Releases";

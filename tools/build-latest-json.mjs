@@ -2,7 +2,7 @@
 /**
  * WINTOOLS · static same-origin update feed generator.
  * Extracts live release metadata directly from index.html so desktop clients
- * can check updates against https://guoyu901010.github.io/data/latest.json
+ * can check updates against https://wintools-8mm.pages.dev/data/latest.json
  * without hitting GitHub's 60 req/h unauthenticated API rate limit.
  *
  * Usage: node tools/build-latest-json.mjs
@@ -15,12 +15,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 const META = [
-  { id: 'cdrivecleaner', name: 'CDriveCleaner', license: 'MIT', testsPassed: 612, screenshot: 'https://guoyu901010.github.io/assets/shots/cdrivecleaner.webp' },
-  { id: 'net-diagnostic', name: 'Net Diagnostic', license: 'MIT', testsPassed: 408, screenshot: 'https://guoyu901010.github.io/assets/shots/net-diagnostic.webp' },
-  { id: 'windows-health-manager', name: 'Windows Health Manager', license: 'MIT', testsPassed: 389, screenshot: 'https://guoyu901010.github.io/assets/shots/whm-overview.webp' },
-  { id: 'netops', name: 'NetOps', license: 'MIT', testsPassed: 1257, screenshot: 'https://guoyu901010.github.io/assets/shots/netops.webp' },
-  { id: 'file-recovery', name: 'FileRecoveryTool', license: 'MIT', testsPassed: 3036, screenshot: 'https://guoyu901010.github.io/assets/shots/file-recovery.webp' },
-  { id: 'appdata-analyzer', name: 'AppData Analyzer', license: 'MIT', testsPassed: 120, screenshot: 'https://guoyu901010.github.io/assets/shots/appdata-analyzer.webp' },
+  { id: 'cdrivecleaner', name: 'CDriveCleaner', license: 'MIT', testsPassed: 612, screenshot: 'https://wintools-8mm.pages.dev/assets/shots/cdrivecleaner.webp' },
+  { id: 'net-diagnostic', name: 'Net Diagnostic', license: 'MIT', testsPassed: 408, screenshot: 'https://wintools-8mm.pages.dev/assets/shots/net-diagnostic.webp' },
+  { id: 'windows-health-manager', name: 'Windows Health Manager', license: 'MIT', testsPassed: 389, screenshot: 'https://wintools-8mm.pages.dev/assets/shots/whm-overview.webp' },
+  { id: 'netops', name: 'NetOps', license: 'MIT', testsPassed: 1257, screenshot: 'https://wintools-8mm.pages.dev/assets/shots/netops.webp' },
+  { id: 'file-recovery', name: 'FileRecoveryTool', license: 'MIT', testsPassed: 3036, screenshot: 'https://wintools-8mm.pages.dev/assets/shots/file-recovery.webp' },
+  { id: 'appdata-analyzer', name: 'AppData Analyzer', license: 'MIT', testsPassed: 120, screenshot: 'https://wintools-8mm.pages.dev/assets/shots/appdata-analyzer.webp' },
 ];
 
 const totalMatch = html.match(/<span\b[^>]*\bdata-dl-total\b[^>]*>\s*([0-9,]+)\s*<\/span>/);
@@ -49,14 +49,14 @@ for (const m of META) {
     downloads: dlCountMatch ? Number(dlCountMatch[1].replace(/,/g, '')) : null,
     license: m.license,
     testsPassed: m.testsPassed,
-    landingUrl: `https://guoyu901010.github.io/${m.id}/`,
+    landingUrl: `https://wintools-8mm.pages.dev/${m.id}/`,
     screenshot: m.screenshot,
   };
 }
 
 const payload = {
   schema: 1,
-  site: 'https://guoyu901010.github.io/',
+  site: 'https://wintools-8mm.pages.dev/',
   generatedAt: new Date().toISOString(),
   telemetryEvents: 0,
   totalDownloads,

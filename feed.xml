@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
-  <id>https://guoyu901010.github.io/</id>
+  <id>https://wintools-8mm.pages.dev/</id>
   <title>WINTOOLS Releases</title>
   <subtitle>WINTOOLS 六款 Windows 工具的发布更新，数据直接来自 GitHub Releases。</subtitle>
-  <link rel="alternate" type="text/html" href="https://guoyu901010.github.io/"/>
-  <link rel="self" type="application/atom+xml" href="https://guoyu901010.github.io/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://wintools-8mm.pages.dev/"/>
+  <link rel="self" type="application/atom+xml" href="https://wintools-8mm.pages.dev/feed.xml"/>
   <updated>2027-01-01T08:49:10Z</updated>
   <author>
     <name>WINTOOLS</name>
-    <uri>https://guoyu901010.github.io/</uri>
+    <uri>https://wintools-8mm.pages.dev/</uri>
   </author>
   <generator>WINTOOLS tools/build-feed.mjs</generator>
   <entry>

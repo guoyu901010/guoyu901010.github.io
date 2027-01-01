@@ -60,7 +60,7 @@
 
   /* ---------- 2. 打印专用页眉：位于文档流最前 → 只出现在第一页顶部 ---------- */
   body::before {
-    content: "WINTOOLS — SYS-SUITE · REV. 2026.12 · guoyu901010.github.io";
+    content: "WINTOOLS — SYS-SUITE · REV. 2026.12 · wintools-8mm.pages.dev";
     display: block;
     margin: 0 0 5mm;
     padding: 0 0 2.2mm;

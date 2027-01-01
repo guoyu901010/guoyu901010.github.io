@@ -38,7 +38,7 @@ import { validateAtomFeed } from './build-feed.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = join(ROOT, 'index.html');
-const SITE_HOST = 'guoyu901010.github.io';
+const SITE_HOST = 'wintools-8mm.pages.dev';
 const ALLOWED_ASSET_HOSTS = new Set([SITE_HOST]);
 const UA = 'Mozilla/5.0 (compatible; wintools-preflight/1.0; +https://' + SITE_HOST + '/)';
 

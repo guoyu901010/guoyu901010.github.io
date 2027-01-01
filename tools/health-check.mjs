@@ -29,7 +29,7 @@
  *   GITHUB_API_URL       GitHub REST 基地址（默认 https://api.github.com，Actions 内自动提供）
  */
 
-const DEFAULT_SITE = 'https://guoyu901010.github.io';
+const DEFAULT_SITE = 'https://wintools-8mm.pages.dev';
 const DEFAULT_REPO = 'guoyu901010/guoyu901010.github.io';
 const ISSUE_TITLE_PREFIX = '[health] 站点巡检失败';
 const UA = 'Mozilla/5.0 (compatible; wintools-health/1.0; +' + DEFAULT_SITE + '/)';
